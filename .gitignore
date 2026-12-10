@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+*.local
+
+# Env / secrets
+.env
+.env.*.local
+
+# Logs and OS junk
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Jellyfin runtime data (keep local; do not commit)
+jellyfin/config/
+jellyfin/cache/
+
+# Media library (binaries stay on disk / backup drives)
+media/**
+!media/README.md
+
+# Extras API database (Milestone 7+)
+*.db
+*.sqlite
+*.sqlite3
+
+# Vite / TypeScript
+*.tsbuildinfo
+.vite/

@@ -1,0 +1,19 @@
+# MelFlix Milestone 0 — Jellyfin media server baseline.
+# Frontend, Caddy, and extras API arrive in later milestones.
+
+services:
+  jellyfin:
+    image: jellyfin/jellyfin:10.10.3
+    container_name: melflix-jellyfin
+    restart: unless-stopped
+    ports:
+      - "${JELLYFIN_PORT:-8096}:8096"
+    volumes:
+      - "${MELFLIX_JELLYFIN_CONFIG_PATH:-./jellyfin/config}:/config"
+      - "${MELFLIX_JELLYFIN_CACHE_PATH:-./jellyfin/cache}:/cache"
+      - "${MELFLIX_MEDIA_PATH:-./media}:/media:ro"
+    environment:
+      - JELLYFIN_PublishedServerUrl=http://localhost:${JELLYFIN_PORT:-8096}
+    # Uncomment if you need hardware transcoding later:
+    # devices:
+    #   - /dev/dri:/dev/dri
