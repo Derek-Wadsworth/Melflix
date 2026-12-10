@@ -1,6 +1,6 @@
 # MelFlix
 
-A personal Netflix-style streaming app for Melissa, built on [Jellyfin](https://jellyfin.org/). Jellyfin owns the library, metadata, accounts, transcoding, and watch history. The custom React frontend (coming next) is the product surface — browsing, playback, and a few couple-only extras.
+A personal Netflix-style streaming app for Melissa, built on [Jellyfin](https://jellyfin.org/). Jellyfin owns the library, metadata, accounts, transcoding, and watch history. The custom React frontend is the product surface — browsing, playback, and a few couple-only extras.
 
 ## Goals
 
@@ -17,48 +17,30 @@ A personal Netflix-style streaming app for Melissa, built on [Jellyfin](https://
 - Multi-user scaling, public sign-ups, or monetization
 - Recommendation algorithms
 
-## Milestone 0: Jellyfin environment
+## Quick start
 
-This repo currently ships the media-server baseline. Done when both accounts can play every test file in Jellyfin’s own web UI.
+### 1. Jellyfin (Milestone 0)
 
-### Prerequisites
+Prerequisites: [Docker Desktop](https://www.docker.com/products/docker-desktop/) (or Docker Engine + Compose), plus a few test media files (see [`media/README.md`](media/README.md)).
 
-- [Docker Desktop](https://www.docker.com/products/docker-desktop/) (or Docker Engine + Compose)
-- A handful of test media files (see [`media/README.md`](media/README.md))
+```bash
+cp .env.example .env
+docker compose up -d
+```
 
-### Setup
+Open http://localhost:8096, finish the wizard, add a library pointed at `/media`, create two users, and confirm playback in Jellyfin’s UI.
 
-1. Copy env defaults:
+### 2. MelFlix web app (Milestone 1)
 
-   ```bash
-   cp .env.example .env
-   ```
+```bash
+cd web
+npm install
+npm run dev
+```
 
-2. Put test files under `media/` using Jellyfin’s naming convention, for example:
+Open the Vite URL (usually http://localhost:5173), sign in with either Jellyfin account, and confirm a refresh keeps the session.
 
-   ```text
-   media/Movies/Big Buck Bunny (2008)/Big Buck Bunny (2008).mp4
-   ```
-
-3. Start Jellyfin:
-
-   ```bash
-   docker compose up -d
-   ```
-
-4. Open http://localhost:8096 and finish the first-run wizard:
-
-   - Add a media library pointed at `/media` inside the container (the host `media/` folder)
-   - Create two user accounts (you as admin, Melissa as a second user)
-   - Scan the library and confirm playback in Jellyfin’s UI
-
-5. Stop when finished:
-
-   ```bash
-   docker compose down
-   ```
-
-Jellyfin config and cache live under `jellyfin/` locally and are gitignored. Media binaries are also gitignored — only the naming guide is tracked.
+The Vite proxy maps `/jellyfin` → your Jellyfin server so the browser stays on one origin (no CORS).
 
 ## Architecture (target)
 
@@ -71,14 +53,14 @@ Browser (React app)
         +-- /api      -> extras API (Milestone 7)
 ```
 
-Remote access later: Tailscale only — no open ports.
+Dev today uses Vite’s proxy instead of Caddy. Remote access later: Tailscale only — no open ports.
 
 ## Roadmap
 
 | Milestone | Focus |
 |-----------|--------|
-| 0 | Environment and test library ← **you are here** |
-| 1 | Vite/React scaffold and Jellyfin login |
+| 0 | Environment and test library |
+| 1 | Vite/React scaffold and Jellyfin login ← **you are here** |
 | 2 | Library browsing (rows, posters, hero) |
 | 3 | Detail pages |
 | 4 | Video playback |
