@@ -48,3 +48,13 @@ input {
 a {
   color: inherit;
 }
+
+/* Thin horizontal carousels without loud scrollbars */
+.scroll-smooth::-webkit-scrollbar {
+  height: 6px;
+}
+
+.scroll-smooth::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--border) 80%, transparent);
+  border-radius: 999px;
+}

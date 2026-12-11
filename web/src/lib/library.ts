@@ -1,0 +1,129 @@
+import { getGenresApi } from '@jellyfin/sdk/lib/utils/api/genres-api'
+import { getItemsApi } from '@jellyfin/sdk/lib/utils/api/items-api'
+import { getUserLibraryApi } from '@jellyfin/sdk/lib/utils/api/user-library-api'
+import { BaseItemKind } from '@jellyfin/sdk/lib/generated-client/models/base-item-kind'
+import { ItemFields } from '@jellyfin/sdk/lib/generated-client/models/item-fields'
+import { ItemSortBy } from '@jellyfin/sdk/lib/generated-client/models/item-sort-by'
+import { SortOrder } from '@jellyfin/sdk/lib/generated-client/models/sort-order'
+import type { BaseItemDto } from '@jellyfin/sdk/lib/generated-client/models/base-item-dto'
+import { getJellyfinApi } from './jellyfin'
+
+const DETAIL_FIELDS = [
+  ItemFields.Overview,
+  ItemFields.Genres,
+  ItemFields.PrimaryImageAspectRatio,
+]
+
+export type LibraryKind = 'Movie' | 'Series' | 'Video' | 'all'
+
+export type LibrarySort =
+  | 'DateCreated'
+  | 'SortName'
+  | 'PremiereDate'
+  | 'CommunityRating'
+  | 'ProductionYear'
+
+const SORT_MAP: Record<
+  LibrarySort,
+  { sortBy: typeof ItemSortBy[keyof typeof ItemSortBy]; sortOrder: typeof SortOrder[keyof typeof SortOrder] }
+> = {
+  DateCreated: { sortBy: ItemSortBy.DateCreated, sortOrder: SortOrder.Descending },
+  SortName: { sortBy: ItemSortBy.SortName, sortOrder: SortOrder.Ascending },
+  PremiereDate: { sortBy: ItemSortBy.PremiereDate, sortOrder: SortOrder.Descending },
+  CommunityRating: { sortBy: ItemSortBy.CommunityRating, sortOrder: SortOrder.Descending },
+  ProductionYear: { sortBy: ItemSortBy.ProductionYear, sortOrder: SortOrder.Descending },
+}
+
+function includeTypes(kind: LibraryKind): Array<typeof BaseItemKind[keyof typeof BaseItemKind]> | undefined {
+  if (kind === 'all') return [BaseItemKind.Movie, BaseItemKind.Series, BaseItemKind.Video]
+  return [BaseItemKind[kind]]
+}
+
+export async function fetchResumeItems(userId: string, limit = 16): Promise<BaseItemDto[]> {
+  const { data } = await getItemsApi(getJellyfinApi()).getResumeItems({
+    userId,
+    limit,
+    fields: DETAIL_FIELDS,
+    enableUserData: true,
+    enableImages: true,
+  })
+  return data.Items ?? []
+}
+
+export async function fetchLatestItems(userId: string, limit = 16): Promise<BaseItemDto[]> {
+  const { data } = await getUserLibraryApi(getJellyfinApi()).getLatestMedia({
+    userId,
+    limit,
+    fields: DETAIL_FIELDS,
+    enableImages: true,
+    enableUserData: true,
+    includeItemTypes: [BaseItemKind.Movie, BaseItemKind.Series, BaseItemKind.Video],
+  })
+  return data ?? []
+}
+
+export async function fetchItemsByKind(
+  userId: string,
+  kind: LibraryKind,
+  options: {
+    limit?: number
+    startIndex?: number
+    sort?: LibrarySort
+    genre?: string
+  } = {},
+): Promise<{ items: BaseItemDto[]; total: number }> {
+  const sort = SORT_MAP[options.sort ?? 'DateCreated']
+  const { data } = await getItemsApi(getJellyfinApi()).getItems({
+    userId,
+    recursive: true,
+    includeItemTypes: includeTypes(kind),
+    sortBy: [sort.sortBy],
+    sortOrder: [sort.sortOrder],
+    limit: options.limit ?? 24,
+    startIndex: options.startIndex ?? 0,
+    fields: DETAIL_FIELDS,
+    enableUserData: true,
+    enableImages: true,
+    genres: options.genre ? [options.genre] : undefined,
+  })
+
+  return {
+    items: data.Items ?? [],
+    total: data.TotalRecordCount ?? data.Items?.length ?? 0,
+  }
+}
+
+export async function fetchGenres(userId: string): Promise<string[]> {
+  const { data } = await getGenresApi(getJellyfinApi()).getGenres({
+    userId,
+    sortBy: [ItemSortBy.SortName],
+    sortOrder: [SortOrder.Ascending],
+  })
+  return (data.Items ?? [])
+    .map((genre) => genre.Name)
+    .filter((name): name is string => Boolean(name))
+}
+
+export async function fetchItem(userId: string, itemId: string): Promise<BaseItemDto> {
+  const { data } = await getUserLibraryApi(getJellyfinApi()).getItem({
+    userId,
+    itemId,
+  })
+  return data
+}
+
+export function getItemTitle(item: BaseItemDto): string {
+  if (item.Type === BaseItemKind.Episode) {
+    const show = item.SeriesName ?? 'Episode'
+    const ep = item.IndexNumber != null ? `E${item.IndexNumber}` : item.Name
+    return `${show} · ${ep}`
+  }
+  return item.Name ?? 'Untitled'
+}
+
+export function getProgressPercent(item: BaseItemDto): number | null {
+  const ticks = item.UserData?.PlaybackPositionTicks
+  const runtime = item.RunTimeTicks
+  if (!ticks || !runtime || runtime <= 0) return null
+  return Math.min(100, Math.max(0, (ticks / runtime) * 100))
+}

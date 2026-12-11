@@ -3,7 +3,9 @@ import { AuthProvider } from './auth/AuthContext'
 import { ProtectedRoute } from './auth/ProtectedRoute'
 import { AppShell } from './components/AppShell'
 import { HomePage } from './pages/HomePage'
+import { LibraryPage } from './pages/LibraryPage'
 import { LoginPage } from './pages/LoginPage'
+import { TitleStubPage } from './pages/TitleStubPage'
 
 export default function App() {
   return (
@@ -14,6 +16,8 @@ export default function App() {
           <Route element={<ProtectedRoute />}>
             <Route element={<AppShell />}>
               <Route index element={<HomePage />} />
+              <Route path="library" element={<LibraryPage />} />
+              <Route path="title/:itemId" element={<TitleStubPage />} />
             </Route>
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />
