@@ -1,7 +1,8 @@
-import { useMemo } from 'react'
-import { useQuery } from '@tanstack/react-query'
+import { useMemo, useState } from 'react'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { Link, useParams } from 'react-router-dom'
 import { useAuth } from '../auth/AuthContext'
+import { Breadcrumbs } from '../components/Breadcrumbs'
 import { CastRow } from '../components/CastRow'
 import { MediaRow } from '../components/MediaRow'
 import { SeasonEpisodes } from '../components/SeasonEpisodes'
@@ -15,14 +16,21 @@ import {
   formatRuntime,
   getItemTitle,
   getProgressPercent,
+  isFavoriteItem,
   isPlayableItem,
+  isPlayedItem,
   isSeriesItem,
+  setItemFavorite,
+  setItemPlayed,
 } from '../lib/library'
 
 export function DetailPage() {
   const { itemId = '' } = useParams()
   const { session } = useAuth()
   const userId = session!.userId
+  const queryClient = useQueryClient()
+  const [actionError, setActionError] = useState<string | null>(null)
+  const [busy, setBusy] = useState<'favorite' | 'played' | null>(null)
 
   const itemQuery = useQuery({
     queryKey: ['library', 'item', userId, itemId],
@@ -81,12 +89,53 @@ export function DetailPage() {
   const rating = formatRating(item)
   const progress = getProgressPercent(item)
   const genres = item.Genres ?? []
+  const favorite = isFavoriteItem(item)
+  const played = isPlayedItem(item)
   const metaBits = [
     item.ProductionYear?.toString(),
     runtime,
     rating ? `★ ${rating}` : null,
     item.OfficialRating && rating !== item.OfficialRating ? item.OfficialRating : null,
+    played ? 'Watched' : null,
   ].filter(Boolean)
+
+  const currentItemId = item.Id
+
+  async function refreshUserData() {
+    await Promise.all([
+      queryClient.invalidateQueries({ queryKey: ['library', 'item', userId, itemId] }),
+      queryClient.invalidateQueries({ queryKey: ['library', 'favorites', userId] }),
+      queryClient.invalidateQueries({ queryKey: ['library', 'resume', userId] }),
+    ])
+  }
+
+  async function toggleFavorite() {
+    if (!currentItemId || busy) return
+    setActionError(null)
+    setBusy('favorite')
+    try {
+      await setItemFavorite(userId, currentItemId, !favorite)
+      await refreshUserData()
+    } catch {
+      setActionError('Couldn’t update favorite.')
+    } finally {
+      setBusy(null)
+    }
+  }
+
+  async function togglePlayed() {
+    if (!currentItemId || busy) return
+    setActionError(null)
+    setBusy('played')
+    try {
+      await setItemPlayed(userId, currentItemId, !played)
+      await refreshUserData()
+    } catch {
+      setActionError('Couldn’t update watched status.')
+    } finally {
+      setBusy(null)
+    }
+  }
 
   return (
     <div className="pb-16">
@@ -103,7 +152,17 @@ export function DetailPage() {
         <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(12,10,9,0.94)_8%,rgba(12,10,9,0.55)_55%,rgba(12,10,9,0.25)_100%)]" />
         <div className="absolute inset-0 bg-[linear-gradient(0deg,var(--bg)_0%,transparent_45%)]" />
 
-        <div className="relative z-10 mx-auto flex max-w-6xl flex-col gap-8 px-6 pb-10 pt-24 sm:flex-row sm:items-end">
+        <div className="relative z-10 mx-auto max-w-6xl px-6 pt-6">
+          <Breadcrumbs
+            items={[
+              { label: 'Home', to: '/' },
+              { label: 'Library', to: '/library' },
+              { label: title },
+            ]}
+          />
+        </div>
+
+        <div className="relative z-10 mx-auto flex max-w-6xl flex-col gap-8 px-6 pb-10 pt-10 sm:flex-row sm:items-end">
           <div className="w-40 shrink-0 overflow-hidden rounded-md shadow-lg ring-1 ring-[var(--border)] sm:w-52">
             {poster ? (
               <img src={poster} alt="" className="aspect-[2/3] w-full object-cover" />
@@ -168,13 +227,40 @@ export function DetailPage() {
                 </Link>
               ) : null}
 
-              <Link
-                to="/library"
-                className="rounded-md border border-transparent px-4 py-2.5 text-sm text-[var(--muted)] no-underline transition hover:text-[var(--text)]"
+              <button
+                type="button"
+                disabled={busy !== null}
+                onClick={() => void toggleFavorite()}
+                className={`rounded-md border px-5 py-2.5 text-sm transition disabled:opacity-60 ${
+                  favorite
+                    ? 'border-[var(--brand)] bg-[color-mix(in_srgb,var(--brand)_22%,transparent)] text-[var(--text-strong)]'
+                    : 'border-[var(--border)] bg-black/35 text-[var(--text)] hover:border-[var(--brand)]'
+                }`}
               >
-                ← Library
-              </Link>
+                {busy === 'favorite' ? 'Saving…' : favorite ? 'Favorited' : 'Favorite'}
+              </button>
+
+              <button
+                type="button"
+                disabled={busy !== null}
+                onClick={() => void togglePlayed()}
+                className={`rounded-md border px-5 py-2.5 text-sm transition disabled:opacity-60 ${
+                  played
+                    ? 'border-[var(--border)] bg-black/50 text-[var(--muted)]'
+                    : 'border-[var(--border)] bg-black/35 text-[var(--text)] hover:border-[var(--brand)]'
+                }`}
+              >
+                {busy === 'played'
+                  ? 'Saving…'
+                  : played
+                    ? 'Mark unwatched'
+                    : 'Mark watched'}
+              </button>
             </div>
+
+            {actionError ? (
+              <p className="mt-3 text-sm text-[var(--danger)]">{actionError}</p>
+            ) : null}
           </div>
         </div>
       </div>

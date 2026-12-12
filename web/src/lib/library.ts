@@ -1,14 +1,24 @@
 import { getGenresApi } from '@jellyfin/sdk/lib/utils/api/genres-api'
 import { getItemsApi } from '@jellyfin/sdk/lib/utils/api/items-api'
 import { getLibraryApi } from '@jellyfin/sdk/lib/utils/api/library-api'
+import { getPlaystateApi } from '@jellyfin/sdk/lib/utils/api/playstate-api'
 import { getTvShowsApi } from '@jellyfin/sdk/lib/utils/api/tv-shows-api'
 import { getUserLibraryApi } from '@jellyfin/sdk/lib/utils/api/user-library-api'
 import { BaseItemKind } from '@jellyfin/sdk/lib/generated-client/models/base-item-kind'
+import { ItemFilter } from '@jellyfin/sdk/lib/generated-client/models/item-filter'
 import { ItemFields } from '@jellyfin/sdk/lib/generated-client/models/item-fields'
 import { ItemSortBy } from '@jellyfin/sdk/lib/generated-client/models/item-sort-by'
 import { SortOrder } from '@jellyfin/sdk/lib/generated-client/models/sort-order'
 import type { BaseItemDto } from '@jellyfin/sdk/lib/generated-client/models/base-item-dto'
+import type { UserItemDataDto } from '@jellyfin/sdk/lib/generated-client/models/user-item-data-dto'
 import { getJellyfinApi } from './jellyfin'
+
+const SEARCH_TYPES = [
+  BaseItemKind.Movie,
+  BaseItemKind.Series,
+  BaseItemKind.Episode,
+  BaseItemKind.Video,
+]
 
 const DETAIL_FIELDS = [
   ItemFields.Overview,
@@ -173,6 +183,80 @@ export async function fetchNextUpEpisode(
     enableImages: true,
   })
   return data.Items?.[0] ?? null
+}
+
+export async function searchItems(
+  userId: string,
+  searchTerm: string,
+  limit = 24,
+): Promise<BaseItemDto[]> {
+  const trimmed = searchTerm.trim()
+  if (!trimmed) return []
+
+  const { data } = await getItemsApi(getJellyfinApi()).getItems({
+    userId,
+    searchTerm: trimmed,
+    recursive: true,
+    includeItemTypes: SEARCH_TYPES,
+    limit,
+    fields: DETAIL_FIELDS,
+    enableUserData: true,
+    enableImages: true,
+    sortBy: [ItemSortBy.SortName],
+    sortOrder: [SortOrder.Ascending],
+  })
+  return data.Items ?? []
+}
+
+export async function fetchFavoriteItems(
+  userId: string,
+  limit = 60,
+): Promise<BaseItemDto[]> {
+  const { data } = await getItemsApi(getJellyfinApi()).getItems({
+    userId,
+    recursive: true,
+    includeItemTypes: [BaseItemKind.Movie, BaseItemKind.Series, BaseItemKind.Video],
+    filters: [ItemFilter.IsFavorite],
+    sortBy: [ItemSortBy.SortName],
+    sortOrder: [SortOrder.Ascending],
+    limit,
+    fields: DETAIL_FIELDS,
+    enableUserData: true,
+    enableImages: true,
+  })
+  return data.Items ?? []
+}
+
+export async function setItemFavorite(
+  userId: string,
+  itemId: string,
+  isFavorite: boolean,
+): Promise<UserItemDataDto> {
+  const api = getUserLibraryApi(getJellyfinApi())
+  const { data } = isFavorite
+    ? await api.markFavoriteItem({ userId, itemId })
+    : await api.unmarkFavoriteItem({ userId, itemId })
+  return data
+}
+
+export async function setItemPlayed(
+  userId: string,
+  itemId: string,
+  played: boolean,
+): Promise<UserItemDataDto> {
+  const api = getPlaystateApi(getJellyfinApi())
+  const { data } = played
+    ? await api.markPlayedItem({ userId, itemId })
+    : await api.markUnplayedItem({ userId, itemId })
+  return data
+}
+
+export function isFavoriteItem(item: BaseItemDto): boolean {
+  return Boolean(item.UserData?.IsFavorite)
+}
+
+export function isPlayedItem(item: BaseItemDto): boolean {
+  return Boolean(item.UserData?.Played)
 }
 
 export function getItemTitle(item: BaseItemDto): string {

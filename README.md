@@ -63,8 +63,8 @@ Dev today uses Vite’s proxy instead of Caddy. Remote access later: Tailscale o
 | 1 | Vite/React scaffold and Jellyfin login |
 | 2 | Library browsing (rows, posters, hero) |
 | 3 | Detail pages |
-| 4 | Video playback ← **you are here** |
-| 5 | Search and navigation polish |
+| 4 | Video playback |
+| 5 | Search and navigation polish ← **you are here** |
 | 6 | Mobile, PWA, Docker deploy |
 | 7 | Couple features (watchlist, picker) |
 | 8 | Stretch goals |

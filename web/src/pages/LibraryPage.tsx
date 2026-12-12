@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { useSearchParams } from 'react-router-dom'
 import { useAuth } from '../auth/AuthContext'
+import { Breadcrumbs } from '../components/Breadcrumbs'
 import { PosterCard } from '../components/PosterCard'
 import { PosterSkeleton } from '../components/PosterSkeleton'
 import {
@@ -89,8 +90,10 @@ export function LibraryPage() {
   }
 
   return (
-    <div className="px-6 py-8">
-      <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <div className="mx-auto max-w-6xl px-6 py-8 pb-16">
+      <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Library' }]} />
+
+      <div className="mb-8 mt-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h1 className="font-[family-name:var(--font-display)] text-4xl text-[var(--text-strong)]">
             Library

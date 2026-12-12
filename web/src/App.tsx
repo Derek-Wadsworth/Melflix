@@ -3,9 +3,11 @@ import { AuthProvider } from './auth/AuthContext'
 import { ProtectedRoute } from './auth/ProtectedRoute'
 import { AppShell } from './components/AppShell'
 import { DetailPage } from './pages/DetailPage'
+import { FavoritesPage } from './pages/FavoritesPage'
 import { HomePage } from './pages/HomePage'
 import { LibraryPage } from './pages/LibraryPage'
 import { LoginPage } from './pages/LoginPage'
+import { SearchPage } from './pages/SearchPage'
 import { WatchPage } from './pages/WatchPage'
 
 export default function App() {
@@ -19,6 +21,8 @@ export default function App() {
             <Route element={<AppShell />}>
               <Route index element={<HomePage />} />
               <Route path="library" element={<LibraryPage />} />
+              <Route path="favorites" element={<FavoritesPage />} />
+              <Route path="search" element={<SearchPage />} />
               <Route path="title/:itemId" element={<DetailPage />} />
             </Route>
           </Route>
