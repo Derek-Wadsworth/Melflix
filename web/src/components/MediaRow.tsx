@@ -9,6 +9,7 @@ type MediaRowProps = {
   isLoading?: boolean
   isError?: boolean
   emptyLabel?: string
+  hideWhenEmpty?: boolean
 }
 
 export function MediaRow({
@@ -17,10 +18,11 @@ export function MediaRow({
   isLoading,
   isError,
   emptyLabel = 'Nothing here yet.',
+  hideWhenEmpty = true,
 }: MediaRowProps) {
   const scrollerRef = useRef<HTMLDivElement>(null)
 
-  if (!isLoading && !isError && items && items.length === 0) {
+  if (hideWhenEmpty && !isLoading && !isError && items && items.length === 0) {
     return null
   }
 

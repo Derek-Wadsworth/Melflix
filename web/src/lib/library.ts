@@ -1,5 +1,7 @@
 import { getGenresApi } from '@jellyfin/sdk/lib/utils/api/genres-api'
 import { getItemsApi } from '@jellyfin/sdk/lib/utils/api/items-api'
+import { getLibraryApi } from '@jellyfin/sdk/lib/utils/api/library-api'
+import { getTvShowsApi } from '@jellyfin/sdk/lib/utils/api/tv-shows-api'
 import { getUserLibraryApi } from '@jellyfin/sdk/lib/utils/api/user-library-api'
 import { BaseItemKind } from '@jellyfin/sdk/lib/generated-client/models/base-item-kind'
 import { ItemFields } from '@jellyfin/sdk/lib/generated-client/models/item-fields'
@@ -11,7 +13,9 @@ import { getJellyfinApi } from './jellyfin'
 const DETAIL_FIELDS = [
   ItemFields.Overview,
   ItemFields.Genres,
+  ItemFields.People,
   ItemFields.PrimaryImageAspectRatio,
+  ItemFields.MediaSources,
 ]
 
 export type LibraryKind = 'Movie' | 'Series' | 'Video' | 'all'
@@ -112,6 +116,65 @@ export async function fetchItem(userId: string, itemId: string): Promise<BaseIte
   return data
 }
 
+export async function fetchSimilarItems(
+  userId: string,
+  itemId: string,
+  limit = 16,
+): Promise<BaseItemDto[]> {
+  const { data } = await getLibraryApi(getJellyfinApi()).getSimilarItems({
+    itemId,
+    userId,
+    limit,
+    fields: DETAIL_FIELDS,
+  })
+  return data.Items ?? []
+}
+
+export async function fetchSeasons(
+  userId: string,
+  seriesId: string,
+): Promise<BaseItemDto[]> {
+  const { data } = await getTvShowsApi(getJellyfinApi()).getSeasons({
+    seriesId,
+    userId,
+    fields: DETAIL_FIELDS,
+    enableUserData: true,
+    enableImages: true,
+  })
+  return data.Items ?? []
+}
+
+export async function fetchEpisodes(
+  userId: string,
+  seriesId: string,
+  seasonId: string,
+): Promise<BaseItemDto[]> {
+  const { data } = await getTvShowsApi(getJellyfinApi()).getEpisodes({
+    seriesId,
+    userId,
+    seasonId,
+    fields: DETAIL_FIELDS,
+    enableUserData: true,
+    enableImages: true,
+  })
+  return data.Items ?? []
+}
+
+export async function fetchNextUpEpisode(
+  userId: string,
+  seriesId: string,
+): Promise<BaseItemDto | null> {
+  const { data } = await getTvShowsApi(getJellyfinApi()).getNextUp({
+    userId,
+    seriesId,
+    limit: 1,
+    fields: DETAIL_FIELDS,
+    enableUserData: true,
+    enableImages: true,
+  })
+  return data.Items?.[0] ?? null
+}
+
 export function getItemTitle(item: BaseItemDto): string {
   if (item.Type === BaseItemKind.Episode) {
     const show = item.SeriesName ?? 'Episode'
@@ -126,4 +189,37 @@ export function getProgressPercent(item: BaseItemDto): number | null {
   const runtime = item.RunTimeTicks
   if (!ticks || !runtime || runtime <= 0) return null
   return Math.min(100, Math.max(0, (ticks / runtime) * 100))
+}
+
+export function canResume(item: BaseItemDto): boolean {
+  return (item.UserData?.PlaybackPositionTicks ?? 0) > 0
+}
+
+export function isPlayableItem(item: BaseItemDto): boolean {
+  return (
+    item.Type === BaseItemKind.Movie ||
+    item.Type === BaseItemKind.Episode ||
+    item.Type === BaseItemKind.Video
+  )
+}
+
+export function isSeriesItem(item: BaseItemDto): boolean {
+  return item.Type === BaseItemKind.Series
+}
+
+/** Format Jellyfin RunTimeTicks as h:mm or m min. */
+export function formatRuntime(runTimeTicks?: number | null): string | null {
+  if (!runTimeTicks || runTimeTicks <= 0) return null
+  const totalMinutes = Math.round(runTimeTicks / 10_000_000 / 60)
+  if (totalMinutes < 60) return `${totalMinutes} min`
+  const hours = Math.floor(totalMinutes / 60)
+  const minutes = totalMinutes % 60
+  return minutes === 0 ? `${hours}h` : `${hours}h ${minutes}m`
+}
+
+export function formatRating(item: BaseItemDto): string | null {
+  if (item.CommunityRating != null) return item.CommunityRating.toFixed(1)
+  if (item.CriticRating != null) return `${item.CriticRating}%`
+  if (item.OfficialRating) return item.OfficialRating
+  return null
 }
