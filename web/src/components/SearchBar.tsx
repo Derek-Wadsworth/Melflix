@@ -66,7 +66,7 @@ export function SearchBar() {
   }
 
   return (
-    <div ref={rootRef} className="relative w-full max-w-xs sm:max-w-sm">
+    <div ref={rootRef} className="relative w-full">
       <label className="sr-only" htmlFor={listId}>
         Search library
       </label>

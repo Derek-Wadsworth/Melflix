@@ -485,14 +485,14 @@ export function VideoPlayer({
       />
 
       <div
-        className={`absolute inset-x-0 top-0 z-10 flex items-start justify-between gap-4 px-4 py-4 transition-opacity duration-300 sm:px-6 ${
+        className={`absolute inset-x-0 top-0 z-10 flex items-start justify-between gap-4 px-4 pt-[max(1rem,env(safe-area-inset-top))] transition-opacity duration-300 sm:px-6 ${
           controlsVisible || !playing ? 'opacity-100' : 'pointer-events-none opacity-0'
         }`}
       >
         <button
           type="button"
           onClick={onBack}
-          className="rounded-md border border-white/20 bg-black/40 px-3 py-1.5 text-sm backdrop-blur-sm transition hover:border-[var(--brand)]"
+          className="min-h-11 rounded-md border border-white/20 bg-black/40 px-4 py-2 text-sm backdrop-blur-sm transition hover:border-[var(--brand)]"
         >
           ← Back
         </button>
@@ -510,7 +510,7 @@ export function VideoPlayer({
       </div>
 
       <div
-        className={`absolute inset-x-0 bottom-0 z-10 px-4 pb-4 pt-10 transition-opacity duration-300 sm:px-6 ${
+        className={`absolute inset-x-0 bottom-0 z-10 px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-10 transition-opacity duration-300 sm:px-6 ${
           controlsVisible || !playing ? 'opacity-100' : 'pointer-events-none opacity-0'
         }`}
         onKeyDown={(event: ReactKeyboardEvent) => event.stopPropagation()}
@@ -527,24 +527,24 @@ export function VideoPlayer({
             setCurrentTime(next)
             bumpControls()
           }}
-          className="mb-3 w-full accent-[var(--brand)]"
+          className="mb-3 h-8 w-full accent-[var(--brand)]"
           aria-label="Seek"
         />
 
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-3">
           <button
             type="button"
             onClick={togglePlay}
-            className="rounded-md bg-[var(--brand)] px-4 py-2 text-sm font-medium text-[var(--brand-ink)]"
+            className="min-h-11 min-w-16 rounded-md bg-[var(--brand)] px-4 py-2 text-sm font-medium text-[var(--brand-ink)]"
           >
             {playing ? 'Pause' : 'Play'}
           </button>
 
-          <span className="text-sm text-white/80">
+          <span className="text-sm text-white/80 tabular-nums">
             {formatPlayerTime(currentTime)} / {formatPlayerTime(duration)}
           </span>
 
-          <label className="ml-auto flex items-center gap-2 text-sm text-white/80">
+          <label className="ml-auto hidden items-center gap-2 text-sm text-white/80 sm:flex">
             Vol
             <input
               type="range"
@@ -589,7 +589,7 @@ export function VideoPlayer({
             <button
               type="button"
               onClick={onNextEpisode}
-              className="rounded-md border border-white/20 bg-black/40 px-3 py-2 text-sm transition hover:border-[var(--brand)]"
+              className="min-h-11 rounded-md border border-white/20 bg-black/40 px-3 py-2 text-sm transition hover:border-[var(--brand)]"
             >
               Next episode
             </button>
@@ -598,7 +598,7 @@ export function VideoPlayer({
           <button
             type="button"
             onClick={toggleFullscreen}
-            className="rounded-md border border-white/20 bg-black/40 px-3 py-2 text-sm transition hover:border-[var(--brand)]"
+            className="min-h-11 rounded-md border border-white/20 bg-black/40 px-3 py-2 text-sm transition hover:border-[var(--brand)]"
           >
             Fullscreen
           </button>
@@ -621,12 +621,12 @@ function TrackSelect({
 }) {
   if (tracks.length === 0) return null
   return (
-    <label className="flex items-center gap-2 text-sm text-white/80">
+    <label className="flex min-h-11 items-center gap-2 text-sm text-white/80">
       {label}
       <select
         value={value}
         onChange={(event: ChangeEvent<HTMLSelectElement>) => onChange(Number(event.target.value))}
-        className="max-w-40 rounded-md border border-white/20 bg-black/50 px-2 py-1.5 text-sm text-white"
+        className="max-w-36 min-h-11 rounded-md border border-white/20 bg-black/50 px-2 py-2 text-sm text-white sm:max-w-40"
       >
         {tracks.map((track) => (
           <option key={`${label}-${track.index}`} value={track.index}>

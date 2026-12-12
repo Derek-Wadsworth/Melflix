@@ -1,0 +1,26 @@
+# MelFlix single-origin edge: static app + Jellyfin under /jellyfin.
+# Bind to Tailscale / LAN only — do not port-forward this to the public internet.
+
+{
+	admin off
+}
+
+:{$MELFLIX_CADDY_PORT:80} {
+	encode zstd gzip
+
+	# Strip /jellyfin prefix so Jellyfin sees its normal paths.
+	handle_path /jellyfin/* {
+		reverse_proxy jellyfin:8096 {
+			flush_interval -1
+			header_up X-Forwarded-Prefix /jellyfin
+		}
+	}
+
+	handle /jellyfin {
+		redir /jellyfin/ 308
+	}
+
+	handle {
+		reverse_proxy web:80
+	}
+}

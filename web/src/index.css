@@ -38,11 +38,26 @@ body,
 
 body {
   margin: 0;
+  /* Avoid horizontal rubber-banding on mobile chrome */
+  overscroll-behavior-x: none;
 }
 
 button,
-input {
+input,
+select {
   font: inherit;
+  /* Comfortable touch targets without breaking desktop density */
+  touch-action: manipulation;
+}
+
+/* Notch / home-indicator padding helpers */
+.safe-px {
+  padding-left: max(1rem, env(safe-area-inset-left));
+  padding-right: max(1rem, env(safe-area-inset-right));
+}
+
+.safe-pb {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
 }
 
 a {

@@ -1,0 +1,79 @@
+# MelFlix deploy (Milestone 6)
+
+Run Jellyfin, the built React app, and Caddy as one Compose stack. The browser talks to a **single origin** (`/` for MelFlix, `/jellyfin` for the API and streams).
+
+## Production Compose
+
+From the repo root (with Docker Desktop / Engine running):
+
+```bash
+cp .env.example .env
+# Edit MELFLIX_MEDIA_PATH and other paths if needed
+docker compose up -d --build
+```
+
+Open:
+
+| URL | Purpose |
+|-----|---------|
+| http://localhost/ | MelFlix (Caddy → web) |
+| http://localhost/jellyfin/ | Jellyfin via same origin |
+| http://localhost:8096/ | Jellyfin direct (optional; useful for first-time wizard) |
+
+Sign in with a Jellyfin user. On a phone (same LAN or Tailscale), open the MelFlix URL and use **Add to Home Screen** / install when the browser offers it.
+
+### Rebuild the frontend after code changes
+
+```bash
+docker compose up -d --build web
+```
+
+## Tailscale (remote access, no open ports)
+
+Do **not** port-forward MelFlix or Jellyfin to the public internet.
+
+1. Install [Tailscale](https://tailscale.com/) on the MelFlix host and on Melissa’s phone/laptop.
+2. Sign both devices into the same Tailscale account (or share the machine).
+3. On the host, note the Tailscale IP or MagicDNS name (e.g. `melflix-pc`).
+4. Set in `.env` (optional but helps Jellyfin absolute URLs):
+
+   ```env
+   MELFLIX_PUBLIC_URL=http://melflix-pc
+   ```
+
+5. Restart Compose, then open `http://melflix-pc/` (or the Tailscale IP) from the phone.
+
+HTTPS via Tailscale Serve / Funnel is optional; for a private tailnet, HTTP on the MagicDNS name is enough for installable PWA on many phones. Prefer Tailscale Serve if you want HTTPS without exposing the machine.
+
+## Backup routine
+
+Irreplaceable pieces:
+
+| What | Typical path (Compose defaults) | Notes |
+|------|----------------------------------|--------|
+| Jellyfin config + DB | `./jellyfin/config` | Includes SQLite (`data/jellyfin.db` or similar) and metadata |
+| Jellyfin cache | `./jellyfin/cache` | Safe to drop; rebuilds |
+| Media library | `MELFLIX_MEDIA_PATH` (default `./media`) | Keep a second copy of home videos offsite |
+
+Suggested cadence:
+
+1. **Weekly** — copy `jellyfin/config` to an external drive or cloud sync folder while containers are stopped (`docker compose stop jellyfin`), or use a consistent snapshot if your backup tool supports live files.
+2. **After big library changes** — verify the media drive backup finished (photos/home movies first).
+3. **Before upgrades** — snapshot `jellyfin/config` so you can roll back.
+
+Example (host PowerShell, adjust destination):
+
+```powershell
+docker compose stop jellyfin
+Copy-Item -Recurse -Force .\jellyfin\config D:\Backups\melflix-jellyfin-config-$(Get-Date -Format yyyyMMdd)
+docker compose start jellyfin
+```
+
+## Dev vs production
+
+| Mode | How |
+|------|-----|
+| Dev | `cd web && npm run dev` — Vite proxies `/jellyfin` → `JELLYFIN_PROXY_TARGET` |
+| Prod | `docker compose up -d --build` — Caddy terminates HTTP and proxies |
+
+PWA service worker is enabled for production builds only; it does not cache `/jellyfin` streams.

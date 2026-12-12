@@ -1,6 +1,7 @@
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig, loadEnv } from 'vite'
+import { VitePWA } from 'vite-plugin-pwa'
 
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
@@ -8,7 +9,57 @@ export default defineConfig(({ mode }) => {
   const jellyfinTarget = env.JELLYFIN_PROXY_TARGET || 'http://localhost:8096'
 
   return {
-    plugins: [react(), tailwindcss()],
+    plugins: [
+      react(),
+      tailwindcss(),
+      VitePWA({
+        registerType: 'autoUpdate',
+        includeAssets: [
+          'favicon.svg',
+          'icons/icon-192.png',
+          'icons/icon-512.png',
+          'icons/apple-touch-icon.png',
+        ],
+        manifest: {
+          name: 'MelFlix',
+          short_name: 'MelFlix',
+          description: 'Personal streaming for your Jellyfin library.',
+          theme_color: '#12100e',
+          background_color: '#12100e',
+          display: 'standalone',
+          orientation: 'any',
+          start_url: '/',
+          scope: '/',
+          icons: [
+            {
+              src: 'icons/icon-192.png',
+              sizes: '192x192',
+              type: 'image/png',
+            },
+            {
+              src: 'icons/icon-512.png',
+              sizes: '512x512',
+              type: 'image/png',
+            },
+            {
+              src: 'icons/icon-512.png',
+              sizes: '512x512',
+              type: 'image/png',
+              purpose: 'maskable',
+            },
+          ],
+        },
+        workbox: {
+          // Never treat Jellyfin API/streams as SPA navigations or cache them.
+          navigateFallback: '/index.html',
+          navigateFallbackDenylist: [/^\/jellyfin/],
+          globPatterns: ['**/*.{js,css,html,ico,svg,png,webp,woff2}'],
+        },
+        devOptions: {
+          enabled: false,
+        },
+      }),
+    ],
     server: {
       proxy: {
         // Same-origin /jellyfin → Jellyfin server (avoids CORS in dev)

@@ -6,7 +6,7 @@ A personal Netflix-style streaming app for Melissa, built on [Jellyfin](https://
 
 - Browse owned media as posters, rows, and detail pages
 - Reliable in-browser playback with resume, subtitles, and audio tracks
-- Work well on laptop and phone (PWA later)
+- Work well on laptop and phone (installable PWA)
 - Features that only make sense for two people (shared watchlist, movie-night picker)
 - Cost nothing beyond hardware you already have
 
@@ -19,18 +19,18 @@ A personal Netflix-style streaming app for Melissa, built on [Jellyfin](https://
 
 ## Quick start
 
-### 1. Jellyfin (Milestone 0)
+### 1. Jellyfin only (first-time library setup)
 
 Prerequisites: [Docker Desktop](https://www.docker.com/products/docker-desktop/) (or Docker Engine + Compose), plus a few test media files (see [`media/README.md`](media/README.md)).
 
 ```bash
 cp .env.example .env
-docker compose up -d
+docker compose up -d jellyfin
 ```
 
 Open http://localhost:8096, finish the wizard, add a library pointed at `/media`, create two users, and confirm playback in Jellyfin’s UI.
 
-### 2. MelFlix web app (Milestone 1)
+### 2. MelFlix web app (dev)
 
 ```bash
 cd web
@@ -42,18 +42,28 @@ Open the Vite URL (usually http://localhost:5173), sign in with either Jellyfin 
 
 The Vite proxy maps `/jellyfin` → your Jellyfin server so the browser stays on one origin (no CORS).
 
-## Architecture (target)
+### 3. Full stack (production-style)
+
+Builds the React app, serves it behind Caddy with Jellyfin at `/jellyfin`:
+
+```bash
+docker compose up -d --build
+```
+
+Open http://localhost/ — see [`docs/deploy.md`](docs/deploy.md) for Tailscale remote access, PWA install, and backups.
+
+## Architecture
 
 ```text
-Browser (React app)
+Browser (React app / PWA)
   |
   +-- Caddy (single origin)
-        +-- /         -> MelFlix frontend
+        +-- /         -> MelFlix frontend (nginx)
         +-- /jellyfin -> Jellyfin (:8096)
         +-- /api      -> extras API (Milestone 7)
 ```
 
-Dev today uses Vite’s proxy instead of Caddy. Remote access later: Tailscale only — no open ports.
+Dev uses Vite’s proxy instead of Caddy. Remote access: Tailscale only — no open ports.
 
 ## Roadmap
 
@@ -64,12 +74,12 @@ Dev today uses Vite’s proxy instead of Caddy. Remote access later: Tailscale o
 | 2 | Library browsing (rows, posters, hero) |
 | 3 | Detail pages |
 | 4 | Video playback |
-| 5 | Search and navigation polish ← **you are here** |
-| 6 | Mobile, PWA, Docker deploy |
+| 5 | Search and navigation polish |
+| 6 | Mobile, PWA, Docker deploy ← **you are here** |
 | 7 | Couple features (watchlist, picker) |
 | 8 | Stretch goals |
 
-Full plan: [`docs/design.md`](docs/design.md) and [`docs/Melflix_Design_Document.pdf`](docs/Melflix_Design_Document.pdf).
+Full plan: [`docs/design.md`](docs/design.md) and [`docs/Melflix_Design_Document.pdf`](docs/Melflix_Design_Document.pdf). Deploy notes: [`docs/deploy.md`](docs/deploy.md).
 
 ## License / content
 

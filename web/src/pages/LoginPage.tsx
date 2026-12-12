@@ -97,7 +97,7 @@ export function LoginPage() {
           <button
             type="submit"
             disabled={submitting || !username.trim()}
-            className="mt-2 rounded-md bg-[var(--brand)] px-4 py-2.5 font-medium text-[var(--brand-ink)] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60"
+            className="mt-2 min-h-11 rounded-md bg-[var(--brand)] px-4 py-2.5 font-medium text-[var(--brand-ink)] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {submitting ? 'Signing in…' : 'Sign in'}
           </button>
