@@ -52,7 +52,7 @@ export default defineConfig(({ mode }) => {
         workbox: {
           // Never treat Jellyfin API/streams as SPA navigations or cache them.
           navigateFallback: '/index.html',
-          navigateFallbackDenylist: [/^\/jellyfin/],
+          navigateFallbackDenylist: [/^\/jellyfin/, /^\/yt/],
           globPatterns: ['**/*.{js,css,html,ico,svg,png,webp,woff2}'],
         },
         devOptions: {
@@ -67,6 +67,13 @@ export default defineConfig(({ mode }) => {
           target: jellyfinTarget,
           changeOrigin: true,
           rewrite: (path) => path.replace(/^\/jellyfin/, ''),
+        },
+        // Same-origin /yt → YouTube Atom feeds (avoids CORS in dev)
+        '/yt': {
+          target: 'https://www.youtube.com',
+          changeOrigin: true,
+          secure: true,
+          rewrite: (path) => path.replace(/^\/yt/, ''),
         },
       },
     },

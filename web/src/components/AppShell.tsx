@@ -37,6 +37,9 @@ export function AppShell() {
               <NavLink to="/library" className={navClass}>
                 Library
               </NavLink>
+              <NavLink to="/youtube" className={navClass}>
+                YouTube
+              </NavLink>
               <NavLink to="/favorites" className={navClass}>
                 Favorites
               </NavLink>
@@ -81,6 +84,9 @@ export function AppShell() {
               </NavLink>
               <NavLink to="/library" className={navClass}>
                 Library
+              </NavLink>
+              <NavLink to="/youtube" className={navClass}>
+                YouTube
               </NavLink>
               <NavLink to="/favorites" className={navClass}>
                 Favorites

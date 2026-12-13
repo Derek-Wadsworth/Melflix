@@ -20,6 +20,13 @@
 		redir /jellyfin/ 308
 	}
 
+	# YouTube Atom feeds (channel catalogs). Strip /yt so upstream sees /feeds/...
+	handle_path /yt/* {
+		reverse_proxy https://www.youtube.com {
+			header_up Host www.youtube.com
+		}
+	}
+
 	handle {
 		reverse_proxy web:80
 	}

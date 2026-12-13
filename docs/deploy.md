@@ -18,6 +18,7 @@ Open:
 |-----|---------|
 | http://localhost/ | MelFlix (Caddy → web) |
 | http://localhost/jellyfin/ | Jellyfin via same origin |
+| http://localhost/yt/feeds/… | YouTube Atom feeds (proxied; used by curated YouTube rows) |
 | http://localhost:8096/ | Jellyfin direct (optional; useful for first-time wizard) |
 
 Sign in with a Jellyfin user. On a phone (same LAN or Tailscale), open the MelFlix URL and use **Add to Home Screen** / install when the browser offers it.
@@ -76,4 +77,8 @@ docker compose start jellyfin
 | Dev | `cd web && npm run dev` — Vite proxies `/jellyfin` → `JELLYFIN_PROXY_TARGET` |
 | Prod | `docker compose up -d --build` — Caddy terminates HTTP and proxies |
 
-PWA service worker is enabled for production builds only; it does not cache `/jellyfin` streams.
+PWA service worker is enabled for production builds only; it does not cache `/jellyfin` streams or `/yt` feed requests.
+
+### Curated YouTube channels
+
+Channel list lives in `web/src/lib/youtubeChannels.ts`. After changing channels or YouTube UI, rebuild the web image (`docker compose up -d --build web`) and restart Caddy if you changed the Caddyfile (`docker compose up -d caddy`).

@@ -2,11 +2,17 @@ import { useQuery } from '@tanstack/react-query'
 import { useAuth } from '../auth/AuthContext'
 import { HeroBanner } from '../components/HeroBanner'
 import { MediaRow } from '../components/MediaRow'
+import { YouTubeRow } from '../components/YouTubeRow'
 import {
   fetchItemsByKind,
   fetchLatestItems,
   fetchResumeItems,
 } from '../lib/library'
+import {
+  YOUTUBE_CHANNELS,
+  fetchChannelVideos,
+  type YouTubeChannel,
+} from '../lib/youtube'
 
 export function HomePage() {
   const { session } = useAuth()
@@ -78,6 +84,9 @@ export function HomePage() {
           isLoading={moviesQuery.isLoading}
           isError={moviesQuery.isError}
         />
+        {YOUTUBE_CHANNELS.map((channel) => (
+          <HomeYouTubeChannelRow key={channel.id} channel={channel} />
+        ))}
         <MediaRow
           title="Shows"
           items={showsQuery.data?.items}
@@ -92,5 +101,22 @@ export function HomePage() {
         />
       </div>
     </div>
+  )
+}
+
+function HomeYouTubeChannelRow({ channel }: { channel: YouTubeChannel }) {
+  const query = useQuery({
+    queryKey: ['youtube', 'channel', channel.id],
+    queryFn: ({ signal }) => fetchChannelVideos(channel, signal),
+    staleTime: 1000 * 60 * 30,
+  })
+
+  return (
+    <YouTubeRow
+      title={channel.name}
+      videos={query.data}
+      isLoading={query.isLoading}
+      isError={query.isError}
+    />
   )
 }

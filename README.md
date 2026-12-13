@@ -60,8 +60,11 @@ Browser (React app / PWA)
   +-- Caddy (single origin)
         +-- /         -> MelFlix frontend (nginx)
         +-- /jellyfin -> Jellyfin (:8096)
+        +-- /yt       -> YouTube Atom feeds (curated channels)
         +-- /api      -> extras API (Milestone 7)
 ```
+
+Curated YouTube rows (e.g. Stephanie Soo) appear on Home and under **YouTube**. Edit channels in `web/src/lib/youtubeChannels.ts`. Playback uses YouTube’s official embed — videos are not downloaded.
 
 Dev uses Vite’s proxy instead of Caddy. Remote access: Tailscale only — no open ports.
 

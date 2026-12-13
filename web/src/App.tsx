@@ -9,6 +9,8 @@ import { LibraryPage } from './pages/LibraryPage'
 import { LoginPage } from './pages/LoginPage'
 import { SearchPage } from './pages/SearchPage'
 import { WatchPage } from './pages/WatchPage'
+import { YouTubePage } from './pages/YouTubePage'
+import { YouTubeWatchPage } from './pages/YouTubeWatchPage'
 
 export default function App() {
   return (
@@ -18,9 +20,11 @@ export default function App() {
           <Route path="/login" element={<LoginPage />} />
           <Route element={<ProtectedRoute />}>
             <Route path="watch/:itemId" element={<WatchPage />} />
+            <Route path="youtube/watch/:videoId" element={<YouTubeWatchPage />} />
             <Route element={<AppShell />}>
               <Route index element={<HomePage />} />
               <Route path="library" element={<LibraryPage />} />
+              <Route path="youtube" element={<YouTubePage />} />
               <Route path="favorites" element={<FavoritesPage />} />
               <Route path="search" element={<SearchPage />} />
               <Route path="title/:itemId" element={<DetailPage />} />
