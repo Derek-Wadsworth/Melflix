@@ -26,6 +26,8 @@ const DETAIL_FIELDS = [
   ItemFields.People,
   ItemFields.PrimaryImageAspectRatio,
   ItemFields.MediaSources,
+  ItemFields.DateCreated,
+  ItemFields.ChildCount,
 ]
 
 export type LibraryKind = 'Movie' | 'Series' | 'Video' | 'all'
@@ -183,6 +185,62 @@ export async function fetchNextUpEpisode(
     enableImages: true,
   })
   return data.Items?.[0] ?? null
+}
+
+/**
+ * Episode to start when "Play" is pressed on a series: the next unwatched
+ * episode, or the very first one when everything has been watched.
+ */
+export async function fetchSeriesPlayTarget(
+  userId: string,
+  seriesId: string,
+): Promise<BaseItemDto | null> {
+  const nextUp = await fetchNextUpEpisode(userId, seriesId)
+  if (nextUp) return nextUp
+
+  const { data } = await getTvShowsApi(getJellyfinApi()).getEpisodes({
+    seriesId,
+    userId,
+    limit: 1,
+    fields: DETAIL_FIELDS,
+    enableUserData: true,
+    enableImages: true,
+  })
+  return data.Items?.[0] ?? null
+}
+
+/** Most recently played movie/show/video, used for "Because you watched…". */
+export async function fetchLastPlayedItem(userId: string): Promise<BaseItemDto | null> {
+  const { data } = await getItemsApi(getJellyfinApi()).getItems({
+    userId,
+    recursive: true,
+    includeItemTypes: [BaseItemKind.Movie, BaseItemKind.Episode, BaseItemKind.Video],
+    filters: [ItemFilter.IsPlayed],
+    sortBy: [ItemSortBy.DatePlayed],
+    sortOrder: [SortOrder.Descending],
+    limit: 1,
+    fields: DETAIL_FIELDS,
+    enableUserData: true,
+    enableImages: true,
+  })
+  return data.Items?.[0] ?? null
+}
+
+/** Personal thumbs-up (Jellyfin "Likes"). Pass false to clear it. */
+export async function setItemLiked(
+  userId: string,
+  itemId: string,
+  liked: boolean,
+): Promise<UserItemDataDto> {
+  const api = getUserLibraryApi(getJellyfinApi())
+  const { data } = liked
+    ? await api.updateUserItemRating({ userId, itemId, likes: true })
+    : await api.deleteUserItemRating({ userId, itemId })
+  return data
+}
+
+export function isLikedItem(item: BaseItemDto): boolean {
+  return item.UserData?.Likes === true
 }
 
 export async function searchItems(

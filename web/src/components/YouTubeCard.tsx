@@ -4,43 +4,46 @@ import {
   youtubeWatchPath,
   type YouTubeVideo,
 } from '../lib/youtube'
+import { PlayIcon } from './icons'
 
 type YouTubeCardProps = {
   video: YouTubeVideo
-  size?: 'row' | 'grid'
+  /** Show the channel name in the caption (mixed lists). */
+  showChannel?: boolean
 }
 
-export function YouTubeCard({ video, size = 'row' }: YouTubeCardProps) {
-  const widthClass = size === 'grid' ? 'w-full' : 'w-[16rem] sm:w-[18rem]'
+/** 16:9 card for a YouTube video; plays in the embedded player. */
+export function YouTubeCard({ video, showChannel = false }: YouTubeCardProps) {
   const published = formatPublishedDate(video.publishedAt)
+  const meta = [showChannel ? video.channelName : null, published].filter(Boolean).join(' · ')
 
   return (
     <Link
       to={youtubeWatchPath(video.id)}
       state={{ video }}
-      className={`group ${widthClass} shrink-0 text-left no-underline outline-none`}
+      className="group/card block rounded-[4px] no-underline"
     >
-      <div className="relative aspect-video overflow-hidden rounded-md bg-[var(--surface)] ring-1 ring-[var(--border)] transition duration-200 group-hover:ring-[var(--brand)] group-focus-visible:ring-2 group-focus-visible:ring-[var(--brand)]">
+      <div className="relative aspect-video overflow-hidden rounded-[4px] bg-[var(--surface)]">
         <img
           src={video.thumbnailUrl}
           alt=""
           loading="lazy"
-          className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
+          decoding="async"
+          className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 ease-out group-hover/card:scale-105"
         />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent opacity-80" />
-        <span className="absolute bottom-2 left-2 rounded bg-black/70 px-1.5 py-0.5 text-[0.65rem] font-medium uppercase tracking-wide text-[var(--text-strong)]">
-          YouTube
+        <span
+          aria-hidden
+          className="absolute inset-0 flex items-center justify-center bg-black/35 opacity-0 transition-opacity duration-200 group-hover/card:opacity-100 group-focus-visible/card:opacity-100"
+        >
+          <span className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-white bg-black/50 text-xl text-white">
+            <PlayIcon />
+          </span>
         </span>
       </div>
-      <div className="mt-2 px-0.5">
-        <p className="line-clamp-2 text-sm font-medium text-[var(--text-strong)] transition group-hover:text-[var(--brand)]">
-          {video.title}
-        </p>
-        <p className="mt-0.5 line-clamp-1 text-xs text-[var(--muted)]">
-          {video.channelName}
-          {published ? ` · ${published}` : ''}
-        </p>
-      </div>
+      <p className="m-0 mt-2 line-clamp-2 text-sm font-medium leading-snug text-[var(--text)]">
+        {video.title}
+      </p>
+      {meta ? <p className="m-0 mt-1 text-xs text-[var(--muted)]">{meta}</p> : null}
     </Link>
   )
 }

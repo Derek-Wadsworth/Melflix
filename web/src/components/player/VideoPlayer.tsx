@@ -1,16 +1,13 @@
 import Hls from 'hls.js'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useQuery } from '@tanstack/react-query'
+import { BaseItemKind } from '@jellyfin/sdk/lib/generated-client/models/base-item-kind'
+import type { BaseItemDto } from '@jellyfin/sdk/lib/generated-client/models/base-item-dto'
 import {
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-  type ChangeEvent,
-  type KeyboardEvent as ReactKeyboardEvent,
-} from 'react'
-import {
+  fetchSkipSegments,
   findSubtitleStream,
-  formatPlayerTime,
   getOverlaySubtitleTracks,
+  getTrickplaySheet,
   isImageSubtitleStream,
   reportPlaybackProgress,
   reportPlaybackStart,
@@ -18,11 +15,20 @@ import {
   resolvePlayback,
   secondsToTicks,
   ticksToSeconds,
+  type PlayMethodKind,
   type ResolvedPlayback,
-  type StreamTrack,
 } from '../../lib/playback'
-import type { BaseItemDto } from '@jellyfin/sdk/lib/generated-client/models/base-item-dto'
-import { getItemTitle } from '../../lib/library'
+import { primaryButton, translucentButton } from '../../lib/styles'
+import { PlayerControls, type PlayerPrompt } from './PlayerControls'
+
+const STREAM_LABELS: Record<PlayMethodKind, string> = {
+  DirectPlay: 'Direct play',
+  DirectStream: 'Direct stream',
+  Transcode: 'Transcoding',
+}
+
+/** Controls fade out this long after the last mouse movement or key press. */
+const CONTROLS_HIDE_MS = 3000
 
 type VideoPlayerProps = {
   userId: string
@@ -58,9 +64,35 @@ export function VideoPlayer({
   const [controlsVisible, setControlsVisible] = useState(true)
   const [audioIndex, setAudioIndex] = useState<number | null>(null)
   const [subtitleIndex, setSubtitleIndex] = useState<number | null>(null)
+  const [bufferedEnd, setBufferedEnd] = useState(0)
+  const [fullscreen, setFullscreen] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
+  const menuOpenRef = useRef(false)
 
   const itemId = item.Id!
-  const title = getItemTitle(item)
+  const isEpisode = item.Type === BaseItemKind.Episode
+  const title = (isEpisode ? item.SeriesName : item.Name) ?? item.Name ?? 'Untitled'
+  const subtitle = isEpisode
+    ? [
+        item.ParentIndexNumber != null && item.IndexNumber != null
+          ? `S${item.ParentIndexNumber}:E${item.IndexNumber}`
+          : null,
+        item.Name,
+      ]
+        .filter(Boolean)
+        .join(' · ')
+    : null
+
+  // Intro/credits markers are optional extras: never block or retry playback over them.
+  const segmentsQuery = useQuery({
+    queryKey: ['playback', 'segments', itemId],
+    queryFn: () => fetchSkipSegments(itemId),
+    staleTime: Infinity,
+    retry: false,
+  })
+
+  const mediaSourceId = playback?.mediaSourceId
+  const trickplay = useMemo(() => getTrickplaySheet(item, mediaSourceId), [item, mediaSourceId])
 
   const clearHideTimer = () => {
     if (hideTimerRef.current != null) {
@@ -74,7 +106,7 @@ export function VideoPlayer({
     clearHideTimer()
     hideTimerRef.current = window.setTimeout(() => {
       if (!videoRef.current?.paused) setControlsVisible(false)
-    }, 2800)
+    }, CONTROLS_HIDE_MS)
   }, [])
 
   const destroyHls = () => {
@@ -314,58 +346,105 @@ export function VideoPlayer({
     bumpControls()
   }, [bumpControls])
 
+  const seekTo = useCallback(
+    (seconds: number) => {
+      const video = videoRef.current
+      if (!video || !Number.isFinite(video.duration)) return
+      const next = Math.min(Math.max(0, seconds), video.duration)
+      video.currentTime = next
+      setCurrentTime(next)
+      bumpControls()
+    },
+    [bumpControls],
+  )
+
+  const changeVolume = useCallback(
+    (next: number) => {
+      const video = videoRef.current
+      if (!video) return
+      const clamped = Math.min(1, Math.max(0, next))
+      video.volume = clamped
+      video.muted = clamped === 0
+      bumpControls()
+    },
+    [bumpControls],
+  )
+
+  const toggleMute = useCallback(() => {
+    const video = videoRef.current
+    if (!video) return
+    const unmuting = video.muted || video.volume === 0
+    video.muted = !unmuting
+    if (unmuting && video.volume === 0) video.volume = 0.5
+    bumpControls()
+  }, [bumpControls])
+
+  const onMenuOpenChange = useCallback((open: boolean) => {
+    menuOpenRef.current = open
+    setMenuOpen(open)
+  }, [])
+
+  useEffect(() => {
+    const onChange = () => setFullscreen(Boolean(document.fullscreenElement))
+    document.addEventListener('fullscreenchange', onChange)
+    return () => document.removeEventListener('fullscreenchange', onChange)
+  }, [])
+
+  // Keyboard shortcuts: Space/K play, ←/→ seek, ↑/↓ volume, M mute, F full screen.
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
-      if (event.target instanceof HTMLInputElement || event.target instanceof HTMLSelectElement) {
-        return
-      }
+      if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return
+      const target = event.target instanceof Element ? event.target : null
+      if (target?.closest('select, textarea, input:not([type="range"])')) return
+      // Sliders use the arrow keys themselves; buttons already act on Space.
+      const onSlider = Boolean(target?.closest('input[type="range"], [role="slider"]'))
+      const onButton = Boolean(target?.closest('button, a'))
+      const video = videoRef.current
+
+      bumpControls()
+
       switch (event.key.toLowerCase()) {
         case ' ':
+          if (onButton) return
+          event.preventDefault()
+          togglePlay()
+          break
         case 'k':
           event.preventDefault()
           togglePlay()
           break
         case 'arrowleft':
+          if (onSlider) return
           event.preventDefault()
           seekBy(-10)
           break
         case 'arrowright':
+          if (onSlider) return
           event.preventDefault()
           seekBy(10)
           break
         case 'arrowup':
+          if (onSlider) return
           event.preventDefault()
-          setVolume((value) => {
-            const next = Math.min(1, value + 0.05)
-            if (videoRef.current) videoRef.current.volume = next
-            return next
-          })
-          bumpControls()
+          if (video) changeVolume((video.muted ? 0 : video.volume) + 0.05)
           break
         case 'arrowdown':
+          if (onSlider) return
           event.preventDefault()
-          setVolume((value) => {
-            const next = Math.max(0, value - 0.05)
-            if (videoRef.current) videoRef.current.volume = next
-            return next
-          })
-          bumpControls()
+          if (video) changeVolume((video.muted ? 0 : video.volume) - 0.05)
           break
         case 'm':
           event.preventDefault()
-          setMuted((value) => {
-            const next = !value
-            if (videoRef.current) videoRef.current.muted = next
-            return next
-          })
-          bumpControls()
+          toggleMute()
           break
         case 'f':
           event.preventDefault()
           toggleFullscreen()
           break
         case 'escape':
-          if (!document.fullscreenElement) onBack()
+          // Escape first closes an open menu, then full screen, then the player.
+          if (menuOpenRef.current || document.fullscreenElement) return
+          onBack()
           break
         default:
           break
@@ -373,7 +452,7 @@ export function VideoPlayer({
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [bumpControls, onBack, seekBy, toggleFullscreen, togglePlay])
+  }, [bumpControls, changeVolume, onBack, seekBy, toggleFullscreen, toggleMute, togglePlay])
 
   async function maybeReportProgress(force = false) {
     const video = videoRef.current
@@ -394,12 +473,50 @@ export function VideoPlayer({
     }
   }
 
+  function updateBuffered(video: HTMLVideoElement) {
+    const { buffered, currentTime: position } = video
+    let end = 0
+    for (let i = 0; i < buffered.length; i += 1) {
+      if (buffered.start(i) <= position + 0.5 && buffered.end(i) >= position) {
+        end = Math.max(end, buffered.end(i))
+      }
+    }
+    setBufferedEnd(end)
+  }
+
+  // "Skip Intro" while inside an intro marker; "Next Episode" once the credits start.
+  const segments = segmentsQuery.data ?? []
+  const intro = segments.find(
+    (segment) =>
+      segment.type === 'Intro' && currentTime >= segment.start && currentTime < segment.end - 1,
+  )
+  const outro = segments.find((segment) => segment.type === 'Outro')
+  const inCredits =
+    duration > 120 && (outro ? currentTime >= outro.start : duration - currentTime <= 30)
+
+  let prompt: PlayerPrompt | null = null
+  if (!error && !loading) {
+    if (intro) {
+      prompt = { label: 'Skip Intro', onSelect: () => seekTo(intro.end) }
+    } else if (nextEpisode && onNextEpisode && inCredits) {
+      prompt = { label: 'Next Episode', onSelect: onNextEpisode }
+    }
+  }
+
+  const controlsShown = controlsVisible || !playing || menuOpen
+  const streamInfo = playback
+    ? `Playback: ${STREAM_LABELS[playback.method]}${playback.isHls ? ' (HLS)' : ''}`
+    : null
+
   return (
     <div
       ref={containerRef}
-      className="relative flex h-svh w-full flex-col bg-black text-[var(--text)]"
+      className={`relative h-svh w-full overflow-hidden bg-black text-white ${
+        controlsShown ? '' : 'cursor-none'
+      }`}
       onMouseMove={bumpControls}
       onClick={bumpControls}
+      onFocusCapture={bumpControls}
     >
       <video
         ref={videoRef}
@@ -407,8 +524,10 @@ export function VideoPlayer({
         playsInline
         preload="auto"
         onClick={(event) => {
-          event.stopPropagation()
-          togglePlay()
+          // A tap with the controls hidden only brings them back.
+          const touch = (event.nativeEvent as PointerEvent).pointerType === 'touch'
+          if (touch && !controlsShown) bumpControls()
+          else togglePlay()
         }}
         onPlay={() => {
           setPlaying(true)
@@ -430,8 +549,10 @@ export function VideoPlayer({
         onPlaying={() => setLoading(false)}
         onTimeUpdate={(event) => {
           setCurrentTime(event.currentTarget.currentTime)
+          updateBuffered(event.currentTarget)
           void maybeReportProgress()
         }}
+        onProgress={(event) => updateBuffered(event.currentTarget)}
         onDurationChange={(event) => setDuration(event.currentTarget.duration || 0)}
         onVolumeChange={(event) => {
           setVolume(event.currentTarget.volume)
@@ -450,190 +571,74 @@ export function VideoPlayer({
       {loading && !error ? (
         <div
           className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black"
-          aria-busy="true"
-          aria-label="Loading"
+          role="status"
+          aria-label="Loading video"
         >
           <div
-            className="h-10 w-10 animate-spin rounded-full border-[3px] border-[var(--muted)] border-t-[var(--text-strong)]"
+            className="h-12 w-12 animate-spin rounded-full border-[3px] border-white/25 border-t-[var(--brand)]"
             role="presentation"
           />
         </div>
       ) : null}
 
-      {error ? (
-        <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-black/80 px-6 text-center">
-          <p className="max-w-md text-[var(--danger)]">{error}</p>
-          <button
-            type="button"
-            onClick={() => void loadPlayback({
-              audioStreamIndex: audioIndex ?? undefined,
-            })}
-            className="rounded-md bg-[var(--brand)] px-4 py-2 text-sm font-medium text-[var(--brand-ink)]"
-          >
-            Retry
-          </button>
-          <button type="button" onClick={onBack} className="text-sm text-[var(--muted)]">
-            Back
-          </button>
-        </div>
-      ) : null}
-
-      <div
-        className={`pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.7)_0%,transparent_28%,transparent_62%,rgba(0,0,0,0.82)_100%)] transition-opacity duration-300 ${
-          controlsVisible || !playing ? 'opacity-100' : 'opacity-0'
-        }`}
+      <PlayerControls
+        visible={controlsShown}
+        title={title}
+        subtitle={subtitle}
+        playing={playing}
+        currentTime={currentTime}
+        duration={duration}
+        bufferedEnd={bufferedEnd}
+        volume={volume}
+        muted={muted}
+        fullscreen={fullscreen}
+        audioTracks={playback?.audioTracks ?? []}
+        subtitleTracks={playback?.subtitleTracks ?? []}
+        audioIndex={audioIndex ?? playback?.audioStreamIndex ?? 0}
+        subtitleIndex={subtitleIndex ?? playback?.subtitleStreamIndex ?? -1}
+        streamInfo={streamInfo}
+        trickplay={trickplay}
+        prompt={prompt}
+        onBack={onBack}
+        onTogglePlay={togglePlay}
+        onSeek={seekTo}
+        onSeekBy={seekBy}
+        onVolumeChange={changeVolume}
+        onToggleMute={toggleMute}
+        onSelectAudio={(index) => {
+          setAudioIndex(index)
+          void loadPlayback({ audioStreamIndex: index })
+        }}
+        onSelectSubtitle={selectSubtitle}
+        onNextEpisode={nextEpisode && onNextEpisode ? onNextEpisode : undefined}
+        onToggleFullscreen={toggleFullscreen}
+        onMenuOpenChange={onMenuOpenChange}
       />
 
-      <div
-        className={`absolute inset-x-0 top-0 z-10 flex items-start justify-between gap-4 px-4 pt-[max(1rem,env(safe-area-inset-top))] transition-opacity duration-300 sm:px-6 ${
-          controlsVisible || !playing ? 'opacity-100' : 'pointer-events-none opacity-0'
-        }`}
-      >
-        <button
-          type="button"
-          onClick={onBack}
-          className="min-h-11 rounded-md border border-white/20 bg-black/40 px-4 py-2 text-sm backdrop-blur-sm transition hover:border-[var(--brand)]"
+      {error ? (
+        <div
+          role="alert"
+          className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-4 bg-black/85 px-6 text-center"
         >
-          ← Back
-        </button>
-        <div className="min-w-0 text-right">
-          <p className="truncate font-[family-name:var(--font-display)] text-lg text-white sm:text-xl">
-            {title}
-          </p>
-          {playback ? (
-            <p className="text-xs text-white/60">
-              {playback.method}
-              {playback.isHls ? ' · HLS' : ' · Direct'}
-            </p>
-          ) : null}
-        </div>
-      </div>
-
-      <div
-        className={`absolute inset-x-0 bottom-0 z-10 px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-10 transition-opacity duration-300 sm:px-6 ${
-          controlsVisible || !playing ? 'opacity-100' : 'pointer-events-none opacity-0'
-        }`}
-        onKeyDown={(event: ReactKeyboardEvent) => event.stopPropagation()}
-      >
-        <input
-          type="range"
-          min={0}
-          max={duration || 0}
-          step={0.1}
-          value={Number.isFinite(currentTime) ? currentTime : 0}
-          onChange={(event) => {
-            const next = Number(event.target.value)
-            if (videoRef.current) videoRef.current.currentTime = next
-            setCurrentTime(next)
-            bumpControls()
-          }}
-          className="mb-3 h-8 w-full accent-[var(--brand)]"
-          aria-label="Seek"
-        />
-
-        <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-          <button
-            type="button"
-            onClick={togglePlay}
-            className="min-h-11 min-w-16 rounded-md bg-[var(--brand)] px-4 py-2 text-sm font-medium text-[var(--brand-ink)]"
-          >
-            {playing ? 'Pause' : 'Play'}
-          </button>
-
-          <span className="text-sm text-white/80 tabular-nums">
-            {formatPlayerTime(currentTime)} / {formatPlayerTime(duration)}
-          </span>
-
-          <label className="ml-auto hidden items-center gap-2 text-sm text-white/80 sm:flex">
-            Vol
-            <input
-              type="range"
-              min={0}
-              max={1}
-              step={0.01}
-              value={muted ? 0 : volume}
-              onChange={(event) => {
-                const next = Number(event.target.value)
-                setVolume(next)
-                setMuted(next === 0)
-                if (videoRef.current) {
-                  videoRef.current.volume = next
-                  videoRef.current.muted = next === 0
-                }
-                bumpControls()
-              }}
-              className="w-24 accent-[var(--brand)]"
-            />
-          </label>
-
-          <TrackSelect
-            label="Audio"
-            value={audioIndex ?? playback?.audioStreamIndex ?? 0}
-            tracks={playback?.audioTracks ?? []}
-            onChange={(index) => {
-              setAudioIndex(index)
-              void loadPlayback({ audioStreamIndex: index })
-            }}
-          />
-
-          <TrackSelect
-            label="Subs"
-            value={subtitleIndex ?? playback?.subtitleStreamIndex ?? -1}
-            tracks={playback?.subtitleTracks ?? []}
-            onChange={(index) => {
-              selectSubtitle(index)
-            }}
-          />
-
-          {nextEpisode && onNextEpisode ? (
+          <p className="m-0 max-w-md text-[var(--danger)]">{error}</p>
+          <div className="flex gap-3">
             <button
               type="button"
-              onClick={onNextEpisode}
-              className="min-h-11 rounded-md border border-white/20 bg-black/40 px-3 py-2 text-sm transition hover:border-[var(--brand)]"
+              onClick={() =>
+                void loadPlayback({
+                  audioStreamIndex: audioIndex ?? undefined,
+                })
+              }
+              className={`${primaryButton} h-11 px-6`}
             >
-              Next episode
+              Try again
             </button>
-          ) : null}
-
-          <button
-            type="button"
-            onClick={toggleFullscreen}
-            className="min-h-11 rounded-md border border-white/20 bg-black/40 px-3 py-2 text-sm transition hover:border-[var(--brand)]"
-          >
-            Fullscreen
-          </button>
+            <button type="button" onClick={onBack} className={`${translucentButton} h-11 px-6`}>
+              Back
+            </button>
+          </div>
         </div>
-      </div>
+      ) : null}
     </div>
-  )
-}
-
-function TrackSelect({
-  label,
-  value,
-  tracks,
-  onChange,
-}: {
-  label: string
-  value: number
-  tracks: StreamTrack[]
-  onChange: (index: number) => void
-}) {
-  if (tracks.length === 0) return null
-  return (
-    <label className="flex min-h-11 items-center gap-2 text-sm text-white/80">
-      {label}
-      <select
-        value={value}
-        onChange={(event: ChangeEvent<HTMLSelectElement>) => onChange(Number(event.target.value))}
-        className="max-w-36 min-h-11 rounded-md border border-white/20 bg-black/50 px-2 py-2 text-sm text-white sm:max-w-40"
-      >
-        {tracks.map((track) => (
-          <option key={`${label}-${track.index}`} value={track.index}>
-            {track.label}
-          </option>
-        ))}
-      </select>
-    </label>
   )
 }

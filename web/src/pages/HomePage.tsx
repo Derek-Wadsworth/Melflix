@@ -1,12 +1,15 @@
 import { useQuery } from '@tanstack/react-query'
+import { BaseItemKind } from '@jellyfin/sdk/lib/generated-client/models/base-item-kind'
 import { useAuth } from '../auth/AuthContext'
-import { HeroBanner } from '../components/HeroBanner'
+import { Hero } from '../components/Hero'
 import { MediaRow } from '../components/MediaRow'
 import { YouTubeRow } from '../components/YouTubeRow'
 import {
   fetchItemsByKind,
+  fetchLastPlayedItem,
   fetchLatestItems,
   fetchResumeItems,
+  fetchSimilarItems,
 } from '../lib/library'
 import {
   YOUTUBE_CHANNELS,
@@ -50,10 +53,11 @@ export function HomePage() {
     showsQuery.data?.items[0]
 
   const heroLoading =
-    latestQuery.isLoading &&
-    moviesQuery.isLoading &&
-    homeVideosQuery.isLoading &&
-    showsQuery.isLoading
+    !featured &&
+    (latestQuery.isLoading ||
+      moviesQuery.isLoading ||
+      homeVideosQuery.isLoading ||
+      showsQuery.isLoading)
 
   const heroError =
     latestQuery.isError &&
@@ -63,9 +67,10 @@ export function HomePage() {
 
   return (
     <div className="pb-16">
-      <HeroBanner item={featured} isLoading={heroLoading} isError={heroError} />
+      <Hero item={featured} isLoading={heroLoading} isError={heroError} />
 
-      <div className="mt-8 flex flex-col gap-10">
+      {/* Rows ride up over the hero's faded bottom edge on wide screens. */}
+      <div className="relative z-10 mt-6 flex flex-col gap-[clamp(1.75rem,3vw,3rem)] sm:-mt-[clamp(2rem,7vw,7rem)]">
         <MediaRow
           title="Continue Watching"
           items={resumeQuery.data}
@@ -80,27 +85,63 @@ export function HomePage() {
         />
         <MediaRow
           title="Movies"
+          titleTo="/library?type=Movie"
+          shape="poster"
           items={moviesQuery.data?.items}
           isLoading={moviesQuery.isLoading}
           isError={moviesQuery.isError}
         />
-        {YOUTUBE_CHANNELS.map((channel) => (
-          <HomeYouTubeChannelRow key={channel.id} channel={channel} />
-        ))}
         <MediaRow
           title="Shows"
+          titleTo="/library?type=Series"
+          shape="poster"
           items={showsQuery.data?.items}
           isLoading={showsQuery.isLoading}
           isError={showsQuery.isError}
         />
         <MediaRow
           title="Home Videos"
+          titleTo="/library?type=Video"
           items={homeVideosQuery.data?.items}
           isLoading={homeVideosQuery.isLoading}
           isError={homeVideosQuery.isError}
         />
+        <BecauseYouWatchedRow userId={userId} />
+        {YOUTUBE_CHANNELS.map((channel) => (
+          <HomeYouTubeChannelRow key={channel.id} channel={channel} />
+        ))}
       </div>
     </div>
+  )
+}
+
+/** Titles similar to whatever was watched last. Stays hidden until there is something to show. */
+function BecauseYouWatchedRow({ userId }: { userId: string }) {
+  const lastPlayedQuery = useQuery({
+    queryKey: ['library', 'last-played', userId],
+    queryFn: () => fetchLastPlayedItem(userId),
+  })
+
+  const lastPlayed = lastPlayedQuery.data
+  // For an episode, recommend from the show it belongs to.
+  const isEpisode = lastPlayed?.Type === BaseItemKind.Episode
+  const sourceId = (isEpisode ? lastPlayed?.SeriesId : lastPlayed?.Id) ?? undefined
+  const sourceName = (isEpisode ? lastPlayed?.SeriesName : lastPlayed?.Name) ?? undefined
+
+  const similarQuery = useQuery({
+    queryKey: ['library', 'similar', userId, sourceId],
+    queryFn: () => fetchSimilarItems(userId, sourceId!),
+    enabled: Boolean(sourceId),
+  })
+
+  if (!sourceId || !sourceName || !similarQuery.data?.length) return null
+
+  return (
+    <MediaRow
+      title={`Because You Watched ${sourceName}`}
+      shape="poster"
+      items={similarQuery.data}
+    />
   )
 }
 
@@ -114,6 +155,7 @@ function HomeYouTubeChannelRow({ channel }: { channel: YouTubeChannel }) {
   return (
     <YouTubeRow
       title={channel.name}
+      titleTo="/youtube"
       videos={query.data}
       isLoading={query.isLoading}
       isError={query.isError}

@@ -1,8 +1,17 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
-import { AuthProvider } from './auth/AuthContext'
+import { useEffect } from 'react'
+import {
+  BrowserRouter,
+  Navigate,
+  Route,
+  Routes,
+  useLocation,
+  useNavigationType,
+} from 'react-router-dom'
+import { AuthProvider, useAuth } from './auth/AuthContext'
 import { ProtectedRoute } from './auth/ProtectedRoute'
 import { AppShell } from './components/AppShell'
-import { DetailPage } from './pages/DetailPage'
+import { DetailModal } from './components/DetailModal'
+import type { DetailLocationState } from './lib/detailNav'
 import { FavoritesPage } from './pages/FavoritesPage'
 import { HomePage } from './pages/HomePage'
 import { LibraryPage } from './pages/LibraryPage'
@@ -16,23 +25,58 @@ export default function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
-        <Routes>
-          <Route path="/login" element={<LoginPage />} />
-          <Route element={<ProtectedRoute />}>
-            <Route path="watch/:itemId" element={<WatchPage />} />
-            <Route path="youtube/watch/:videoId" element={<YouTubeWatchPage />} />
-            <Route element={<AppShell />}>
-              <Route index element={<HomePage />} />
-              <Route path="library" element={<LibraryPage />} />
-              <Route path="youtube" element={<YouTubePage />} />
-              <Route path="favorites" element={<FavoritesPage />} />
-              <Route path="search" element={<SearchPage />} />
-              <Route path="title/:itemId" element={<DetailPage />} />
-            </Route>
-          </Route>
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
+        <AppRoutes />
       </BrowserRouter>
     </AuthProvider>
   )
+}
+
+function AppRoutes() {
+  const location = useLocation()
+  const navigationType = useNavigationType()
+
+  // A title opened from a page renders as a modal over that page, which stays
+  // mounted (and scrolled where it was) as the "background" location.
+  const background = (location.state as DetailLocationState | null)?.backgroundLocation
+  const pageLocation = background ?? location
+  const { pathname, search } = pageLocation
+
+  // New pages start at the top; Back/Forward keep the browser's restored position.
+  useEffect(() => {
+    if (navigationType !== 'POP') window.scrollTo(0, 0)
+    // Only react to the page changing, not to how we got here.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pathname, search])
+
+  return (
+    <>
+      <Routes location={pageLocation}>
+        <Route path="/login" element={<LoginPage />} />
+        <Route element={<ProtectedRoute />}>
+          <Route path="watch/:itemId" element={<WatchPage />} />
+          <Route path="youtube/watch/:videoId" element={<YouTubeWatchPage />} />
+          <Route element={<AppShell />}>
+            <Route index element={<HomePage />} />
+            <Route path="library" element={<LibraryPage />} />
+            <Route path="youtube" element={<YouTubePage />} />
+            <Route path="favorites" element={<FavoritesPage />} />
+            <Route path="search" element={<SearchPage />} />
+            {/* A direct link to a title shows Home behind the modal. */}
+            <Route path="title/:itemId" element={<HomePage />} />
+          </Route>
+        </Route>
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+
+      <Routes>
+        <Route path="title/:itemId" element={<DetailModalRoute />} />
+        <Route path="*" element={null} />
+      </Routes>
+    </>
+  )
+}
+
+function DetailModalRoute() {
+  const { status } = useAuth()
+  return status === 'authenticated' ? <DetailModal /> : null
 }

@@ -1,15 +1,25 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { Link } from 'react-router-dom'
 import type { BaseItemDto } from '@jellyfin/sdk/lib/generated-client/models/base-item-dto'
-import { getThumbImageUrl } from '../lib/images'
-import { fetchEpisodes, fetchSeasons, formatRuntime } from '../lib/library'
+import { getWideImage } from '../lib/images'
+import {
+  fetchEpisodes,
+  fetchSeasons,
+  formatRuntime,
+  getProgressPercent,
+  isPlayedItem,
+} from '../lib/library'
+import { sectionTitle, selectField } from '../lib/styles'
+import { Artwork } from './Artwork'
+import { CheckIcon, PlayIcon } from './icons'
 
 type SeasonEpisodesProps = {
   userId: string
   seriesId: string
 }
 
+/** Episode list for a show, with a season picker. Each row plays its episode. */
 export function SeasonEpisodes({ userId, seriesId }: SeasonEpisodesProps) {
   const seasonsQuery = useQuery({
     queryKey: ['library', 'seasons', userId, seriesId],
@@ -17,13 +27,10 @@ export function SeasonEpisodes({ userId, seriesId }: SeasonEpisodesProps) {
   })
 
   const seasons = seasonsQuery.data ?? []
-  const [seasonId, setSeasonId] = useState<string>('')
-
-  useEffect(() => {
-    if (!seasonId && seasons[0]?.Id) {
-      setSeasonId(seasons[0].Id)
-    }
-  }, [seasons, seasonId])
+  const [pickedSeasonId, setPickedSeasonId] = useState('')
+  const seasonId = seasons.some((season) => season.Id === pickedSeasonId)
+    ? pickedSeasonId
+    : (seasons[0]?.Id ?? '')
 
   const episodesQuery = useQuery({
     queryKey: ['library', 'episodes', userId, seriesId, seasonId],
@@ -31,110 +38,127 @@ export function SeasonEpisodes({ userId, seriesId }: SeasonEpisodesProps) {
     enabled: Boolean(seasonId),
   })
 
-  if (seasonsQuery.isLoading) {
-    return <p className="text-sm text-[var(--muted)]">Loading seasons…</p>
-  }
-
-  if (seasonsQuery.isError || seasons.length === 0) {
-    return (
-      <p className="text-sm text-[var(--muted)]">
-        No seasons found for this show yet.
-      </p>
-    )
-  }
+  const loading = seasonsQuery.isLoading || (Boolean(seasonId) && episodesQuery.isLoading)
 
   return (
-    <section>
-      <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
-        <h2 className="font-[family-name:var(--font-display)] text-2xl text-[var(--text-strong)]">
+    <section aria-labelledby="episodes-heading">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+        <h3 id="episodes-heading" className={sectionTitle}>
           Episodes
-        </h2>
-        <label className="flex flex-col gap-1 text-xs text-[var(--muted)]">
-          Season
+        </h3>
+        {seasons.length > 1 ? (
           <select
+            aria-label="Season"
             value={seasonId}
-            onChange={(event) => setSeasonId(event.target.value)}
-            className="rounded-md border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--text)]"
+            onChange={(event) => setPickedSeasonId(event.target.value)}
+            className={selectField}
           >
             {seasons.map((season) => (
-              <option key={season.Id} value={season.Id}>
+              <option key={season.Id} value={season.Id ?? ''}>
                 {season.Name ?? `Season ${season.IndexNumber ?? ''}`}
               </option>
             ))}
           </select>
-        </label>
+        ) : seasons.length === 1 ? (
+          <p className="m-0 text-sm font-medium text-[var(--text)]">
+            {seasons[0].Name ?? 'Season 1'}
+          </p>
+        ) : null}
       </div>
 
-      {episodesQuery.isLoading ? (
-        <p className="text-sm text-[var(--muted)]">Loading episodes…</p>
-      ) : episodesQuery.isError ? (
-        <p className="text-sm text-[var(--danger)]">Couldn’t load episodes.</p>
-      ) : (
-        <ul className="flex flex-col gap-3">
-          {(episodesQuery.data ?? []).map((episode) => (
-            <EpisodeRow key={episode.Id} episode={episode} />
+      {loading ? (
+        <ul className="m-0 list-none p-0" aria-busy="true" aria-label="Loading episodes">
+          {Array.from({ length: 4 }, (_, index) => (
+            <li
+              key={index}
+              aria-hidden
+              className="flex items-center gap-4 border-b border-white/10 px-2 py-4 sm:px-4"
+            >
+              <div className="skeleton aspect-video w-28 shrink-0 rounded-[4px] sm:w-36" />
+              <div className="flex-1">
+                <div className="skeleton h-3.5 w-2/5 rounded-sm" />
+                <div className="skeleton mt-3 h-3 w-full rounded-sm" />
+                <div className="skeleton mt-2 h-3 w-3/4 rounded-sm" />
+              </div>
+            </li>
           ))}
         </ul>
+      ) : seasonsQuery.isError || episodesQuery.isError ? (
+        <p className="m-0 text-sm text-[var(--danger)]">Couldn’t load episodes.</p>
+      ) : (episodesQuery.data?.length ?? 0) === 0 ? (
+        <p className="m-0 text-sm text-[var(--muted)]">No episodes found for this show yet.</p>
+      ) : (
+        <ol className="m-0 list-none border-t border-white/10 p-0">
+          {episodesQuery.data!.map((episode, index) => (
+            <EpisodeRow key={episode.Id} episode={episode} fallbackNumber={index + 1} />
+          ))}
+        </ol>
       )}
     </section>
   )
 }
 
-function EpisodeRow({ episode }: { episode: BaseItemDto }) {
-  const thumb = getThumbImageUrl(episode, 360)
-  const watched = Boolean(episode.UserData?.Played)
-  const progressTicks = episode.UserData?.PlaybackPositionTicks ?? 0
+function EpisodeRow({
+  episode,
+  fallbackNumber,
+}: {
+  episode: BaseItemDto
+  fallbackNumber: number
+}) {
+  const image = getWideImage(episode, 400)
+  const watched = isPlayedItem(episode)
+  const progress = watched ? null : getProgressPercent(episode)
   const runtime = formatRuntime(episode.RunTimeTicks)
-  const label =
-    episode.IndexNumber != null
-      ? `${episode.IndexNumber}. ${episode.Name ?? 'Episode'}`
-      : (episode.Name ?? 'Episode')
+  const number = episode.IndexNumber ?? fallbackNumber
+  const name = episode.Name ?? `Episode ${number}`
 
   return (
-    <li>
+    <li className="border-b border-white/10">
       <Link
-        to={`/title/${episode.Id}`}
-        className="flex gap-3 rounded-md border border-[var(--border)] bg-[color-mix(in_srgb,var(--surface)_70%,transparent)] p-2 no-underline transition hover:border-[var(--brand)] sm:gap-4 sm:p-3"
+        to={`/watch/${episode.Id}`}
+        aria-label={`Play episode ${number}: ${name}${watched ? ' (watched)' : ''}`}
+        className="group/episode flex items-center gap-3 rounded-[4px] px-2 py-4 no-underline transition-colors duration-200 hover:bg-white/5 focus-visible:outline-offset-[-2px] sm:gap-4 sm:px-4"
       >
-        <div className="relative w-36 shrink-0 overflow-hidden rounded bg-[var(--bg)] sm:w-44">
-          <div className="aspect-video">
-            {thumb ? (
-              <img src={thumb} alt="" className="h-full w-full object-cover" loading="lazy" />
-            ) : (
-              <div className="flex h-full w-full items-center justify-center text-xs text-[var(--muted)]">
-                No image
-              </div>
-            )}
-          </div>
-          {watched ? (
-            <span className="absolute right-1.5 top-1.5 rounded bg-black/70 px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-[var(--text)]">
-              Watched
+        <span className="hidden w-7 shrink-0 text-center text-xl text-[var(--muted)] sm:block">
+          {number}
+        </span>
+
+        <span className="relative block aspect-video w-28 shrink-0 overflow-hidden rounded-[4px] bg-[var(--surface-2)] sm:w-36">
+          {image ? (
+            <Artwork url={image.url} fit={image.kind === 'poster' ? 'frame' : 'cover'} />
+          ) : null}
+          <span className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 transition-opacity duration-200 group-hover/episode:opacity-100 group-focus-visible/episode:opacity-100">
+            <span className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-white bg-black/50 text-base text-white">
+              <PlayIcon />
+            </span>
+          </span>
+          {progress != null ? (
+            <span className="absolute inset-x-0 bottom-0 h-[3px] bg-white/30">
+              <span
+                className="block h-full bg-[var(--brand)]"
+                style={{ width: `${Math.max(progress, 2)}%` }}
+              />
             </span>
           ) : null}
-          {progressTicks > 0 && !watched ? (
-            <div className="absolute inset-x-0 bottom-0 h-1 bg-black/50">
-              <div
-                className="h-full bg-[var(--brand)]"
-                style={{
-                  width: `${Math.min(
-                    100,
-                    ((progressTicks / (episode.RunTimeTicks || 1)) * 100) || 0,
-                  )}%`,
-                }}
-              />
-            </div>
-          ) : null}
-        </div>
+        </span>
 
-        <div className="min-w-0 flex-1 py-0.5">
-          <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-            <p className="font-medium text-[var(--text-strong)]">{label}</p>
-            {runtime ? <span className="text-xs text-[var(--muted)]">{runtime}</span> : null}
-          </div>
+        <span className="block min-w-0 flex-1">
+          <span className="flex items-baseline justify-between gap-3">
+            <span className="min-w-0 truncate text-sm font-semibold text-white sm:text-base">
+              <span className="sm:hidden">{number}. </span>
+              {name}
+            </span>
+            <span className="flex shrink-0 items-center gap-1.5 text-sm text-[var(--text)]">
+              {watched ? <CheckIcon className="text-[var(--brand)]" strokeWidth={3} /> : null}
+              {runtime}
+            </span>
+          </span>
           {episode.Overview ? (
-            <p className="mt-1 line-clamp-2 text-sm text-[var(--muted)]">{episode.Overview}</p>
+            <span className="mt-1.5 line-clamp-2 text-sm leading-snug text-[var(--muted)] sm:line-clamp-3">
+              {episode.Overview}
+            </span>
           ) : null}
-        </div>
+        </span>
       </Link>
     </li>
   )

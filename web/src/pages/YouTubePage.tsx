@@ -1,51 +1,42 @@
 import { useQuery } from '@tanstack/react-query'
 import { YouTubeRow } from '../components/YouTubeRow'
-import { Breadcrumbs } from '../components/Breadcrumbs'
-import { YOUTUBE_CHANNELS, fetchChannelVideos } from '../lib/youtube'
+import { YOUTUBE_CHANNELS, fetchChannelVideos, type YouTubeChannel } from '../lib/youtube'
+import { pageTitle } from '../lib/styles'
 
 export function YouTubePage() {
   return (
-    <div className="mx-auto max-w-6xl px-4 pb-16 pt-6 sm:px-6">
-      <Breadcrumbs
-        items={[
-          { label: 'Home', to: '/' },
-          { label: 'YouTube' },
-        ]}
-      />
-      <h1 className="mt-4 font-[family-name:var(--font-display)] text-3xl text-[var(--text-strong)] sm:text-4xl">
-        YouTube
-      </h1>
-      <p className="mt-2 max-w-xl text-sm text-[var(--muted)]">
-        Latest uploads from Melissa's curated creators. Playback uses YouTube's
-        official player — nothing is downloaded to MelFlix.
-      </p>
+    <div className="page">
+      <div className="page-x">
+        <h1 className={pageTitle}>YouTube</h1>
+        <p className="m-0 mt-2 max-w-xl text-sm text-[var(--muted)]">
+          The latest uploads from Melissa’s favorite creators, played with YouTube’s own
+          player.
+        </p>
+      </div>
 
-      <div className="mt-10 flex flex-col gap-10">
+      <div className="mt-8 flex flex-col gap-[clamp(1.75rem,3vw,3rem)]">
         {YOUTUBE_CHANNELS.map((channel) => (
-          <ChannelSection key={channel.id} channelId={channel.id} name={channel.name} />
+          <ChannelRow key={channel.id} channel={channel} />
         ))}
       </div>
     </div>
   )
 }
 
-function ChannelSection({ channelId, name }: { channelId: string; name: string }) {
-  const channel = YOUTUBE_CHANNELS.find((c) => c.id === channelId)!
+function ChannelRow({ channel }: { channel: YouTubeChannel }) {
   const query = useQuery({
-    queryKey: ['youtube', 'channel', channelId],
+    queryKey: ['youtube', 'channel', channel.id],
     queryFn: ({ signal }) => fetchChannelVideos(channel, signal),
     staleTime: 1000 * 60 * 30,
   })
 
   return (
     <YouTubeRow
-      title={name}
+      title={channel.name}
       videos={query.data}
       isLoading={query.isLoading}
       isError={query.isError}
-      emptyLabel={`No recent videos from ${name}.`}
       hideWhenEmpty={false}
-      seeAllTo={undefined}
     />
   )
 }

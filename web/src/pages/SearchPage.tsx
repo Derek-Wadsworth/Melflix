@@ -1,70 +1,52 @@
-import { useMemo } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { Link, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../auth/AuthContext'
-import { Breadcrumbs } from '../components/Breadcrumbs'
-import { PosterCard } from '../components/PosterCard'
-import { PosterSkeleton } from '../components/PosterSkeleton'
+import { MediaGrid } from '../components/MediaGrid'
 import { searchItems } from '../lib/library'
+import { pageTitle, textLink } from '../lib/styles'
 
 export function SearchPage() {
   const { session } = useAuth()
   const userId = session!.userId
   const [params] = useSearchParams()
   const query = (params.get('q') ?? '').trim()
+  const searchable = query.length >= 2
 
   const resultsQuery = useQuery({
     queryKey: ['library', 'search-page', userId, query],
     queryFn: () => searchItems(userId, query, 48),
-    enabled: query.length >= 2,
+    enabled: searchable,
   })
 
-  const crumbs = useMemo(
-    () => [
-      { label: 'Home', to: '/' },
-      { label: 'Search', to: '/search' },
-      ...(query ? [{ label: query }] : []),
-    ],
-    [query],
-  )
+  const count = resultsQuery.data?.length ?? 0
 
   return (
-    <div className="mx-auto max-w-6xl px-6 py-8 pb-16">
-      <Breadcrumbs items={crumbs} />
+    <div className="page page-x">
+      <h1 className={`${pageTitle} mb-8`}>
+        {searchable ? (
+          <>
+            <span className="font-normal text-[var(--muted)]">Results for </span>
+            {query}
+          </>
+        ) : (
+          'Search'
+        )}
+      </h1>
 
-      <header className="mt-6">
-        <h1 className="font-[family-name:var(--font-display)] text-3xl text-[var(--text-strong)]">
-          Search
-        </h1>
-        <p className="mt-2 text-sm text-[var(--muted)]">
-          {query
-            ? `Results for “${query}”`
-            : 'Type a title in the header search, or open a result from the dropdown.'}
+      {!searchable ? (
+        <p className="m-0 text-[var(--muted)]">
+          Type at least 2 characters in the search box at the top of the page.
         </p>
-      </header>
-
-      {!query || query.length < 2 ? (
-        <p className="mt-10 text-[var(--muted)]">
-          Enter at least 2 characters in the search box above.
-        </p>
-      ) : resultsQuery.isLoading ? (
-        <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
-          <PosterSkeleton count={10} size="grid" />
-        </div>
       ) : resultsQuery.isError ? (
-        <p className="mt-10 text-[var(--danger)]">Search failed. Try again in a moment.</p>
-      ) : (resultsQuery.data?.length ?? 0) === 0 ? (
-        <div className="mt-10">
-          <p className="text-[var(--muted)]">No titles matched “{query}”.</p>
-          <Link to="/library" className="mt-4 inline-block text-[var(--brand)]">
-            Browse the library
-          </Link>
-        </div>
+        <p className="m-0 text-[var(--danger)]">Search failed. Try again in a moment.</p>
+      ) : resultsQuery.isLoading || count > 0 ? (
+        <MediaGrid items={resultsQuery.data} isLoading={resultsQuery.isLoading} />
       ) : (
-        <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
-          {resultsQuery.data!.map((item) => (
-            <PosterCard key={item.Id} item={item} size="grid" />
-          ))}
+        <div>
+          <p className="m-0 text-[var(--muted)]">No titles matched “{query}”.</p>
+          <Link to="/library" className={`${textLink} mt-4 inline-block`}>
+            Browse everything
+          </Link>
         </div>
       )}
     </div>

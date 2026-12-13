@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { BaseItemKind } from '@jellyfin/sdk/lib/generated-client/models/base-item-kind'
 import { useAuth } from '../auth/AuthContext'
 import { VideoPlayer } from '../components/player/VideoPlayer'
@@ -8,6 +8,7 @@ import { fetchEpisodes, fetchItem } from '../lib/library'
 export function WatchPage() {
   const { itemId = '' } = useParams()
   const navigate = useNavigate()
+  const location = useLocation()
   const { session } = useAuth()
   const userId = session!.userId
 
@@ -77,7 +78,11 @@ export function WatchPage() {
           navigate(`/watch/${nextEpisodeQuery.data.Id}`, { replace: true })
         }
       }}
-      onBack={() => navigate(`/title/${item.Id}`)}
+      onBack={() => {
+        // Return to wherever playback was started from (row, preview or detail modal).
+        if (location.key !== 'default') navigate(-1)
+        else navigate('/', { replace: true })
+      }}
     />
   )
 }

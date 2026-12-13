@@ -1,5 +1,7 @@
 import { getMediaInfoApi } from '@jellyfin/sdk/lib/utils/api/media-info-api'
+import { getMediaSegmentsApi } from '@jellyfin/sdk/lib/utils/api/media-segments-api'
 import { getPlaystateApi } from '@jellyfin/sdk/lib/utils/api/playstate-api'
+import { MediaSegmentType } from '@jellyfin/sdk/lib/generated-client/models/media-segment-type'
 import { MediaStreamProtocol } from '@jellyfin/sdk/lib/generated-client/models/media-stream-protocol'
 import { MediaStreamType } from '@jellyfin/sdk/lib/generated-client/models/media-stream-type'
 import { PlayMethod } from '@jellyfin/sdk/lib/generated-client/models/play-method'
@@ -409,6 +411,108 @@ export async function reportPlaybackStopped(
       PositionTicks: positionTicks,
     },
   })
+}
+
+export type SkipSegment = {
+  type: 'Intro' | 'Outro'
+  /** Seconds from the start of the video. */
+  start: number
+  end: number
+}
+
+/**
+ * Intro and credits markers for "Skip Intro" / "Next Episode". These only exist
+ * when a Jellyfin plugin has analysed the file, so no markers is the normal case.
+ */
+export async function fetchSkipSegments(itemId: string): Promise<SkipSegment[]> {
+  const { data } = await getMediaSegmentsApi(getJellyfinApi()).getItemSegments({
+    itemId,
+    includeSegmentTypes: [MediaSegmentType.Intro, MediaSegmentType.Outro],
+  })
+
+  const segments: SkipSegment[] = []
+  for (const segment of data.Items ?? []) {
+    if (segment.StartTicks == null || segment.EndTicks == null) continue
+    if (segment.Type !== MediaSegmentType.Intro && segment.Type !== MediaSegmentType.Outro) {
+      continue
+    }
+    segments.push({
+      type: segment.Type,
+      start: ticksToSeconds(segment.StartTicks),
+      end: ticksToSeconds(segment.EndTicks),
+    })
+  }
+  return segments
+}
+
+/** Scrub-bar preview thumbnails ("trickplay"), stored by Jellyfin as tiled sheets. */
+export type TrickplaySheet = {
+  itemId: string
+  mediaSourceId: string
+  /** Size of one thumbnail in the sheet, in pixels. */
+  width: number
+  height: number
+  columns: number
+  rows: number
+  count: number
+  intervalSeconds: number
+}
+
+/** Preview thumbnails for an item, or null when Jellyfin hasn't generated any. */
+export function getTrickplaySheet(
+  item: BaseItemDto,
+  mediaSourceId?: string,
+): TrickplaySheet | null {
+  const bySource = item.Trickplay
+  if (!item.Id || !bySource) return null
+
+  const sourceId =
+    mediaSourceId && bySource[mediaSourceId] ? mediaSourceId : Object.keys(bySource)[0]
+  const byWidth = sourceId ? bySource[sourceId] : undefined
+  if (!sourceId || !byWidth) return null
+
+  // The smallest resolution is plenty for a tooltip-sized preview.
+  const info = Object.values(byWidth)
+    .filter((entry) => entry.Width && entry.Height)
+    .sort((a, b) => a.Width! - b.Width!)[0]
+  if (!info?.TileWidth || !info.TileHeight || !info.Interval || !info.ThumbnailCount) {
+    return null
+  }
+
+  return {
+    itemId: item.Id,
+    mediaSourceId: sourceId,
+    width: info.Width!,
+    height: info.Height!,
+    columns: info.TileWidth,
+    rows: info.TileHeight,
+    count: info.ThumbnailCount,
+    intervalSeconds: info.Interval / 1000,
+  }
+}
+
+/** Which sheet image, and which cell in it, shows the video at `seconds`. */
+export function getTrickplayFrame(
+  sheet: TrickplaySheet,
+  seconds: number,
+): { url: string; column: number; row: number } {
+  const index = Math.min(
+    Math.max(Math.floor(seconds / sheet.intervalSeconds), 0),
+    sheet.count - 1,
+  )
+  const perSheet = sheet.columns * sheet.rows
+  const cell = index % perSheet
+  const params = new URLSearchParams({ MediaSourceId: sheet.mediaSourceId })
+  const token = getJellyfinApi().accessToken
+  if (token) params.set('api_key', token)
+
+  return {
+    url: `${JELLYFIN_BASE_PATH}/Videos/${sheet.itemId}/Trickplay/${sheet.width}/${Math.floor(
+      index / perSheet,
+    )}.jpg?${params.toString()}`,
+    column: cell % sheet.columns,
+    row: Math.floor(cell / sheet.columns),
+  }
 }
 
 export function secondsToTicks(seconds: number): number {

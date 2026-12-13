@@ -1,6 +1,10 @@
 import { useState, type FormEvent } from 'react'
 import { Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../auth/AuthContext'
+import { primaryButton } from '../lib/styles'
+
+const field =
+  'h-12 rounded-[4px] border border-white/25 bg-[#2b2b2b] px-4 text-base text-white transition-colors duration-200 hover:border-white/50'
 
 export function LoginPage() {
   const { status, login } = useAuth()
@@ -19,8 +23,12 @@ export function LoginPage() {
 
   if (status === 'loading') {
     return (
-      <div className="flex min-h-svh items-center justify-center bg-[var(--bg)] text-[var(--muted)]">
-        Restoring session…
+      <div
+        className="flex min-h-svh items-center justify-center bg-[var(--bg)] px-4"
+        role="status"
+        aria-label="Loading MelFlix"
+      >
+        <div className="skeleton h-[22rem] w-full max-w-md rounded-md" />
       </div>
     )
   }
@@ -44,52 +52,57 @@ export function LoginPage() {
   }
 
   return (
-    <div className="relative flex min-h-svh items-center justify-center overflow-hidden px-4">
+    <div className="relative flex min-h-svh flex-col bg-[var(--bg)]">
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(196,92,62,0.22),_transparent_55%),linear-gradient(160deg,#14110f_0%,#1c1714_45%,#0e0c0b_100%)]"
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-[0.07] [background-image:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%224%22 height=%224%22%3E%3Crect width=%224%22 height=%224%22 fill=%22%23fff%22 fill-opacity=%220.5%22/%3E%3C/svg%3E')]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(90%_70%_at_50%_0%,color-mix(in_srgb,var(--brand)_26%,transparent),transparent_65%),linear-gradient(180deg,#1b1b1b_0%,var(--bg)_60%)]"
       />
 
-      <div className="relative w-full max-w-md">
-        <p className="mb-2 font-[family-name:var(--font-display)] text-5xl tracking-wide text-[var(--brand)]">
+      <header className="page-x relative flex h-[var(--nav-h)] items-center pt-[env(safe-area-inset-top)]">
+        <span className="text-[1.65rem] font-extrabold leading-none tracking-[-0.04em] text-[var(--brand)] md:text-[1.85rem]">
           MelFlix
-        </p>
-        <p className="mb-8 text-[var(--muted)]">Sign in with your Jellyfin account.</p>
+        </span>
+      </header>
 
+      <main className="relative flex flex-1 items-center justify-center px-4 pb-16 pt-6">
         <form
           onSubmit={(event) => void onSubmit(event)}
-          className="flex flex-col gap-4 border border-[var(--border)] bg-[color-mix(in_srgb,var(--surface)_88%,transparent)] p-6 backdrop-blur-sm"
+          className="flex w-full max-w-md flex-col gap-5 rounded-md bg-black/70 px-6 py-10 sm:px-12 sm:py-12"
         >
-          <label className="flex flex-col gap-1.5 text-left text-sm">
-            <span className="text-[var(--muted)]">Username</span>
+          <div>
+            <h1 className="m-0 text-3xl font-bold text-white">Sign In</h1>
+            <p className="m-0 mt-2 text-sm text-[var(--muted)]">
+              Use your Jellyfin username and password.
+            </p>
+          </div>
+
+          <label className="flex flex-col gap-1.5 text-sm font-medium text-[var(--text)]">
+            Username
             <input
               name="username"
               autoComplete="username"
+              autoCapitalize="none"
               value={username}
               onChange={(event) => setUsername(event.target.value)}
               required
-              className="rounded-md border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-[var(--text)] outline-none focus:border-[var(--brand)]"
+              className={field}
             />
           </label>
 
-          <label className="flex flex-col gap-1.5 text-left text-sm">
-            <span className="text-[var(--muted)]">Password</span>
+          <label className="flex flex-col gap-1.5 text-sm font-medium text-[var(--text)]">
+            Password
             <input
               name="password"
               type="password"
               autoComplete="current-password"
               value={password}
               onChange={(event) => setPassword(event.target.value)}
-              className="rounded-md border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-[var(--text)] outline-none focus:border-[var(--brand)]"
+              className={field}
             />
           </label>
 
           {error ? (
-            <p className="text-left text-sm text-[var(--danger)]" role="alert">
+            <p className="m-0 text-sm text-[var(--danger)]" role="alert">
               {error}
             </p>
           ) : null}
@@ -97,12 +110,12 @@ export function LoginPage() {
           <button
             type="submit"
             disabled={submitting || !username.trim()}
-            className="mt-2 min-h-11 rounded-md bg-[var(--brand)] px-4 py-2.5 font-medium text-[var(--brand-ink)] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60"
+            className={`${primaryButton} mt-2 h-12 border-0 text-base`}
           >
-            {submitting ? 'Signing in…' : 'Sign in'}
+            {submitting ? 'Signing in…' : 'Sign In'}
           </button>
         </form>
-      </div>
+      </main>
     </div>
   )
 }
