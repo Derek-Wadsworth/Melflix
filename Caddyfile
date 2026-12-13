@@ -27,6 +27,11 @@
 		}
 	}
 
+	# MelFlix extras API (watch-together WebSocket + future couple features).
+	handle /api/* {
+		reverse_proxy api:3001
+	}
+
 	handle {
 		reverse_proxy web:80
 	}

@@ -18,6 +18,7 @@ import {
   type PlayMethodKind,
   type ResolvedPlayback,
 } from '../../lib/playback'
+import type { RemotePlaybackEvent, WatchTogetherApi } from '../../hooks/useWatchTogether'
 import { primaryButton, translucentButton } from '../../lib/styles'
 import { PlayerControls, type PlayerPrompt } from './PlayerControls'
 
@@ -36,6 +37,8 @@ type VideoPlayerProps = {
   nextEpisode?: BaseItemDto | null
   onNextEpisode?: () => void
   onBack: () => void
+  /** Optional watch-together session from WatchPage. */
+  watchTogether?: WatchTogetherApi
 }
 
 export function VideoPlayer({
@@ -44,6 +47,7 @@ export function VideoPlayer({
   nextEpisode,
   onNextEpisode,
   onBack,
+  watchTogether,
 }: VideoPlayerProps) {
   const videoRef = useRef<HTMLVideoElement>(null)
   const containerRef = useRef<HTMLDivElement>(null)
@@ -68,6 +72,13 @@ export function VideoPlayer({
   const [fullscreen, setFullscreen] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const menuOpenRef = useRef(false)
+  /** True while applying a remote watch-together event (do not re-broadcast). */
+  const applyingRemoteRef = useRef(false)
+  const authorityRef = useRef<{
+    positionSec: number
+    playing: boolean
+    updatedAt: number
+  } | null>(null)
 
   const itemId = item.Id!
   const isEpisode = item.Type === BaseItemKind.Episode
@@ -320,22 +331,43 @@ export function VideoPlayer({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [itemId])
 
+  const markAuthority = useCallback((positionSec: number, playing: boolean) => {
+    authorityRef.current = {
+      positionSec,
+      playing,
+      updatedAt: Date.now(),
+    }
+  }, [])
+
   const togglePlay = useCallback(() => {
     const video = videoRef.current
     if (!video) return
-    if (video.paused) void video.play()
+    const wasPaused = video.paused
+    if (wasPaused) void video.play()
     else video.pause()
+    // publish the intended next state (play() is async; video.paused is stale)
+    if (watchTogether?.active && !applyingRemoteRef.current) {
+      const position = video.currentTime
+      markAuthority(position, wasPaused)
+      if (wasPaused) watchTogether.publishPlay(position)
+      else watchTogether.publishPause(position)
+    }
     bumpControls()
-  }, [bumpControls])
+  }, [bumpControls, markAuthority, watchTogether])
 
   const seekBy = useCallback(
     (delta: number) => {
       const video = videoRef.current
       if (!video || !Number.isFinite(video.duration)) return
-      video.currentTime = Math.min(Math.max(0, video.currentTime + delta), video.duration)
+      const next = Math.min(Math.max(0, video.currentTime + delta), video.duration)
+      video.currentTime = next
+      if (watchTogether?.active && !applyingRemoteRef.current) {
+        markAuthority(next, !video.paused)
+        watchTogether.publishSeek(next, !video.paused)
+      }
       bumpControls()
     },
-    [bumpControls],
+    [bumpControls, markAuthority, watchTogether],
   )
 
   const toggleFullscreen = useCallback(() => {
@@ -353,9 +385,70 @@ export function VideoPlayer({
       const next = Math.min(Math.max(0, seconds), video.duration)
       video.currentTime = next
       setCurrentTime(next)
+      if (watchTogether?.active && !applyingRemoteRef.current) {
+        markAuthority(next, !video.paused)
+        watchTogether.publishSeek(next, !video.paused)
+      }
       bumpControls()
     },
-    [bumpControls],
+    [bumpControls, markAuthority, watchTogether],
+  )
+
+  // Apply remote play/pause/seek from the watch-together room.
+  useEffect(() => {
+    if (!watchTogether) return
+
+    const applyRemote = (event: RemotePlaybackEvent) => {
+      const video = videoRef.current
+      if (!video) return
+
+      authorityRef.current = {
+        positionSec: event.positionSec,
+        playing: event.playing,
+        updatedAt: event.updatedAt,
+      }
+
+      applyingRemoteRef.current = true
+      const target = Math.min(
+        Math.max(0, event.positionSec),
+        Number.isFinite(video.duration) && video.duration > 0 ? video.duration : event.positionSec,
+      )
+      if (Math.abs(video.currentTime - target) > 0.35) {
+        video.currentTime = target
+        setCurrentTime(target)
+      }
+      if (event.playing && video.paused) void video.play().catch(() => undefined)
+      if (!event.playing && !video.paused) video.pause()
+      bumpControls()
+      window.setTimeout(() => {
+        applyingRemoteRef.current = false
+      }, 0)
+    }
+
+    watchTogether.setRemoteHandler(applyRemote)
+    return () => watchTogether.setRemoteHandler(null)
+  }, [bumpControls, watchTogether])
+
+  /** Soft-seek when local clock drifts from last authoritative room position. */
+  const maybeCorrectDrift = useCallback(
+    (video: HTMLVideoElement) => {
+      if (!watchTogether?.active || applyingRemoteRef.current) return
+      const authority = authorityRef.current
+      if (!authority?.playing || video.paused) return
+      const elapsed = (Date.now() - authority.updatedAt) / 1000
+      const expected = authority.positionSec + elapsed
+      const drift = Math.abs(video.currentTime - expected)
+      if (drift <= watchTogether.driftThresholdSec) return
+      applyingRemoteRef.current = true
+      video.currentTime = Math.min(
+        Math.max(0, expected),
+        Number.isFinite(video.duration) && video.duration > 0 ? video.duration : expected,
+      )
+      window.setTimeout(() => {
+        applyingRemoteRef.current = false
+      }, 0)
+    },
+    [watchTogether],
   )
 
   const changeVolume = useCallback(
@@ -550,6 +643,7 @@ export function VideoPlayer({
         onTimeUpdate={(event) => {
           setCurrentTime(event.currentTarget.currentTime)
           updateBuffered(event.currentTarget)
+          maybeCorrectDrift(event.currentTarget)
           void maybeReportProgress()
         }}
         onProgress={(event) => updateBuffered(event.currentTarget)}
@@ -599,6 +693,23 @@ export function VideoPlayer({
         streamInfo={streamInfo}
         trickplay={trickplay}
         prompt={prompt}
+        watchTogether={
+          watchTogether
+            ? {
+                active: watchTogether.active,
+                roomCode: watchTogether.roomCode,
+                connected: watchTogether.connected,
+                members: watchTogether.members,
+                error: watchTogether.error,
+                busy: watchTogether.busy,
+                onStart: () => {
+                  void watchTogether.createAndShare()
+                },
+                onCopy: watchTogether.copyLink,
+                onLeave: watchTogether.leave,
+              }
+            : null
+        }
         onBack={onBack}
         onTogglePlay={togglePlay}
         onSeek={seekTo}

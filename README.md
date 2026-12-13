@@ -40,7 +40,7 @@ npm run dev
 
 Open the Vite URL (usually http://localhost:5173), sign in with either Jellyfin account, and confirm a refresh keeps the session.
 
-The Vite proxy maps `/jellyfin` → your Jellyfin server so the browser stays on one origin (no CORS).
+The Vite proxy maps `/jellyfin` → Jellyfin and `/api` → the MelFlix extras API (watch-together) so the browser stays on one origin (no CORS). For Watch together in dev, also run the API: `cd api && npm run dev`.
 
 ### 3. Full stack (production-style)
 
@@ -61,7 +61,7 @@ Browser (React app / PWA)
         +-- /         -> MelFlix frontend (nginx)
         +-- /jellyfin -> Jellyfin (:8096)
         +-- /yt       -> YouTube Atom feeds (curated channels)
-        +-- /api      -> extras API (Milestone 7)
+        +-- /api      -> MelFlix API (watch-together; Milestone 7 extras later)
 ```
 
 Curated YouTube rows (e.g. Stephanie Soo) appear on Home and under **YouTube**. Edit channels in `web/src/lib/youtubeChannels.ts`. Playback uses YouTube’s official embed — videos are not downloaded.

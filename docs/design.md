@@ -35,7 +35,7 @@ Browser (React app)
   +-- Caddy reverse proxy (single origin, avoids CORS)
         +-- /         -> MelFlix frontend (static build)
         +-- /jellyfin -> Jellyfin server (:8096)
-        +-- /api      -> MelFlix extras API (optional, Milestone 7)
+        +-- /api      -> MelFlix extras API (watch-together; Milestone 7 shared extras later)
 
 Jellyfin server -> media folder on local drive
 Extras API      -> SQLite file

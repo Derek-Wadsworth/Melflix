@@ -207,6 +207,16 @@ export function SubtitlesIcon(props: IconProps) {
   )
 }
 
+export function WatchTogetherIcon(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <circle cx="9" cy="8" r="3.5" />
+      <path d="M2.5 20v-1.5A4.5 4.5 0 0 1 7 14h4a4.5 4.5 0 0 1 4.5 4.5V20" />
+      <path d="M15.5 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.2a4.5 4.5 0 0 1 3 4.3V20" />
+    </Svg>
+  )
+}
+
 export function FullscreenIcon(props: IconProps) {
   return (
     <Svg {...props}>

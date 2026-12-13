@@ -28,6 +28,19 @@ services:
     depends_on:
       - jellyfin
 
+  api:
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    container_name: melflix-api
+    restart: unless-stopped
+    environment:
+      - PORT=3001
+      # Reach Jellyfin on the Compose network (not the host-published port).
+      - JELLYFIN_URL=http://jellyfin:8096
+    depends_on:
+      - jellyfin
+
   caddy:
     image: caddy:2.9-alpine
     container_name: melflix-caddy
@@ -43,6 +56,7 @@ services:
     depends_on:
       - web
       - jellyfin
+      - api
 
 volumes:
   melflix_caddy_data:

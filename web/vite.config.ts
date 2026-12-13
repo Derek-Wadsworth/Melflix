@@ -7,6 +7,7 @@ import { VitePWA } from 'vite-plugin-pwa'
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
   const jellyfinTarget = env.JELLYFIN_PROXY_TARGET || 'http://localhost:8096'
+  const apiTarget = env.API_PROXY_TARGET || 'http://localhost:3001'
 
   return {
     plugins: [
@@ -52,7 +53,7 @@ export default defineConfig(({ mode }) => {
         workbox: {
           // Never treat Jellyfin API/streams as SPA navigations or cache them.
           navigateFallback: '/index.html',
-          navigateFallbackDenylist: [/^\/jellyfin/, /^\/yt/],
+          navigateFallbackDenylist: [/^\/jellyfin/, /^\/yt/, /^\/api/],
           globPatterns: ['**/*.{js,css,html,ico,svg,png,webp,woff2}'],
         },
         devOptions: {
@@ -74,6 +75,12 @@ export default defineConfig(({ mode }) => {
           changeOrigin: true,
           secure: true,
           rewrite: (path) => path.replace(/^\/yt/, ''),
+        },
+        // Same-origin /api → MelFlix extras (watch-together); WebSocket enabled
+        '/api': {
+          target: apiTarget,
+          changeOrigin: true,
+          ws: true,
         },
       },
     },

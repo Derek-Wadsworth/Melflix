@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { BaseItemKind } from '@jellyfin/sdk/lib/generated-client/models/base-item-kind'
 import { useAuth } from '../auth/AuthContext'
 import { VideoPlayer } from '../components/player/VideoPlayer'
+import { useWatchTogether } from '../hooks/useWatchTogether'
 import { fetchEpisodes, fetchItem } from '../lib/library'
 
 export function WatchPage() {
@@ -20,6 +21,15 @@ export function WatchPage() {
 
   const item = itemQuery.data
   const isEpisode = item?.Type === BaseItemKind.Episode
+  const canPlay =
+    item?.Type === BaseItemKind.Movie ||
+    item?.Type === BaseItemKind.Episode ||
+    item?.Type === BaseItemKind.Video
+
+  const watchTogether = useWatchTogether({
+    itemId,
+    enabled: Boolean(itemId && canPlay),
+  })
 
   const nextEpisodeQuery = useQuery({
     queryKey: ['library', 'next-episode', userId, item?.SeriesId, item?.SeasonId, item?.IndexNumber],
@@ -53,11 +63,7 @@ export function WatchPage() {
     )
   }
 
-  if (
-    item.Type !== BaseItemKind.Movie &&
-    item.Type !== BaseItemKind.Episode &&
-    item.Type !== BaseItemKind.Video
-  ) {
+  if (!canPlay) {
     return (
       <div className="flex h-svh flex-col items-center justify-center gap-4 bg-black px-6 text-center">
         <p className="text-[var(--muted)]">This item type can’t be played directly.</p>
@@ -73,6 +79,7 @@ export function WatchPage() {
       userId={userId}
       item={item}
       nextEpisode={nextEpisodeQuery.data}
+      watchTogether={watchTogether}
       onNextEpisode={() => {
         if (nextEpisodeQuery.data?.Id) {
           navigate(`/watch/${nextEpisodeQuery.data.Id}`, { replace: true })

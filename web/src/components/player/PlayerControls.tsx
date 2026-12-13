@@ -13,6 +13,7 @@ import {
   type StreamTrack,
   type TrickplaySheet,
 } from '../../lib/playback'
+import type { WatchMember } from '../../lib/watchTogether'
 import {
   ArrowLeftIcon,
   Back10Icon,
@@ -25,11 +26,24 @@ import {
   PlayIcon,
   SubtitlesIcon,
   VolumeIcon,
+  WatchTogetherIcon,
 } from '../icons'
 
 export type PlayerPrompt = {
   label: string
   onSelect: () => void
+}
+
+export type WatchTogetherControls = {
+  active: boolean
+  roomCode: string | null
+  connected: boolean
+  members: WatchMember[]
+  error: string | null
+  busy: boolean
+  onStart: () => void
+  onCopy: () => Promise<boolean>
+  onLeave: () => void
 }
 
 type PlayerControlsProps = {
@@ -55,6 +69,7 @@ type PlayerControlsProps = {
   trickplay?: TrickplaySheet | null
   /** Contextual button such as "Skip Intro" or "Next Episode". */
   prompt?: PlayerPrompt | null
+  watchTogether?: WatchTogetherControls | null
   onBack: () => void
   onTogglePlay: () => void
   onSeek: (seconds: number) => void
@@ -94,6 +109,7 @@ export function PlayerControls({
   streamInfo,
   trickplay,
   prompt,
+  watchTogether,
   onBack,
   onTogglePlay,
   onSeek,
@@ -195,6 +211,9 @@ export function PlayerControls({
               <ControlButton label="Next episode" onClick={onNextEpisode}>
                 <NextIcon />
               </ControlButton>
+            ) : null}
+            {watchTogether ? (
+              <WatchTogetherMenu {...watchTogether} onOpenChange={onMenuOpenChange} />
             ) : null}
             {hasTracks ? (
               <TracksMenu
@@ -471,6 +490,128 @@ function TracksMenu({
             }}
             footer={streamInfo}
           />
+        </div>
+      ) : null}
+    </div>
+  )
+}
+
+const menuPanel =
+  'absolute bottom-full right-0 z-30 mb-3 rounded-md bg-[rgba(24,24,24,0.97)] p-4 shadow-[0_8px_30px_rgba(0,0,0,0.7)] outline-none ring-1 ring-white/15'
+
+const menuAction =
+  'inline-flex h-9 items-center justify-center rounded-[4px] px-3 text-sm font-semibold transition-colors duration-200'
+
+/** Start, share or leave a watch-together room; opens above its button. */
+function WatchTogetherMenu({
+  active,
+  roomCode,
+  connected,
+  members,
+  error,
+  busy,
+  onStart,
+  onCopy,
+  onLeave,
+  onOpenChange,
+}: WatchTogetherControls & { onOpenChange?: (open: boolean) => void }) {
+  const { open, setOpen, rootRef, onBlur } = useDropdown()
+  const [copied, setCopied] = useState(false)
+
+  useEffect(() => {
+    onOpenChange?.(open)
+  }, [onOpenChange, open])
+
+  useEffect(() => {
+    if (!copied) return
+    const timer = window.setTimeout(() => setCopied(false), 1600)
+    return () => window.clearTimeout(timer)
+  }, [copied])
+
+  return (
+    <div ref={rootRef} onBlur={onBlur} className="relative">
+      <button
+        type="button"
+        data-dropdown-trigger
+        aria-label="Watch together"
+        title="Watch together"
+        aria-haspopup="true"
+        aria-expanded={open}
+        onClick={() => setOpen((value) => !value)}
+        className={`${controlButton} relative`}
+      >
+        <WatchTogetherIcon />
+        {active ? (
+          <span
+            aria-hidden
+            className={`absolute right-1.5 top-1.5 h-2 w-2 rounded-full ring-2 ring-black/60 ${
+              connected ? 'bg-[var(--brand)]' : 'bg-white/60'
+            }`}
+          />
+        ) : null}
+      </button>
+
+      {open ? (
+        <div tabIndex={-1} className={`${menuPanel} w-[min(20rem,calc(100vw-2rem))]`}>
+          <p className="m-0 mb-1 text-base font-bold text-white">Watch together</p>
+          {active ? (
+            <>
+              <p className="m-0 text-sm text-[var(--muted)]">
+                Room <span className="font-semibold tracking-wider text-white">{roomCode}</span>
+                {' · '}
+                {connected ? 'connected' : 'connecting…'}
+              </p>
+              {members.length > 0 ? (
+                <ul className="m-0 mt-3 list-none p-0 text-sm text-white" aria-label="In this room">
+                  {members.map((member) => (
+                    <li key={member.userId} className="truncate py-0.5">
+                      {member.userName}
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+              <div className="mt-4 flex gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    void onCopy().then((ok) => setCopied(ok))
+                  }}
+                  className={`${menuAction} border-0 bg-white text-black hover:bg-white/80`}
+                >
+                  {copied ? 'Copied' : 'Copy link'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    onLeave()
+                    setOpen(false)
+                  }}
+                  className={`${menuAction} border border-white/40 bg-transparent text-white hover:border-white`}
+                >
+                  Leave
+                </button>
+              </div>
+            </>
+          ) : (
+            <>
+              <p className="m-0 text-sm text-[var(--muted)]">
+                Share a link so you both play, pause and seek in sync.
+              </p>
+              <button
+                type="button"
+                disabled={busy}
+                onClick={onStart}
+                className={`${menuAction} mt-4 border-0 bg-white text-black hover:bg-white/80 disabled:opacity-60`}
+              >
+                {busy ? 'Starting…' : 'Start and copy link'}
+              </button>
+            </>
+          )}
+          {error ? (
+            <p role="alert" className="m-0 mt-3 text-xs text-[var(--danger)]">
+              {error}
+            </p>
+          ) : null}
         </div>
       ) : null}
     </div>
