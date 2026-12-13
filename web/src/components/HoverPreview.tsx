@@ -21,6 +21,7 @@ import { roundButton, roundPlayButton } from '../lib/styles'
 import { Artwork } from './Artwork'
 import { CheckIcon, ChevronDownIcon, PlayIcon, PlusIcon, ThumbUpIcon } from './icons'
 import { MetaLine } from './MetaLine'
+import { MoviePreview } from './MoviePreview'
 import { TitleLink } from './TitleLink'
 
 /** How long the pointer or focus must rest on a card before the preview opens. */
@@ -303,29 +304,31 @@ function PreviewPanel({
         aria-hidden
         className="relative block aspect-video overflow-hidden bg-[var(--surface)] no-underline"
       >
-        {wide ? (
-          <Artwork url={wide.url} fit={wide.kind === 'poster' ? 'frame' : 'cover'} eager />
-        ) : (
-          <span className="absolute inset-0 bg-[linear-gradient(155deg,#2e2e2e,#191919)]" />
-        )}
-        {!wide || !wide.titled ? (
-          <>
-            <span className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-[#181818] via-black/30 to-transparent" />
-            {logo ? (
-              <img
-                src={logo}
-                alt=""
-                className="absolute bottom-[10%] left-4 max-h-[36%] max-w-[55%] object-contain object-left-bottom drop-shadow-[0_1px_6px_rgba(0,0,0,0.7)]"
-              />
-            ) : (
-              <span className="absolute inset-x-4 bottom-3 line-clamp-2 text-lg font-bold leading-tight text-white [text-shadow:0_1px_6px_rgba(0,0,0,0.8)]">
-                {title}
-              </span>
-            )}
-          </>
-        ) : null}
+        <MoviePreview item={item} active>
+          {wide ? (
+            <Artwork url={wide.url} fit={wide.kind === 'poster' ? 'frame' : 'cover'} eager />
+          ) : (
+            <span className="absolute inset-0 bg-[linear-gradient(155deg,#2e2e2e,#191919)]" />
+          )}
+          {!wide || !wide.titled ? (
+            <>
+              <span className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-[#181818] via-black/30 to-transparent" />
+              {logo ? (
+                <img
+                  src={logo}
+                  alt=""
+                  className="absolute bottom-[10%] left-4 max-h-[36%] max-w-[55%] object-contain object-left-bottom drop-shadow-[0_1px_6px_rgba(0,0,0,0.7)]"
+                />
+              ) : (
+                <span className="absolute inset-x-4 bottom-3 line-clamp-2 text-lg font-bold leading-tight text-white [text-shadow:0_1px_6px_rgba(0,0,0,0.8)]">
+                  {title}
+                </span>
+              )}
+            </>
+          ) : null}
+        </MoviePreview>
         {progress != null ? (
-          <span className="absolute inset-x-0 bottom-0 h-[3px] bg-white/30">
+          <span className="absolute inset-x-0 bottom-0 z-[1] h-[3px] bg-white/30">
             <span
               className="block h-full bg-[var(--brand)]"
               style={{ width: `${Math.max(progress, 2)}%` }}

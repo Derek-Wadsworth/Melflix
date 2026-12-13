@@ -62,6 +62,7 @@ Browser (React app / PWA)
         +-- /jellyfin -> Jellyfin (:8096)
         +-- /yt       -> YouTube Atom feeds (curated channels)
         +-- /api      -> MelFlix API (watch-together; Milestone 7 extras later)
+        +-- /previews -> 15s movie hover/hero MP4s
 ```
 
 Curated YouTube rows (e.g. Stephanie Soo) appear on Home and under **YouTube**. Edit channels in `web/src/lib/youtubeChannels.ts`. Playback uses YouTube’s official embed — videos are not downloaded.

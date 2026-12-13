@@ -1,11 +1,17 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import type { BaseItemDto } from '@jellyfin/sdk/lib/generated-client/models/base-item-dto'
+import { BaseItemKind } from '@jellyfin/sdk/lib/generated-client/models/base-item-kind'
+import { useHoverPreview } from '../hooks/useHoverPreview'
 import { usePlayTarget } from '../hooks/usePlayTarget'
 import { getLogoImageUrl, getPosterImageUrl, getWideImage } from '../lib/images'
 import { getItemTitle } from '../lib/library'
 import { primaryButton, translucentButton } from '../lib/styles'
 import { InfoIcon, PlayIcon } from './icons'
+import { MoviePreview } from './MoviePreview'
 import { TitleLink } from './TitleLink'
+
+const HERO_SCROLL_END_PX = 8
 
 type HeroProps = {
   item?: BaseItemDto
@@ -27,6 +33,22 @@ const actionSize = 'h-11 px-5 text-base max-sm:flex-1 sm:px-7 lg:h-12 lg:px-8 lg
 
 export function Hero({ item, isLoading, isError }: HeroProps) {
   const playTarget = usePlayTarget(item)
+  const hoverPreview = useHoverPreview()
+  const cardPreviewOpen = Boolean(hoverPreview?.openItemId)
+  const [atTop, setAtTop] = useState(() => window.scrollY <= HERO_SCROLL_END_PX)
+  /** User paused the hero clip — keep the frozen frame through scroll / card hover. */
+  const [previewHeld, setPreviewHeld] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => setAtTop(window.scrollY <= HERO_SCROLL_END_PX)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  useEffect(() => {
+    setPreviewHeld(false)
+  }, [item?.Id])
 
   if (isLoading) {
     return (
@@ -78,19 +100,30 @@ export function Hero({ item, isLoading, isError }: HeroProps) {
     <section className={section} aria-label="Featured">
       <div className={frame}>
         {wide || poster ? (
-          <picture>
-            {/* Phones get the portrait poster; larger screens the backdrop. */}
-            {wide ? <source media="(min-width: 640px)" srcSet={wide.url} /> : null}
-            <img
-              src={poster ?? wide!.url}
-              alt=""
-              // Stops a pixel short of the bottom on wide screens so no sliver of
-              // artwork can show under the fade at fractional zoom levels.
-              className={`absolute inset-0 h-full w-full object-cover object-top sm:h-[calc(100%-1px)] sm:object-[center_18%] ${
-                hasWideArt ? '' : 'sm:scale-110 sm:blur-2xl sm:brightness-[0.6]'
-              }`}
-            />
-          </picture>
+          <MoviePreview
+            item={item}
+            active={
+              item.Type === BaseItemKind.Movie &&
+              (previewHeld || (atTop && !cardPreviewOpen))
+            }
+            onHoldChange={setPreviewHeld}
+            videoClassName="object-cover object-top sm:h-[calc(100%-1px)] sm:object-[center_18%]"
+            controlsClassName="right-2 top-2 sm:right-[max(1rem,env(safe-area-inset-right))] sm:top-[calc(var(--nav-h)+env(safe-area-inset-top)+0.5rem)]"
+          >
+            <picture>
+              {/* Phones get the portrait poster; larger screens the backdrop. */}
+              {wide ? <source media="(min-width: 640px)" srcSet={wide.url} /> : null}
+              <img
+                src={poster ?? wide!.url}
+                alt=""
+                // Stops a pixel short of the bottom on wide screens so no sliver of
+                // artwork can show under the fade at fractional zoom levels.
+                className={`absolute inset-0 h-full w-full object-cover object-top sm:h-[calc(100%-1px)] sm:object-[center_18%] ${
+                  hasWideArt ? '' : 'sm:scale-110 sm:blur-2xl sm:brightness-[0.6]'
+                }`}
+              />
+            </picture>
+          </MoviePreview>
         ) : (
           <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_80%_10%,color-mix(in_srgb,var(--brand)_28%,transparent),transparent_60%),linear-gradient(180deg,#1c1c1c,var(--bg))]" />
         )}

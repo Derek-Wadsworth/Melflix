@@ -19,6 +19,7 @@ Open:
 | http://localhost/ | MelFlix (Caddy → web) |
 | http://localhost/jellyfin/ | Jellyfin via same origin |
 | http://localhost/api/ | MelFlix extras API (watch-together WebSocket + rooms) |
+| http://localhost/previews/{itemId}.mp4 | Movie hover/hero clips |
 | http://localhost/yt/feeds/… | YouTube Atom feeds (proxied; used by curated YouTube rows) |
 | http://localhost:8096/ | Jellyfin direct (optional; useful for first-time wizard) |
 
@@ -75,14 +76,16 @@ docker compose start jellyfin
 
 | Mode | How |
 |------|-----|
-| Dev | `cd web && npm run dev` plus `cd api && npm run dev` — Vite proxies `/jellyfin` and `/api` (WebSocket) |
-| Prod | `docker compose up -d --build` — Caddy terminates HTTP and proxies `/`, `/jellyfin`, `/api`, `/yt` |
+| Dev | `cd web && npm run dev` plus `cd api && npm run dev` — Vite proxies `/jellyfin` and `/api`, and serves `/previews` |
+| Prod | `docker compose up -d --build` — Caddy terminates HTTP and proxies `/`, `/jellyfin`, `/api`, `/yt`, `/previews` |
+
+Movie hover/hero clips live in `previews/` (gitignored MP4s). Generate them with `node scripts/generate-movie-previews.mjs` — see [`previews/README.md`](../previews/README.md).
 
 ### Watch together
 
 On any title’s watch page, **Watch together** creates a short room code and copies a share link (`/watch/:itemId?room=CODE`). Both clients stream from Jellyfin independently; the API syncs play / pause / seek over a WebSocket at `/api/watch`. Rooms live in memory and expire when empty for a few minutes.
 
-PWA service worker is enabled for production builds only; it does not cache `/jellyfin` streams, `/api`, or `/yt` feed requests.
+PWA service worker is enabled for production builds only; it does not cache `/jellyfin` streams, `/api`, `/previews`, or `/yt` feed requests.
 
 ### Curated YouTube channels
 

@@ -31,6 +31,10 @@ jellyfin/cache/
 media/**
 !media/README.md
 
+# Movie hover/hero MP4 clips (keep the how-to doc)
+previews/**
+!previews/README.md
+
 # Extras API database (Milestone 7+)
 *.db
 *.sqlite

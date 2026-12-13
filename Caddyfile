@@ -32,6 +32,12 @@
 		reverse_proxy api:3001
 	}
 
+	# Pre-cut movie hover/hero clips (see previews/README.md).
+	handle_path /previews/* {
+		root * /previews
+		file_server
+	}
+
 	handle {
 		reverse_proxy web:80
 	}
