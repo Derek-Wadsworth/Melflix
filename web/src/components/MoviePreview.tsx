@@ -1,7 +1,19 @@
-import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react'
+import {
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type MouseEvent,
+  type ReactNode,
+} from 'react'
 import { BaseItemKind } from '@jellyfin/sdk/lib/generated-client/models/base-item-kind'
 import type { BaseItemDto } from '@jellyfin/sdk/lib/generated-client/models/base-item-dto'
 import { moviePreviewExists, moviePreviewUrl } from '../lib/moviePreview'
+import {
+  getPreviewMuted,
+  setPreviewMuted,
+  subscribePreviewMuted,
+} from '../lib/previewMute'
 import { PauseIcon, PlayIcon, VolumeIcon } from './icons'
 
 type MoviePreviewProps = {
@@ -40,7 +52,14 @@ export function MoviePreview({
   const [hasFile, setHasFile] = useState(false)
   const [showing, setShowing] = useState(false)
   const [paused, setPaused] = useState(false)
-  const [muted, setMuted] = useState(false)
+  const preferredMuted = useSyncExternalStore(
+    subscribePreviewMuted,
+    getPreviewMuted,
+    () => false,
+  )
+  /** Browser blocked unmuted autoplay on this clip; does not change the saved preference. */
+  const [autoplayMuted, setAutoplayMuted] = useState(false)
+  const muted = preferredMuted || autoplayMuted
   const [reduceMotion, setReduceMotion] = useState(() =>
     window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   )
@@ -94,23 +113,32 @@ export function MoviePreview({
 
     video.src = moviePreviewUrl(item.Id)
     video.loop = false
-    video.muted = false
-    setMuted(false)
+    const startMuted = getPreviewMuted()
+    video.muted = startMuted
+    setAutoplayMuted(false)
     setPaused(false)
     setHold(false)
 
     const tryPlay = () => {
       if (holdRef.current) return
+      if (getPreviewMuted()) {
+        video.muted = true
+        void video.play().then(
+          () => setShowing(true),
+          () => setShowing(false),
+        )
+        return
+      }
       video.muted = false
       void video.play().then(
         () => {
-          setMuted(false)
+          setAutoplayMuted(false)
           setShowing(true)
         },
         () => {
           // Hover is not a user-activation in Chromium; mute then play.
           video.muted = true
-          setMuted(true)
+          setAutoplayMuted(true)
           void video.play().then(
             () => setShowing(true),
             () => setShowing(false),
@@ -127,6 +155,17 @@ export function MoviePreview({
       if (!holdRef.current) video.pause()
     }
   }, [wantClip, hasFile, item.Id])
+
+  useEffect(() => {
+    const video = videoRef.current
+    if (!video || !showing) return
+    if (preferredMuted) {
+      video.muted = true
+      setAutoplayMuted(false)
+      return
+    }
+    if (!autoplayMuted) video.muted = false
+  }, [preferredMuted, autoplayMuted, showing])
 
   const finish = () => {
     const video = videoRef.current
@@ -157,10 +196,12 @@ export function MoviePreview({
     event.stopPropagation()
     const video = videoRef.current
     if (!video || !showing) return
-    video.muted = !video.muted
-    setMuted(video.muted)
+    const nextMuted = !muted
+    setPreviewMuted(nextMuted)
+    setAutoplayMuted(false)
+    video.muted = nextMuted
     // Don't resume a user-paused preview just because they unmuted.
-    if (!video.muted && video.paused && !holdRef.current) void video.play()
+    if (!nextMuted && video.paused && !holdRef.current) void video.play()
   }
 
   return (
