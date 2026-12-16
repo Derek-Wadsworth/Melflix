@@ -5,24 +5,28 @@ import { ArrowLeftIcon } from '../components/icons'
 import { textLink } from '../lib/styles'
 import {
   YOUTUBE_CHANNELS,
-  fetchAllChannelVideos,
+  fetchYoutubeCatalog,
   formatPublishedDate,
   type YouTubeVideo,
 } from '../lib/youtube'
 
 type LocationState = {
   video?: YouTubeVideo
+  backTo?: string
 }
 
 export function YouTubeWatchPage() {
   const { videoId = '' } = useParams()
   const navigate = useNavigate()
   const location = useLocation()
-  const stateVideo = (location.state as LocationState | null)?.video
+  const state = location.state as LocationState | null
+  const stateVideo = state?.video
+  const backTo = state?.backTo === '/music' ? '/music' : '/youtube'
+  const backLabel = backTo === '/music' ? 'Music' : 'All creators'
 
   const catalogQuery = useQuery({
-    queryKey: ['youtube', 'all-channels'],
-    queryFn: ({ signal }) => fetchAllChannelVideos(signal),
+    queryKey: ['youtube', 'catalog'],
+    queryFn: ({ signal }) => fetchYoutubeCatalog(signal),
     staleTime: 1000 * 60 * 30,
     enabled: Boolean(videoId) && (!stateVideo || stateVideo.id !== videoId),
   })
@@ -30,11 +34,7 @@ export function YouTubeWatchPage() {
   const video = useMemo(() => {
     if (stateVideo?.id === videoId) return stateVideo
     if (!catalogQuery.data) return null
-    for (const { videos } of catalogQuery.data) {
-      const match = videos.find((v) => v.id === videoId)
-      if (match) return match
-    }
-    return null
+    return catalogQuery.data.find((v) => v.id === videoId) ?? null
   }, [catalogQuery.data, stateVideo, videoId])
 
   const published = video ? formatPublishedDate(video.publishedAt) : null
@@ -46,8 +46,8 @@ export function YouTubeWatchPage() {
     return (
       <div className="flex h-svh flex-col items-center justify-center gap-4 bg-black px-6">
         <p className="text-[var(--danger)]">Missing video id.</p>
-        <Link to="/youtube" className={textLink}>
-          Back to YouTube
+        <Link to={backTo} className={textLink}>
+          Back to {backLabel}
         </Link>
       </div>
     )
@@ -60,7 +60,7 @@ export function YouTubeWatchPage() {
           type="button"
           onClick={() => {
             if (location.key !== 'default') navigate(-1)
-            else navigate('/youtube', { replace: true })
+            else navigate(backTo, { replace: true })
           }}
           aria-label="Back"
           title="Back"
@@ -68,8 +68,8 @@ export function YouTubeWatchPage() {
         >
           <ArrowLeftIcon />
         </button>
-        <Link to="/youtube" className={`${textLink} text-sm`}>
-          All creators
+        <Link to={backTo} className={`${textLink} text-sm`}>
+          {backLabel}
         </Link>
       </div>
 
@@ -100,6 +100,11 @@ export function YouTubeWatchPage() {
                 {video?.channelName ?? channelMeta?.name ?? 'YouTube'}
                 {published ? ` · ${published}` : ''}
               </p>
+              {video?.tags?.length ? (
+                <p className="m-0 mt-2 text-sm text-[var(--muted)]">
+                  {video.tags.join(' · ')}
+                </p>
+              ) : null}
             </>
           )}
           {video?.description ? (

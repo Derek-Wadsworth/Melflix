@@ -9,10 +9,19 @@ type YouTubeRowProps = {
   isLoading?: boolean
   isError?: boolean
   hideWhenEmpty?: boolean
+  /** Show uploader name under each title (mixed playlists). */
+  showChannel?: boolean
+  /** Watch-page back link when opened from this row. */
+  watchFrom?: string
 }
 
-/** A carousel of one channel's latest uploads. */
-export function YouTubeRow({ videos, ...props }: YouTubeRowProps) {
+/** A carousel of YouTube videos (channel uploads or playlist items). */
+export function YouTubeRow({
+  videos,
+  showChannel = false,
+  watchFrom,
+  ...props
+}: YouTubeRowProps) {
   return (
     <Row
       {...props}
@@ -21,7 +30,9 @@ export function YouTubeRow({ videos, ...props }: YouTubeRowProps) {
       skeletonCaption
       emptyLabel="No videos yet."
       getKey={(video) => video.id}
-      renderItem={(video) => <YouTubeCard video={video} />}
+      renderItem={(video) => (
+        <YouTubeCard video={video} showChannel={showChannel} backTo={watchFrom} />
+      )}
     />
   )
 }

@@ -20,7 +20,7 @@ Open:
 | http://localhost/jellyfin/ | Jellyfin via same origin |
 | http://localhost/api/ | MelFlix extras API (watch-together WebSocket + rooms) |
 | http://localhost/previews/{itemId}.mp4 | Movie hover/hero clips |
-| http://localhost/yt/feeds/… | YouTube Atom feeds (proxied; used by curated YouTube rows) |
+| http://localhost/yt/feeds/… | YouTube Atom feeds (proxied; curated channels + music playlists) |
 | http://localhost:8096/ | Jellyfin direct (optional; useful for first-time wizard) |
 
 Sign in with a Jellyfin user. On a phone (same LAN or Tailscale), open the MelFlix URL and use **Add to Home Screen** / install when the browser offers it.
@@ -87,6 +87,6 @@ On any title’s watch page, **Watch together** creates a short room code and co
 
 PWA service worker is enabled for production builds only; it does not cache `/jellyfin` streams, `/api`, `/previews`, or `/yt` feed requests.
 
-### Curated YouTube channels
+### Curated YouTube channels and Music playlists
 
-Channel list lives in `web/src/lib/youtubeChannels.ts`. After changing channels or YouTube UI, rebuild the web image (`docker compose up -d --build web`) and restart Caddy if you changed the Caddyfile (`docker compose up -d caddy`).
+Channel list lives in `web/src/lib/youtubeChannels.ts`. Music genre playlists live in `web/src/lib/musicPlaylists.ts` (one YouTube `list=` id per genre; carousels sort by views). Sync both into local catalogs with `node scripts/sync-music-catalog.mjs` (yt-dlp; no Google API quota) → `musicCatalog.json` + `channelCatalog.json`. Atom feeds are fallback only (YouTube often returns 503). Video tags live in `web/src/lib/youtubeVideoTags.ts` and are included in search. After changing channels, playlists, tags, catalog, or YouTube UI, rebuild the web image (`docker compose up -d --build web`) and restart Caddy if you changed the Caddyfile (`docker compose up -d caddy`).

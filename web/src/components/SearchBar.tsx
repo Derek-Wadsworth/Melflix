@@ -1,9 +1,18 @@
-import { useEffect, useId, useRef, useState } from 'react'
+import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
-import { useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../auth/AuthContext'
 import { getPosterImageUrl } from '../lib/images'
 import { getItemTitle, searchItems } from '../lib/library'
+import {
+  fetchChannelCatalog,
+  fetchMusicCatalog,
+  fetchYoutubeCatalog,
+  searchScopeFromPath,
+  searchYoutubeVideos,
+  youtubeWatchPath,
+  type SearchMediaScope,
+} from '../lib/youtube'
 import { SearchIcon } from './icons'
 import { TitleLink } from './TitleLink'
 
@@ -15,14 +24,30 @@ type SearchBarProps = {
   onExpandedChange?: (expanded: boolean) => void
 }
 
+function catalogQueryKey(scope: SearchMediaScope) {
+  if (scope === 'youtube') return ['youtube', 'catalog', 'channels'] as const
+  if (scope === 'music') return ['youtube', 'catalog', 'music'] as const
+  return ['youtube', 'catalog'] as const
+}
+
+function fetchCatalogForScope(scope: SearchMediaScope, signal?: AbortSignal) {
+  if (scope === 'youtube') return fetchChannelCatalog(signal)
+  if (scope === 'music') return fetchMusicCatalog(signal)
+  return fetchYoutubeCatalog(signal)
+}
+
 /**
  * Nav search: a magnifier icon that expands into a field with live results.
+ * On /youtube and /music it only searches that section’s videos.
  * Press "/" anywhere to open it.
  */
 export function SearchBar({ onExpandedChange }: SearchBarProps) {
   const { session } = useAuth()
   const userId = session!.userId
   const navigate = useNavigate()
+  const location = useLocation()
+  const scope = searchScopeFromPath(location.pathname)
+  const scopedToSection = scope !== 'all'
   const inputId = useId()
   const rootRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
@@ -71,15 +96,38 @@ export function SearchBar({ onExpandedChange }: SearchBarProps) {
     }
   }, [])
 
-  const resultsQuery = useQuery({
+  const libraryQuery = useQuery({
     queryKey: ['library', 'search', userId, debounced],
-    queryFn: () => searchItems(userId, debounced, 8),
+    queryFn: () => searchItems(userId, debounced, 6),
+    enabled: !scopedToSection && debounced.length >= MIN_CHARS,
+  })
+
+  const videoCatalogQuery = useQuery({
+    queryKey: catalogQueryKey(scope),
+    queryFn: ({ signal }) => fetchCatalogForScope(scope, signal),
+    staleTime: 1000 * 60 * 30,
     enabled: debounced.length >= MIN_CHARS,
   })
 
-  const results = resultsQuery.data ?? []
+  const videoResults = useMemo(
+    () => searchYoutubeVideos(videoCatalogQuery.data ?? [], debounced, scopedToSection ? 8 : 4),
+    [videoCatalogQuery.data, debounced, scopedToSection],
+  )
+
+  const libraryResults = scopedToSection ? [] : (libraryQuery.data ?? [])
   const showPanel = expanded && panelOpen && value.trim().length >= MIN_CHARS
-  const waiting = resultsQuery.isFetching || debounced !== value.trim()
+  const waiting =
+    (!scopedToSection && libraryQuery.isFetching) ||
+    videoCatalogQuery.isFetching ||
+    debounced !== value.trim()
+  const totalHits = libraryResults.length + videoResults.length
+
+  const placeholder =
+    scope === 'youtube'
+      ? 'Search YouTube…'
+      : scope === 'music'
+        ? 'Search music…'
+        : 'Titles, genres, tags…'
 
   function reset() {
     setPanelOpen(false)
@@ -91,7 +139,9 @@ export function SearchBar({ onExpandedChange }: SearchBarProps) {
     const q = term.trim()
     if (!q) return
     setPanelOpen(false)
-    navigate(`/search?q=${encodeURIComponent(q)}`)
+    const params = new URLSearchParams({ q })
+    if (scope !== 'all') params.set('scope', scope)
+    navigate(`/search?${params}`)
   }
 
   return (
@@ -134,14 +184,14 @@ export function SearchBar({ onExpandedChange }: SearchBarProps) {
         {expanded ? (
           <>
             <label className="sr-only" htmlFor={inputId}>
-              Search titles
+              {placeholder}
             </label>
             <input
               ref={inputRef}
               id={inputId}
               type="search"
               value={value}
-              placeholder="Search titles"
+              placeholder={placeholder}
               autoComplete="off"
               className="h-full min-w-0 flex-1 border-0 bg-transparent pr-2 text-sm text-white outline-none placeholder:text-[var(--muted)]"
               onChange={(event) => {
@@ -168,7 +218,7 @@ export function SearchBar({ onExpandedChange }: SearchBarProps) {
 
       {showPanel ? (
         <div className="absolute right-0 top-[calc(100%+0.5rem)] z-50 w-[min(26rem,calc(100vw-2rem))] overflow-hidden rounded-md border border-white/10 bg-[#1a1a1a] shadow-2xl shadow-black/60">
-          {waiting && results.length === 0 ? (
+          {waiting && totalHits === 0 ? (
             <ul className="py-2" aria-busy="true" aria-label="Searching">
               {[0, 1, 2].map((index) => (
                 <li key={index} className="flex items-center gap-3 px-3 py-2">
@@ -180,13 +230,13 @@ export function SearchBar({ onExpandedChange }: SearchBarProps) {
                 </li>
               ))}
             </ul>
-          ) : results.length === 0 ? (
+          ) : totalHits === 0 ? (
             <p className="px-4 py-4 text-sm text-[var(--muted)]">
               No titles match “{value.trim()}”.
             </p>
           ) : (
             <ul className="max-h-[min(24rem,60vh)] overflow-y-auto py-1">
-              {results.map((item) => {
+              {libraryResults.map((item) => {
                 const poster = getPosterImageUrl(item, 96)
                 const title = getItemTitle(item)
                 return (
@@ -211,6 +261,35 @@ export function SearchBar({ onExpandedChange }: SearchBarProps) {
                   </li>
                 )
               })}
+              {videoResults.map((video) => (
+                <li key={`yt-${video.id}`}>
+                  <Link
+                    to={youtubeWatchPath(video.id)}
+                    state={{
+                      video,
+                      backTo: scope === 'music' ? '/music' : scope === 'youtube' ? '/youtube' : undefined,
+                    }}
+                    onClick={reset}
+                    className="flex items-center gap-3 px-3 py-2 no-underline transition-colors hover:bg-white/10 focus-visible:bg-white/10 focus-visible:outline-offset-[-2px]"
+                  >
+                    <div className="h-14 w-[5.25rem] shrink-0 overflow-hidden rounded-sm bg-[var(--surface-2)]">
+                      <img
+                        src={video.thumbnailUrl}
+                        alt=""
+                        className="h-full w-full object-cover"
+                      />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="truncate text-sm font-medium text-white">{video.title}</p>
+                      <p className="truncate text-xs text-[var(--muted)]">
+                        {[video.channelName, ...(video.tags ?? []).slice(0, 2)]
+                          .filter(Boolean)
+                          .join(' · ')}
+                      </p>
+                    </div>
+                  </Link>
+                </li>
+              ))}
             </ul>
           )}
           <button

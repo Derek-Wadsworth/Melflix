@@ -268,6 +268,16 @@ export function ClipIcon(props: IconProps) {
   )
 }
 
+export function MusicIcon(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <path d="M9 18V6.2l11-2.2V16" />
+      <circle cx="7" cy="18" r="2.8" />
+      <circle cx="18" cy="16" r="2.8" />
+    </Svg>
+  )
+}
+
 export function BookmarkIcon(props: IconProps) {
   return (
     <Svg {...props}>

@@ -8,6 +8,7 @@ import {
   useNavigationType,
 } from 'react-router-dom'
 import { AuthProvider, useAuth } from './auth/AuthContext'
+import { AvatarProvider } from './auth/AvatarContext'
 import { ProtectedRoute } from './auth/ProtectedRoute'
 import { AppShell } from './components/AppShell'
 import { DetailModal } from './components/DetailModal'
@@ -16,17 +17,21 @@ import { FavoritesPage } from './pages/FavoritesPage'
 import { HomePage } from './pages/HomePage'
 import { LibraryPage } from './pages/LibraryPage'
 import { LoginPage } from './pages/LoginPage'
+import { ProfilePage } from './pages/ProfilePage'
 import { SearchPage } from './pages/SearchPage'
 import { WatchPage } from './pages/WatchPage'
+import { MusicPage } from './pages/MusicPage'
 import { YouTubePage } from './pages/YouTubePage'
 import { YouTubeWatchPage } from './pages/YouTubeWatchPage'
 
 export default function App() {
   return (
     <AuthProvider>
-      <BrowserRouter>
-        <AppRoutes />
-      </BrowserRouter>
+      <AvatarProvider>
+        <BrowserRouter>
+          <AppRoutes />
+        </BrowserRouter>
+      </AvatarProvider>
     </AuthProvider>
   )
 }
@@ -59,7 +64,9 @@ function AppRoutes() {
             <Route index element={<HomePage />} />
             <Route path="library" element={<LibraryPage />} />
             <Route path="youtube" element={<YouTubePage />} />
+            <Route path="music" element={<MusicPage />} />
             <Route path="favorites" element={<FavoritesPage />} />
+            <Route path="profile" element={<ProfilePage />} />
             <Route path="search" element={<SearchPage />} />
             {/* A direct link to a title shows Home behind the modal. */}
             <Route path="title/:itemId" element={<HomePage />} />

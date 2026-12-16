@@ -9,6 +9,97 @@ import type { Plugin, PreviewServer, ViteDevServer } from 'vite'
 
 const webRoot = path.dirname(fileURLToPath(import.meta.url))
 const PREVIEW_FILE = /^\/previews\/([A-Za-z0-9_-]+)\.mp4$/
+const AVATAR_EXTS = new Set(['.png', '.webp', '.jpg', '.jpeg', '.svg', '.gif'])
+const AVATAR_CATALOG_ID = 'virtual:avatar-catalog'
+const AVATAR_CATALOG_RESOLVED = `\0${AVATAR_CATALOG_ID}`
+
+function humanizeAvatarName(value: string): string {
+  return value
+    .replace(/\.[^.]+$/, '')
+    .replace(/[-_]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(/\b\w/g, (ch) => ch.toUpperCase())
+}
+
+function scanAvatarCatalog(avatarsDir: string) {
+  const categories: { id: string; name: string; description: string }[] = []
+  const avatars: { id: string; name: string; category: string; src: string }[] = []
+  if (!fs.existsSync(avatarsDir)) return { categories, avatars }
+
+  const folders = fs
+    .readdirSync(avatarsDir, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name)
+    .sort((a, b) => a.localeCompare(b))
+
+  for (const folder of folders) {
+    const dir = path.join(avatarsDir, folder)
+    const files = fs
+      .readdirSync(dir, { withFileTypes: true })
+      .filter((entry) => entry.isFile())
+      .map((entry) => entry.name)
+      .filter((name) => AVATAR_EXTS.has(path.extname(name).toLowerCase()))
+      .sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }))
+
+    if (files.length === 0) continue
+
+    categories.push({
+      id: folder,
+      name: humanizeAvatarName(folder),
+      description: files.length === 1 ? '1 icon' : `${files.length} icons`,
+    })
+
+    for (const file of files) {
+      const stem = file.slice(0, file.length - path.extname(file).length)
+      avatars.push({
+        id: `${folder}/${stem}`,
+        name: humanizeAvatarName(stem) || stem,
+        category: folder,
+        src: `/avatars/${encodeURIComponent(folder)}/${encodeURIComponent(file)}`,
+      })
+    }
+  }
+
+  return { categories, avatars }
+}
+
+function isInsideDir(file: string, dir: string): boolean {
+  const resolvedFile = path.resolve(file)
+  const resolvedDir = path.resolve(dir)
+  return resolvedFile === resolvedDir || resolvedFile.startsWith(resolvedDir + path.sep)
+}
+
+/** Scan public/avatars/<category>/ for profile icons. Each folder is a picker category. */
+function avatarCatalogPlugin(avatarsDir: string): Plugin {
+  const invalidate = (server: ViteDevServer, file: string) => {
+    if (!isInsideDir(file, avatarsDir)) return
+    const mod = server.moduleGraph.getModuleById(AVATAR_CATALOG_RESOLVED)
+    if (mod) server.moduleGraph.invalidateModule(mod)
+    server.ws.send({ type: 'full-reload' })
+  }
+
+  return {
+    name: 'melflix-avatar-catalog',
+    resolveId(id) {
+      if (id === AVATAR_CATALOG_ID) return AVATAR_CATALOG_RESOLVED
+    },
+    load(id) {
+      if (id !== AVATAR_CATALOG_RESOLVED) return
+      return `export default ${JSON.stringify(scanAvatarCatalog(avatarsDir))}`
+    },
+    configureServer(server) {
+      fs.mkdirSync(avatarsDir, { recursive: true })
+      server.watcher.add(avatarsDir)
+      const onFsEvent = (file: string) => invalidate(server, file)
+      server.watcher.on('add', onFsEvent)
+      server.watcher.on('unlink', onFsEvent)
+      server.watcher.on('change', onFsEvent)
+      server.watcher.on('addDir', onFsEvent)
+      server.watcher.on('unlinkDir', onFsEvent)
+    },
+  }
+}
 
 /** Serve gitignored MP4s from ../previews with HTTP Range (needed for <video>). */
 function moviePreviewsPlugin(dir: string): Plugin {
@@ -75,10 +166,12 @@ export default defineConfig(({ mode }) => {
     webRoot,
     env.MELFLIX_PREVIEWS_PATH || '../previews',
   )
+  const avatarsDir = path.resolve(webRoot, 'public/avatars')
 
   return {
     plugins: [
       moviePreviewsPlugin(previewsDir),
+      avatarCatalogPlugin(avatarsDir),
       react(),
       tailwindcss(),
       VitePWA({
@@ -122,7 +215,7 @@ export default defineConfig(({ mode }) => {
           // Never treat Jellyfin API/streams as SPA navigations or cache them.
           navigateFallback: '/index.html',
           navigateFallbackDenylist: [/^\/jellyfin/, /^\/yt/, /^\/api/, /^\/previews/],
-          globPatterns: ['**/*.{js,css,html,ico,svg,png,webp,woff2}'],
+          globPatterns: ['**/*.{js,css,html,ico,svg,png,jpg,jpeg,webp,gif,woff2}'],
         },
         devOptions: {
           enabled: false,
@@ -143,6 +236,12 @@ export default defineConfig(({ mode }) => {
           changeOrigin: true,
           secure: true,
           rewrite: (path) => path.replace(/^\/yt/, ''),
+          // YouTube often 503s Atom feeds when the proxy UA looks non-browser.
+          headers: {
+            'User-Agent':
+              'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+            Accept: 'application/atom+xml,application/xml;q=0.9,*/*;q=0.8',
+          },
         },
         // Same-origin /api → MelFlix extras (watch-together); WebSocket enabled
         '/api': {

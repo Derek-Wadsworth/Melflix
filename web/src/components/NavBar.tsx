@@ -1,7 +1,14 @@
 import { useState, type ReactNode } from 'react'
 import { Link, useLocation, type Location } from 'react-router-dom'
 import { useScrolled } from '../hooks/useScrolled'
-import { BookmarkIcon, ClipIcon, FilmIcon, HomeIcon, TvIcon } from './icons'
+import {
+  BookmarkIcon,
+  ClipIcon,
+  FilmIcon,
+  HomeIcon,
+  MusicIcon,
+  TvIcon,
+} from './icons'
 import { NotificationsMenu } from './NotificationsMenu'
 import { ProfileMenu } from './ProfileMenu'
 import { SearchBar } from './SearchBar'
@@ -42,6 +49,12 @@ const NAV_ITEMS: NavItem[] = [
     to: '/youtube',
     icon: <ClipIcon />,
     isActive: (location) => location.pathname.startsWith('/youtube'),
+  },
+  {
+    label: 'Music',
+    to: '/music',
+    icon: <MusicIcon />,
+    isActive: (location) => location.pathname.startsWith('/music'),
   },
   {
     label: 'My List',

@@ -1,0 +1,1207 @@
+{
+  "generatedAt": "2026-12-14T02:37:10.703Z",
+  "generator": "scripts/sync-music-catalog.mjs",
+  "playlists": [
+    {
+      "id": "PLTo55QEbolXU",
+      "name": "Deep House",
+      "syncedAt": "2026-12-14T02:13:54.431Z",
+      "videos": [
+        {
+          "id": "JUDUC87VuPU",
+          "title": "KETTAMA | Boiler Room: London",
+          "publishedAt": "2025-09-03T19:00:06.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/JUDUC87VuPU/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCkEVtNHmfJtLv5QxfiFv4gbkpCbQ",
+          "channelId": "UCGBpxWJr9FNOcFYA5GkKrMg",
+          "channelName": "Boiler Room",
+          "viewCount": 1937836
+        },
+        {
+          "id": "UE6wjxvMRz0",
+          "title": "Cloonee B2B Prospa - Live at Destino, Ibiza",
+          "publishedAt": "2026-07-22T15:00:38.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/UE6wjxvMRz0/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAkh9oUhJsHYy5LX0Mh-8crvX-EvQ",
+          "channelId": "UC51WF-i8Wtp1PqRc3mXfKaA",
+          "channelName": "Cloonee",
+          "viewCount": 1631801
+        },
+        {
+          "id": "CWO9NQU5x-o",
+          "title": "Prospa b2b Josh Baker | Miami Music Week | RAW CUTS",
+          "publishedAt": "2026-03-25T18:30:06.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/CWO9NQU5x-o/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBLVmniwcLITbg2NauL8RSi0YUZRw",
+          "channelId": "UCwatAPhCuO0UwCZUaqEzzRQ",
+          "channelName": "RAW CUTS",
+          "viewCount": 832046
+        },
+        {
+          "id": "t0TZhkzDMAI",
+          "title": "KETTAMA @ Coachella 2026 - Yuma Stage",
+          "publishedAt": "2026-04-23T19:54:54.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/t0TZhkzDMAI/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCWKQGAg8ym0hDCIpM5-X-7_X9rJA",
+          "channelId": "UC8Ux8sqx7e4Z-GQz0QVjPXQ",
+          "channelName": "KETTAMA",
+          "viewCount": 642122
+        },
+        {
+          "id": "BnkqvBn4OiE",
+          "title": "Josh Baker | Boiler Room: London",
+          "publishedAt": "2025-10-15T15:01:06.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/BnkqvBn4OiE/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBYbzgbbvQPTccZhdaKG1INpU1wyg",
+          "channelId": "UCGBpxWJr9FNOcFYA5GkKrMg",
+          "channelName": "Boiler Room",
+          "viewCount": 626323
+        },
+        {
+          "id": "zVrVHMf7k74",
+          "title": "KETTAMA x Josh Baker x Prospa - Live From Coachella 2026",
+          "publishedAt": "2026-06-17T18:00:07.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/zVrVHMf7k74/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLD0UctXix4SL5kGglHPuf00wxlddA",
+          "channelId": "UC8Ux8sqx7e4Z-GQz0QVjPXQ",
+          "channelName": "KETTAMA",
+          "viewCount": 602746
+        },
+        {
+          "id": "WoR8pdr07V0",
+          "title": "Max Dean B2B Luke Dean at Coachella 2026 | Yuma Tent",
+          "publishedAt": "2026-04-22T22:26:12.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/WoR8pdr07V0/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAAws-dMGyeqFMfmSQsiUY7PKqe4g",
+          "channelId": "UCaSndVJ-2dYP2wu-G8E2t-w",
+          "channelName": "MAX DEAN",
+          "viewCount": 458515
+        },
+        {
+          "id": "--pWNwDDOu4",
+          "title": "Max Dean B2B Luke Dean, neXup Stage, Mint Festival",
+          "publishedAt": "2025-07-17T16:00:00.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/--pWNwDDOu4/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhKIE8oZTAP&rs=AOn4CLDpcSq4Rd-lKAVtftg7r6ossBMN6g",
+          "channelId": "UCB0oGvGCFW_x61RWvZZ56uw",
+          "channelName": "NEXUP-OFC",
+          "viewCount": 410666
+        },
+        {
+          "id": "ea3w8AXOj20",
+          "title": "Josh Baker at Amnesia pt. I - Radio 1’s Essential Mix - Sunrise set",
+          "publishedAt": "2026-10-16T17:00:09.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/ea3w8AXOj20/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLC4FMIZjydfOzbor9-ORubOfUKhKw",
+          "channelId": "UC-FQUIVQ-bZiefzBiQAa8Fw",
+          "channelName": "BBC Radio 1",
+          "viewCount": 277388
+        },
+        {
+          "id": "iXDEog3aWpg",
+          "title": "SKEPTA B2B MAX DEAN B2B LUKE DEAN | 2-Hour Live ADE Set @ The Loft, Amsterdam",
+          "publishedAt": "2026-01-22T16:00:06.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/iXDEog3aWpg/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCSteUejjqI_7450ecUhGCzlE9dSQ",
+          "channelId": "UC5eJzpyuZJBKOZKyofLFiGg",
+          "channelName": "The Loft Amsterdam",
+          "viewCount": 275674
+        },
+        {
+          "id": "Kvsm8pH4awA",
+          "title": "Max Dean B2B Locky B2B Luke Dean Secret Ibiza Villa DJ Set",
+          "publishedAt": "2025-08-22T16:00:07.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/Kvsm8pH4awA/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCg7qElzFSH1jhvEE5MkGucLlZjHw",
+          "channelId": "UCJEKlziKdxoos1qbptjGgLg",
+          "channelName": "DJ Mag",
+          "viewCount": 250969
+        },
+        {
+          "id": "JrVCS4uolyE",
+          "title": "Max Dean B2B SOSA Tech-House Set In South Beach Miami",
+          "publishedAt": "2025-04-18T16:00:07.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/JrVCS4uolyE/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLApHNeEqe6fxQdAghz2YHWFArxPdg",
+          "channelId": "UCJEKlziKdxoos1qbptjGgLg",
+          "channelName": "DJ Mag",
+          "viewCount": 214660
+        },
+        {
+          "id": "04M1VIJV-cc",
+          "title": "KETTAMA b2b VTSS | Glitch Festival 2025",
+          "publishedAt": "2025-11-06T13:00:06.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/04M1VIJV-cc/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLA2NMTAI062igIyDJXmARkkvXQLdw",
+          "channelId": "UC2iZqhdSdE3RdDgxgHJXcTA",
+          "channelName": "Glitch Festival",
+          "viewCount": 206604
+        },
+        {
+          "id": "KUd92CHa_VU",
+          "title": "Omar+ MMW 2026 Planet X @ FactoryTown",
+          "publishedAt": "2026-04-04T19:12:37.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/KUd92CHa_VU/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLClJEChAn2FnvOxvepx812y5OnL-w",
+          "channelId": "UCzLJRPQyZsQUNlkqhDj_gQA",
+          "channelName": "Omar+",
+          "viewCount": 158686
+        },
+        {
+          "id": "rVcHHhYh8NE",
+          "title": "Max Dean B2B Luke Dean live from Framework In The Desert 2026",
+          "publishedAt": "2026-05-22T23:00:06.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/rVcHHhYh8NE/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAuTkKi454EhZzW1_-UhObt52SCGA",
+          "channelId": "UCsF5MESNsYCLnDH6uelfzcA",
+          "channelName": "Framework",
+          "viewCount": 154689
+        },
+        {
+          "id": "0-NNltugQuQ",
+          "title": "Omar + Tech-House Set Live From DJ Mag HQ",
+          "publishedAt": "2026-02-27T17:00:07.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/0-NNltugQuQ/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAqg3CWOH7xsWdJb2fGt7vz-hnkfw",
+          "channelId": "UCJEKlziKdxoos1qbptjGgLg",
+          "channelName": "DJ Mag",
+          "viewCount": 124695
+        },
+        {
+          "id": "ZkouG0BTQt4",
+          "title": "Josh Baker at Amnesia pt. II - Radio 1’s Essential Mix - Sunset set",
+          "publishedAt": "2026-10-30T18:00:09.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/ZkouG0BTQt4/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBr494ZG9EKzw1swZCHV_d5TLz6KQ",
+          "channelId": "UC-FQUIVQ-bZiefzBiQAa8Fw",
+          "channelName": "BBC Radio 1",
+          "viewCount": 115919
+        },
+        {
+          "id": "21kcuyPx9tA",
+          "title": "Josh Baker | Hide&Seek 2026 | PoweredbyREC.",
+          "publishedAt": "2026-11-19T19:00:09.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/21kcuyPx9tA/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLACdsUlsTP5mF1GQcPf2XM1M9LTNg",
+          "channelId": "UCQOFCt-wEZR-5eBPzS_s10Q",
+          "channelName": "Hide&Seek Festival",
+          "viewCount": 114862
+        },
+        {
+          "id": "z2GyyJhJWgE",
+          "title": "OMAR+ - ⁨@Thuishaven⁩ Amsterdam 2026",
+          "publishedAt": "2026-07-17T17:00:06.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/z2GyyJhJWgE/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCTKZiBKB4aXhh4PSt3oLuom6wYyA",
+          "channelId": "UC2KhiKAhm8wIkjt2chtIUTA",
+          "channelName": "Thuishaven",
+          "viewCount": 101862
+        },
+        {
+          "id": "6SapQvr0dtA",
+          "title": "Max Dean B2B Luke Dean @ Kappa FuturFestival 2026 | Full Set",
+          "publishedAt": "2026-12-10T17:00:36.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/6SapQvr0dtA/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCIybOIo_27j4rmdFkA59EjUBc3eg",
+          "channelId": "UCzpoPAOGX_7Z4FsRjgWBGQQ",
+          "channelName": "Kappa FuturFestival",
+          "viewCount": 69451
+        },
+        {
+          "id": "3N04Gdm-QFs",
+          "title": "Ranger Trucco b2b Luke Dean Live @ EDC Orlando 2025",
+          "publishedAt": "2025-11-21T08:00:06.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/3N04Gdm-QFs/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAiTT9_tFwfIoZSp7dDhyGoOLd5Qw",
+          "channelId": "UCQCq1yq_83uj9Lrei6yks3g",
+          "channelName": "Ranger Trucco",
+          "viewCount": 62728
+        },
+        {
+          "id": "DHFErb_7A5w",
+          "title": "Luke Dean B2B Ale De Tuglie x Music On @ Pacha (Ibiza) - 31.07.2026",
+          "publishedAt": "2026-08-15T08:17:32.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/DHFErb_7A5w/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARh_IC4oFTAP&rs=AOn4CLD3K0_HltoQnxIyAGmF8Y8wbdddAQ",
+          "channelId": "UCS-mzUbmDg16WkrjncV85vw",
+          "channelName": "Ale De Tuglie",
+          "viewCount": 55405
+        },
+        {
+          "id": "r6llHOUJm38",
+          "title": "Kettema LIVE Full Set EDC Las Vegas 2026 Circuit Grounds",
+          "publishedAt": "2026-05-17T21:52:40.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/r6llHOUJm38/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB-gmAAtAFigIMCAAQARhyID8oOTAP&rs=AOn4CLBHTuAcnWBzbU4ruEBZsq6eMTUrqQ",
+          "channelId": "UC35ZzvUhnMjacAPg9wWjDVQ",
+          "channelName": "Fire in Venus",
+          "viewCount": 49852
+        },
+        {
+          "id": "7MiP2f8Pd4k",
+          "title": "Luke Dean b2b George Smeddles - Live at EDC Orlando 2026 (Sunset set)",
+          "publishedAt": "2026-11-24T20:30:14.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/7MiP2f8Pd4k/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCnoE5ZrIf2iC72F2414DB4k14-8A",
+          "channelId": "UCmt0z8zKsAJhRNf7NLnegKA",
+          "channelName": "George smeddles",
+          "viewCount": 35503
+        },
+        {
+          "id": "TZvyxJfs2nM",
+          "title": "Luke Dean & Max Dean & Locky @ BBC Radio 1 In Ibiza (528 Ibiza Radio 1 Main Stage) 2025-08-01",
+          "publishedAt": "2025-08-18T14:02:11.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/TZvyxJfs2nM/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAOCah6zI_cUzP38PzzrJ4LAcnWNA",
+          "channelId": "UCPdZJqHlrf3YvAmECa6TM3A",
+          "channelName": "Tallulah 10x",
+          "viewCount": 26038
+        }
+      ]
+    },
+    {
+      "id": "PLJNEfLOZOyyw",
+      "name": "House",
+      "syncedAt": "2026-12-14T02:14:25.679Z",
+      "videos": [
+        {
+          "id": "l_JUBJ673mU",
+          "title": "FRANKY RIZARDO at MUSIC ON DESTINO | IBIZA 2026",
+          "publishedAt": "2026-07-14T17:00:06.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/l_JUBJ673mU/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAWw-mbcdheS7Rz-tqmo_Y_L_Pb_g",
+          "channelId": "UCQSfatWOHOAkYoKjcSqL64g",
+          "channelName": "Franky Rizardo",
+          "viewCount": 3327262
+        },
+        {
+          "id": "wxKkaBoEWCk",
+          "title": "Mau P - Live From Coachella 2025",
+          "publishedAt": "2025-08-25T20:05:24.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/wxKkaBoEWCk/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhFIEooZTAP&rs=AOn4CLC6o9jByiRUBXqEUW2MpjFUoeSKiQ",
+          "channelId": "UCTJ1YTI-M0LgBl_-JNGCwmw",
+          "channelName": "Mau P",
+          "viewCount": 2008870
+        },
+        {
+          "id": "DGb6ubDUESM",
+          "title": "Cloonee - Live from Music On @ Destino, Ibiza",
+          "publishedAt": "2023-08-04T17:00:11.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/DGb6ubDUESM/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDhNnMF6YJ13scmXdT3TdK8ZkdzXw",
+          "channelId": "UC51WF-i8Wtp1PqRc3mXfKaA",
+          "channelName": "Cloonee",
+          "viewCount": 1721011
+        },
+        {
+          "id": "0mlnJ7Ic7TM",
+          "title": "MAU P @OfficialClubSpace | Miami - Dj Set presented by Link Miami Rebels.",
+          "publishedAt": "2023-03-05T23:00:10.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/0mlnJ7Ic7TM/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAf5cKYEa1fmNQOkflTxlleW66tBA",
+          "channelId": "UCD2yZhDoieQ4TP5xKeRft-g",
+          "channelName": "Club Space",
+          "viewCount": 1692044
+        },
+        {
+          "id": "UE6wjxvMRz0",
+          "title": "Cloonee B2B Prospa - Live at Destino, Ibiza",
+          "publishedAt": "2026-07-22T15:00:38.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/UE6wjxvMRz0/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAkh9oUhJsHYy5LX0Mh-8crvX-EvQ",
+          "channelId": "UC51WF-i8Wtp1PqRc3mXfKaA",
+          "channelName": "Cloonee",
+          "viewCount": 1631801
+        },
+        {
+          "id": "Ft67qWrgAo8",
+          "title": "Cloonee: 7-9am Set Live at Space, Miami",
+          "publishedAt": "2024-03-01T18:00:08.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/Ft67qWrgAo8/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDugc7NZDWAskNP9DIgcutouPrF-g",
+          "channelId": "UC51WF-i8Wtp1PqRc3mXfKaA",
+          "channelName": "Cloonee",
+          "viewCount": 1543117
+        },
+        {
+          "id": "t9F7ULvA-ig",
+          "title": "Cloonee B2B Franky Rizardo: 4 Hour Sunrise Set At Club Space, Miami",
+          "publishedAt": "2026-03-06T17:00:07.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/t9F7ULvA-ig/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAYkyC3t5kkKym5PxfFAOz8mC9ziw",
+          "channelId": "UC51WF-i8Wtp1PqRc3mXfKaA",
+          "channelName": "Cloonee",
+          "viewCount": 1462863
+        },
+        {
+          "id": "f0zTbv7x5l0",
+          "title": "Cloonee - Live from Club Space, Miami 2023",
+          "publishedAt": "2023-03-10T17:00:36.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/f0zTbv7x5l0/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBW59R2WEkcV2Yps3v3igxnW33kGw",
+          "channelId": "UC51WF-i8Wtp1PqRc3mXfKaA",
+          "channelName": "Cloonee",
+          "viewCount": 1147743
+        },
+        {
+          "id": "CNGB66x4ygk",
+          "title": "Mau P | Awakenings Festival 2026",
+          "publishedAt": "2026-07-23T14:54:02.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/CNGB66x4ygk/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLD3X6wPFBdFiGcniocMMfmmfz1e7g",
+          "channelId": "UCV6qd2kF9ShJj_vaej6AJ9Q",
+          "channelName": "Awakenings",
+          "viewCount": 506302
+        },
+        {
+          "id": "qMdjfHowa3U",
+          "title": "Mau P WE1 | Tomorrowland 2024",
+          "publishedAt": "2024-07-29T15:00:50.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/qMdjfHowa3U/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDHkgn0RC1WjgUfhLgnC4pJVJ8iQQ",
+          "channelId": "UCsN8M73DMWa8SPp5o_0IAQQ",
+          "channelName": "Tomorrowland",
+          "viewCount": 483514
+        },
+        {
+          "id": "IiZ6PdVabEc",
+          "title": "Mau P Open To Close @ Baddest Behaviour NYC",
+          "publishedAt": "2026-10-20T20:09:46.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/IiZ6PdVabEc/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLD13WXW2pa4yk6HRgGvWm3VEx6oGg",
+          "channelId": "UCTJ1YTI-M0LgBl_-JNGCwmw",
+          "channelName": "Mau P",
+          "viewCount": 479204
+        },
+        {
+          "id": "7pFjzHkCpxo",
+          "title": "MAU P Sunrise Dj Set @ Club Space Miami - Dj Set presented by Link Miami Rebels",
+          "publishedAt": "2024-07-11T19:00:06.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/7pFjzHkCpxo/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBbqHywvbp65C08zLM21nH6y89q_g",
+          "channelId": "UCD2yZhDoieQ4TP5xKeRft-g",
+          "channelName": "Club Space",
+          "viewCount": 478685
+        },
+        {
+          "id": "WEcImcXf6C0",
+          "title": "Mau P Live @ EDC Las Vegas 2024 - Kinetic Field",
+          "publishedAt": "2024-05-25T20:02:10.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/WEcImcXf6C0/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDB1cZjLWODck_fO6lSmtn0aOy5_Q",
+          "channelId": "UCTJ1YTI-M0LgBl_-JNGCwmw",
+          "channelName": "Mau P",
+          "viewCount": 458654
+        },
+        {
+          "id": "kJblrGFvolk",
+          "title": "Mau P live at Dance Arena | EXIT 2025",
+          "publishedAt": "2025-08-10T17:00:06.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/kJblrGFvolk/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLB77D1esLNkb5F3h2zVGPrAl2JnDg",
+          "channelId": "UCa_xJKsllwjLgZ1qkm1aW7g",
+          "channelName": "EXIT Festival",
+          "viewCount": 332565
+        },
+        {
+          "id": "xlV2tWRM_Tk",
+          "title": "Cloonee - Live at Expo Park, Los Angeles",
+          "publishedAt": "2023-12-29T18:00:10.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/xlV2tWRM_Tk/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBxGkxcjzkURJZJsoyxbMoFOOmQOw",
+          "channelId": "UC51WF-i8Wtp1PqRc3mXfKaA",
+          "channelName": "Cloonee",
+          "viewCount": 292740
+        },
+        {
+          "id": "Z7Mr3_CfSqg",
+          "title": "Cloonee - Live at Red Rocks",
+          "publishedAt": "2026-09-03T16:00:06.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/Z7Mr3_CfSqg/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAjhGO84eO_0jmFoZ7j5fQ7HPOVYg",
+          "channelId": "UC51WF-i8Wtp1PqRc3mXfKaA",
+          "channelName": "Cloonee",
+          "viewCount": 245573
+        },
+        {
+          "id": "sotQaR--0Kw",
+          "title": "Cloonee - Live at Hellbent in Los Angeles",
+          "publishedAt": "2025-10-30T17:00:07.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/sotQaR--0Kw/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDZqBuoXmknhXK3ZvyO9FZhkfWbBw",
+          "channelId": "UC51WF-i8Wtp1PqRc3mXfKaA",
+          "channelName": "Cloonee",
+          "viewCount": 245313
+        },
+        {
+          "id": "3mOMDdX6miw",
+          "title": "Cloonee - Live At EDC Orlando",
+          "publishedAt": "2025-11-15T18:00:07.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/3mOMDdX6miw/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCAsMaLdXMZRJBELSmOPkfwdPV3kQ",
+          "channelId": "UC51WF-i8Wtp1PqRc3mXfKaA",
+          "channelName": "Cloonee",
+          "viewCount": 179645
+        },
+        {
+          "id": "FYIKlKO2-Nk",
+          "title": "Mau P LIVE @ EDC Vegas 2025 (circuitGROUNDS) | Full Set",
+          "publishedAt": "2025-05-20T06:16:46.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/FYIKlKO2-Nk/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARgsIGUoMjAP&rs=AOn4CLDwWcWbFhE7mE2gf-1GQyqtRFFVJQ",
+          "channelId": "UCDPDxZtb3n9aEw5M7zPaLbw",
+          "channelName": "EDM Kiwi",
+          "viewCount": 142283
+        }
+      ]
+    },
+    {
+      "id": "PLUJAJbatkGzo",
+      "name": "Tech House",
+      "syncedAt": "2026-12-14T02:15:01.630Z",
+      "videos": [
+        {
+          "id": "9ZqJPIbTme4",
+          "title": "Everything Always (Dom Dolla & John Summit) Live @ Ultra Music Festival 2025",
+          "publishedAt": "2025-04-03T23:00:54.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/9ZqJPIbTme4/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAbcgHyLuqSAJqxTFgCIxtfc9etpQ",
+          "channelId": "UCUPWpXNpsqc0A_IWvBZRSOw",
+          "channelName": "Dom Dolla",
+          "viewCount": 3241391
+        },
+        {
+          "id": "aloPGSlq31Y",
+          "title": "JOHN SUMMIT LIVE @ ULTRA MIAMI MAIN STAGE 2026",
+          "publishedAt": "2026-03-30T04:17:20.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/aloPGSlq31Y/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAbOXjzjRuH1OSzaNH2-V3-Rv-oxA",
+          "channelId": "UCsIVrho83JfwUieSs_UKCmA",
+          "channelName": "John Summit",
+          "viewCount": 3130360
+        },
+        {
+          "id": "M4aaRoLDWsc",
+          "title": "John Summit Live @ Madison Square Garden",
+          "publishedAt": "2024-09-06T21:31:30.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/M4aaRoLDWsc/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDt9vX2riCz_CmWeqxIL6uOL9RxEA",
+          "channelId": "UCsIVrho83JfwUieSs_UKCmA",
+          "channelName": "John Summit",
+          "viewCount": 2621711
+        },
+        {
+          "id": "4Lqyh7cWRxQ",
+          "title": "Dom Dolla Live @ Allianz Stadium, Sydney",
+          "publishedAt": "2026-02-25T22:16:04.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/4Lqyh7cWRxQ/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLB9-y6yhZ9t9DGPrD9JUoWLs9Ps-A",
+          "channelId": "UCUPWpXNpsqc0A_IWvBZRSOw",
+          "channelName": "Dom Dolla",
+          "viewCount": 2252413
+        },
+        {
+          "id": "9TKqqBCmDHA",
+          "title": "JOHN SUMMIT LIVE @ LOLLAPALOOZA CHICAGO 2026",
+          "publishedAt": "2026-08-05T21:43:30.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/9TKqqBCmDHA/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCAK_ef4jqDkQWzkH2wcQcmedNU-w",
+          "channelId": "UCsIVrho83JfwUieSs_UKCmA",
+          "channelName": "John Summit",
+          "viewCount": 2111884
+        },
+        {
+          "id": "YSp9-aBChcI",
+          "title": "Dom Dolla Live @ Coachella, 2024 (Sahara Tent)",
+          "publishedAt": "2024-09-26T21:05:11.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/YSp9-aBChcI/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDTaKFEKVMGBOuBA5lcvhOhX4NFfw",
+          "channelId": "UCUPWpXNpsqc0A_IWvBZRSOw",
+          "channelName": "Dom Dolla",
+          "viewCount": 1704896
+        },
+        {
+          "id": "81TmLvi6XCo",
+          "title": "SUBJOHNICS (John Summit B2B Subtronics) @ Experts Only Festival New York 2026",
+          "publishedAt": "2026-10-28T20:11:59.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/81TmLvi6XCo/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAaYFZBSMZUqHWO6AVoMCVoem9u8w",
+          "channelId": "UCsIVrho83JfwUieSs_UKCmA",
+          "channelName": "John Summit",
+          "viewCount": 1031343
+        },
+        {
+          "id": "Cx5FXDTQ__M",
+          "title": "JOHN SUMMIT LIVE @ COACHELLA 2026 DO LAB",
+          "publishedAt": "2026-05-01T15:54:05.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/Cx5FXDTQ__M/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLC_nCvV6TS-f6pK_l-o9Nlf1h-Rig",
+          "channelId": "UCsIVrho83JfwUieSs_UKCmA",
+          "channelName": "John Summit",
+          "viewCount": 982857
+        },
+        {
+          "id": "S8BEtGJzOfM",
+          "title": "John Summit Live @ The O2 Arena London",
+          "publishedAt": "2025-11-12T19:25:29.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/S8BEtGJzOfM/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCWoRp2jcsCC-hewmgvUcieB05RRg",
+          "channelId": "UCsIVrho83JfwUieSs_UKCmA",
+          "channelName": "John Summit",
+          "viewCount": 933361
+        },
+        {
+          "id": "mHp7y-9oKOk",
+          "title": "Chris Lake LIVE from Brooklyn Storehouse 2025 | Chemistry Release Weekend",
+          "publishedAt": "2025-07-17T22:00:08.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/mHp7y-9oKOk/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBMg4ER0-5v45r_FemXFfYPIHx1VQ",
+          "channelId": "UC8XtHReHyGzgyYVTAhaWwzg",
+          "channelName": "Chris Lake",
+          "viewCount": 847898
+        },
+        {
+          "id": "eVvSgLBlVec",
+          "title": "FISHER & CHRIS LAKE PRESENT: UNDER CONSTRUCTION LIVE FROM HEAD TRIP FESTIVAL 2026 [FULL SET]",
+          "publishedAt": "2026-10-30T22:00:09.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/eVvSgLBlVec/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLA6pmWehLr7mu22KOPbsR-W0W66ig",
+          "channelId": "UCnr1-8gbgQ7YFd8twlBDhhg",
+          "channelName": "FISHER",
+          "viewCount": 808184
+        },
+        {
+          "id": "O_B5lTFUg_8",
+          "title": "Chris Lake LIVE From San Francisco 2025 | Full Set",
+          "publishedAt": "2025-12-23T16:00:07.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/O_B5lTFUg_8/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAWl5yTXRwFF5TrogQd6s5hfu7-uQ",
+          "channelId": "UC8XtHReHyGzgyYVTAhaWwzg",
+          "channelName": "Chris Lake",
+          "viewCount": 598680
+        },
+        {
+          "id": "EXKpyYAXtyw",
+          "title": "Chris Lake LIVE from Los Angeles Historic Park 2026 (Official Full Set)",
+          "publishedAt": "2026-06-25T22:00:06.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/EXKpyYAXtyw/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBBDxiSzrCGmNHYPooBnl3MntY4-w",
+          "channelId": "UC8XtHReHyGzgyYVTAhaWwzg",
+          "channelName": "Chris Lake",
+          "viewCount": 541102
+        },
+        {
+          "id": "J0iKAdhdAzs",
+          "title": "Odd Mob - Live at Boxpac Project",
+          "publishedAt": "2025-06-26T00:50:26.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/J0iKAdhdAzs/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBz7FMUXOPl9CN2BkAdvleFSSsVHg",
+          "channelId": "UCAjMoU24R9gQI2M1jeA6mYg",
+          "channelName": "Mutiny Music Collective",
+          "viewCount": 400259
+        },
+        {
+          "id": "-cUQkKoDkZA",
+          "title": "Odd Mob - Live at Gallagher Square, San Diego, CA - May 29th 2026",
+          "publishedAt": "2026-08-18T07:54:29.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/-cUQkKoDkZA/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDJwUy4gttQat5XvYxsA555Bz9C_A",
+          "channelId": "UCogDK2p-5iY0qpn4lOFLGWA",
+          "channelName": "Odd Mob",
+          "viewCount": 368664
+        },
+        {
+          "id": "Jj_1vkDvviU",
+          "title": "FISHER & Chris Lake LIVE At Coachella Outdoors Stage 2023 (Full Set) | UNDER CONSTRUCTION",
+          "publishedAt": "2026-09-29T18:51:14.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/Jj_1vkDvviU/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCXt0FGupBecX6mGBn1DMMup2M3GQ",
+          "channelId": "UC8XtHReHyGzgyYVTAhaWwzg",
+          "channelName": "Chris Lake",
+          "viewCount": 345716
+        },
+        {
+          "id": "aps8NBP8dyQ",
+          "title": "Chris Lorenzo - Live from Day Trip Festival 2025",
+          "publishedAt": "2025-07-02T17:00:03.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/aps8NBP8dyQ/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLC9KYVZC3GGSpBgokMbxfzdWQCgVA",
+          "channelId": "UCTrorfY74Fs3Nn1za0mUP7g",
+          "channelName": "Chris Lorenzo",
+          "viewCount": 274542
+        },
+        {
+          "id": "9LroauyvyYY",
+          "title": "Chris Lake Live From Omnia Skybar Las Vegas (Official Full Set)",
+          "publishedAt": "2026-07-23T16:00:06.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/9LroauyvyYY/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLC2F1x-OeP8gJ1aWHK90y04kumjnw",
+          "channelId": "UC8XtHReHyGzgyYVTAhaWwzg",
+          "channelName": "Chris Lake",
+          "viewCount": 228081
+        },
+        {
+          "id": "2idboK_vTT8",
+          "title": "Odd Mob WE2 | Tomorrowland 2026",
+          "publishedAt": "2026-07-28T15:00:28.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/2idboK_vTT8/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAwfcjz5G8jI1xxMXkhMFE0S9PelA",
+          "channelId": "UCsN8M73DMWa8SPp5o_0IAQQ",
+          "channelName": "Tomorrowland",
+          "viewCount": 206025
+        },
+        {
+          "id": "Q2nSzRcBm0c",
+          "title": "Odd Mob - Live at CRSSD Festival - San Diego - March 15th 2026",
+          "publishedAt": "2026-04-08T09:16:12.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/Q2nSzRcBm0c/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCrNzFWnNXyjT5U-QqBm6iUQWXrfQ",
+          "channelId": "UCogDK2p-5iY0qpn4lOFLGWA",
+          "channelName": "Odd Mob",
+          "viewCount": 170510
+        },
+        {
+          "id": "_bxHsZP4m8w",
+          "title": "John Summit Live @ Ultra Europe 2026 Full Set",
+          "publishedAt": "2026-07-12T18:16:13.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/_bxHsZP4m8w/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARhyIFgoOjAP&rs=AOn4CLBCTl62WET7wT_Q6D-XGcESa-UN1A",
+          "channelId": "UCyl8cP_1LsDL-uuoavLj0uw",
+          "channelName": "EDM MUSIC DROPS",
+          "viewCount": 165205
+        }
+      ]
+    },
+    {
+      "id": "PLZJ1agKCcjVM",
+      "name": "Techno",
+      "syncedAt": "2026-12-14T02:15:18.436Z",
+      "videos": [
+        {
+          "id": "yCoulOCungs",
+          "title": "ARTBAT live at Tomorrowland 2026 | Freedom Stage",
+          "publishedAt": "2026-07-28T14:59:06.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/yCoulOCungs/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBj7h0ODEibFr3WgKwC5502GVuTJQ",
+          "channelId": "UCkFgRdbsN5d6gVqMB_lVaQg",
+          "channelName": "ARTBAT",
+          "viewCount": 2094280
+        },
+        {
+          "id": "zMW5SQPS1cY",
+          "title": "I Hate Models WE1 | Tomorrowland 2026",
+          "publishedAt": "2026-07-28T15:00:29.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/zMW5SQPS1cY/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCOjxapvegvow-0nR3ZgeibM6dZAA",
+          "channelId": "UCsN8M73DMWa8SPp5o_0IAQQ",
+          "channelName": "Tomorrowland",
+          "viewCount": 2027125
+        },
+        {
+          "id": "is834eCbUD4",
+          "title": "Charlotte de Witte at EDC Las Vegas 2026 | Kinetic Field Closing Set",
+          "publishedAt": "2026-05-19T20:08:35.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/is834eCbUD4/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAlp498BIqviWZDxohmLIYjPoBIIQ",
+          "channelId": "UC-yOW3e6zBSo1JwLXq46Suw",
+          "channelName": "Charlotte de Witte",
+          "viewCount": 1470271
+        },
+        {
+          "id": "PmYE3d0GeLQ",
+          "title": "AMELIE LENS B2B SARA LANDRY - ULTRA 2026 - FULL SET",
+          "publishedAt": "2026-05-13T17:00:25.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/PmYE3d0GeLQ/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBDyVFqsLXSbhnqFSfVUql6kcsZLg",
+          "channelId": "UC3l1zkKI2-_aAqlUNTDO9Lw",
+          "channelName": "Sara Landry",
+          "viewCount": 913944
+        },
+        {
+          "id": "Xsblzk_1mP4",
+          "title": "Eli Brown Live @ Ultra Miami 2026 (MegaStructure)",
+          "publishedAt": "2026-03-30T16:26:21.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/Xsblzk_1mP4/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBlWa-0PA-Ja07H7LvPX2xMxgI93w",
+          "channelId": "UCHWrR4NyRwJ0BGAGRcFEapA",
+          "channelName": "Eli Brown",
+          "viewCount": 299741
+        },
+        {
+          "id": "RJPrSGit4aQ",
+          "title": "Eli Brown Live @ Audioriver 2026",
+          "publishedAt": "2026-08-17T16:57:53.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/RJPrSGit4aQ/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLB35z0N4CVDFPM1hpfww2yjzadyjQ",
+          "channelId": "UCHWrR4NyRwJ0BGAGRcFEapA",
+          "channelName": "Eli Brown",
+          "viewCount": 173949
+        },
+        {
+          "id": "qgVvdzvhKFA",
+          "title": "Eli Brown Live @ City Market, Los Angeles | November 2026",
+          "publishedAt": "2026-11-26T20:00:10.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/qgVvdzvhKFA/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLC73hp3i22yDNK0PKUr3gmAn0gNZA",
+          "channelId": "UCHWrR4NyRwJ0BGAGRcFEapA",
+          "channelName": "Eli Brown",
+          "viewCount": 120768
+        },
+        {
+          "id": "MVg7m6dgUqw",
+          "title": "Eli Brown Live @ EDC Las Vegas | May 2026",
+          "publishedAt": "2026-05-22T14:09:57.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/MVg7m6dgUqw/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARg4IFgoZTAP&rs=AOn4CLAyL1Knhrbb1xixxWsexvsIqIgoOw",
+          "channelId": "UCHWrR4NyRwJ0BGAGRcFEapA",
+          "channelName": "Eli Brown",
+          "viewCount": 101385
+        }
+      ]
+    },
+    {
+      "id": "PLXuopnHA-ioo",
+      "name": "Electronic Pop",
+      "syncedAt": "2026-12-14T02:15:39.719Z",
+      "videos": [
+        {
+          "id": "oVwEiNdpKeE",
+          "title": "Zedd - Live at Ultra Music Festival Miami 2017",
+          "publishedAt": "2017-03-31T21:52:08.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/oVwEiNdpKeE/hqdefault.jpg?sqp=-oaymwEgCNACELwBSFXyq4qpAxIIARUAAIhCGAFwAcABBrgC8xg=&rs=AOn4CLBrWUs3-WMOjZknsBfyL0g3_IYGwQ",
+          "channelId": "UCPNokRZ9hacjIQ3IQL6HNUQ",
+          "channelName": "Zedd",
+          "viewCount": 9431918
+        },
+        {
+          "id": "THjekE5p2aw",
+          "title": "PORTER ROBINSON NURTURE LIVE @ SECRET SKY 2021",
+          "publishedAt": "2021-04-25T20:09:17.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/THjekE5p2aw/hqdefault.jpg?sqp=-oaymwEgCNACELwBSFXyq4qpAxIIARUAAIhCGAFwAcABBrgC8xg=&rs=AOn4CLCSb62VV0ghJq00UyD9ZSQj75WfTA",
+          "channelId": "UCKKKYE55BVswHgKihx5YXew",
+          "channelName": "Porter Robinson",
+          "viewCount": 3783065
+        },
+        {
+          "id": "TT32mIg4oqg",
+          "title": "ZEDD LIVE @ ULTRA MUSIC FESTIVAL MIAMI (2025)",
+          "publishedAt": "2025-03-31T23:09:36.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/TT32mIg4oqg/hqdefault.jpg?sqp=-oaymwEgCNACELwBSFXyq4qpAxIIARUAAIhCGAFwAcABBrgC8xg=&rs=AOn4CLAf-LRreqfJ84VF2Udr7T14aIR0Vg",
+          "channelId": "UCPNokRZ9hacjIQ3IQL6HNUQ",
+          "channelName": "Zedd",
+          "viewCount": 2030142
+        },
+        {
+          "id": "qMc-4GsuXJc",
+          "title": "Porter Robinson - Nurture Live at Second Sky 2021 (Full Concert) [Oakland Arena, CA]",
+          "publishedAt": "2021-09-29T21:04:09.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/qMc-4GsuXJc/hqdefault.jpg?sqp=-oaymwEgCNACELwBSFXyq4qpAxIIARUAAIhCGAFwAcABBrgC8xg=&rs=AOn4CLCMCSJ5EiffWmS1LWszovB_3wQ6Rw",
+          "channelId": "UCKKKYE55BVswHgKihx5YXew",
+          "channelName": "Porter Robinson",
+          "viewCount": 1922321
+        },
+        {
+          "id": "MuAI7iw4VnI",
+          "title": "ZEDD LIVE @ ULTRA MUSIC FESTIVAL MIAMI 2023 (FULL SET | FHD)",
+          "publishedAt": "2023-03-25T04:41:48.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/MuAI7iw4VnI/hqdefault.jpg?sqp=-oaymwEgCNACELwBSFXyq4qpAxIIARUAAIhCGAFwAcABBrgC8xg=&rs=AOn4CLCpmBLtVO-10BZeg_T2Rog_EC-t5Q",
+          "channelId": "UCwmt7a3yD7KgN-e41trcEWg",
+          "channelName": "코토만두 KOTOMANDU",
+          "viewCount": 1793564
+        },
+        {
+          "id": "1EaNEtjWw6s",
+          "title": "ZEDD B2B KNOCK2 @ NITEHARTS 2025 | SAN DIEGO, CA",
+          "publishedAt": "2025-10-17T20:08:21.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/1EaNEtjWw6s/hqdefault.jpg?sqp=-oaymwEgCNACELwBSFXyq4qpAxIIARUAAIhCGAFwAcABBrgC8xg=&rs=AOn4CLDPyfDuHtBQ-S-RPnzhm-1qa2Cy-w",
+          "channelId": "UCdb3pfoDoMOl-oMS1Ldsmiw",
+          "channelName": "Knock2",
+          "viewCount": 1292025
+        },
+        {
+          "id": "fkrqJL4TNLU",
+          "title": "ZEDD LIVE @ COACHELLA 2025",
+          "publishedAt": "2025-05-12T17:53:00.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/fkrqJL4TNLU/hqdefault.jpg?sqp=-oaymwEgCNACELwBSFXyq4qpAxIIARUAAIhCGAFwAcABBrgC8xg=&rs=AOn4CLBTR7U59AUslV7gkEwQ_TATI3bOkA",
+          "channelId": "UCPNokRZ9hacjIQ3IQL6HNUQ",
+          "channelName": "Zedd",
+          "viewCount": 777991
+        },
+        {
+          "id": "zkT8FjfBjYI",
+          "title": "Porter Robinson Live at EDC Las Vegas 2026 (Official Full Set)",
+          "publishedAt": "2026-06-03T18:34:18.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/zkT8FjfBjYI/hqdefault.jpg?sqp=-oaymwEgCNACELwBSFXyq4qpAxIIARUAAIhCGAFwAcABBrgC8xg=&rs=AOn4CLCA0qz8NPcsH8CLz_hkkTRkivzSwg",
+          "channelId": "UCr45VhwCBYwMfdN-gz7W_OA",
+          "channelName": "Insomniac",
+          "viewCount": 641599
+        },
+        {
+          "id": "_cS7KzIhNZE",
+          "title": "ZEDD B2B KNOCK2 (Full Set) @ ULTRA JAPAN 2026 [Livestream]",
+          "publishedAt": "2026-09-19T15:03:53.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/_cS7KzIhNZE/hqdefault.jpg?sqp=-oaymwEgCNACELwBSFXyq4qpAxIIARUAAIhCGAFwAcABBrgC8xg=&rs=AOn4CLBD-kdWLxtfHpSxz9EO1CyFj1utIA",
+          "channelId": "UCCsiXlWbfK0GE-d7pgdw77Q",
+          "channelName": "DerekD2",
+          "viewCount": 346550
+        },
+        {
+          "id": "FRYDUKv8C2w",
+          "title": "Porter Robinson DJ Set at Head In The Clouds LA 2025 (stream rip)",
+          "publishedAt": "2025-06-01T02:36:12.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/FRYDUKv8C2w/hqdefault.jpg?sqp=-oaymwEgCNACELwBSFXyq4qpAxIIARUAAIhCGAFwAcABBrgC8xg=&rs=AOn4CLDTBcqk_WWj01DQfHjRrk8OWzdzJg",
+          "channelId": "UCJjPuv9eqiw9e6_tXitXvyA",
+          "channelName": "Music Uploads II",
+          "viewCount": 195392
+        },
+        {
+          "id": "2qeErciFuvQ",
+          "title": "Zedd Live @ EDC Las Vegas 2026",
+          "publishedAt": "2026-05-21T04:00:06.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/2qeErciFuvQ/hqdefault.jpg?sqp=-oaymwEgCNACELwBSFXyq4qpAxIIARUAAIhCGAFwAcABBrgC8xg=&rs=AOn4CLBDQmuFALf_ZvNfDtbexOLlgsDp5A",
+          "channelId": "UC0qfJLzeAMOKnAfOIjrAWUQ",
+          "channelName": "LB ISSA",
+          "viewCount": 68713
+        },
+        {
+          "id": "U5o7elVty0U",
+          "title": "Porter Robinson B2B Ninajirachi @ Club Darc (Night 1)",
+          "publishedAt": "2026-11-30T06:05:30.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/U5o7elVty0U/hqdefault.jpg?sqp=-oaymwEgCNACELwBSFXyq4qpAxIIARUAAIhCGAFwAcABBrgC8xg=&rs=AOn4CLAr6YUnFXYrUwd4uZBKmUVcXYrP1A",
+          "channelId": "UCu8pQynjq4tK-MNZwscwWZA",
+          "channelName": "Addison",
+          "viewCount": 46240
+        }
+      ]
+    },
+    {
+      "id": "PLQnFvYbGIcTc",
+      "name": "Big Room",
+      "syncedAt": "2026-12-14T02:37:10.702Z",
+      "videos": [
+        {
+          "id": "lGCo8ILvauI",
+          "title": "MARTIN GARRIX LIVE @ THE ETHER (Amsterdam RAI 2019)",
+          "publishedAt": "2019-12-07T17:03:19.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/lGCo8ILvauI/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCsTnWrDqWC0v34haHJ8quCG3fl2g",
+          "channelId": "UC5H_KXkPbEsGs0tFt8R35mA",
+          "channelName": "Martin Garrix",
+          "viewCount": 14587170
+        },
+        {
+          "id": "Pnp_7IaqW74",
+          "title": "MARTIN GARRIX LIVE ON DUTCH WATERS 🇳🇱",
+          "publishedAt": "2020-05-05T17:00:14.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/Pnp_7IaqW74/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAGlmaSIbr1ncJT4w0DgsayeWjR3A",
+          "channelId": "UC5H_KXkPbEsGs0tFt8R35mA",
+          "channelName": "Martin Garrix",
+          "viewCount": 13252682
+        },
+        {
+          "id": "tspNk3SwZ9s",
+          "title": "MARTIN GARRIX LIVE @ MY ROOFTOP IN AMSTERDAM",
+          "publishedAt": "2020-04-11T19:40:10.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/tspNk3SwZ9s/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLB-mG2vjtpeEujdHXR_ijQvtLQMsg",
+          "channelId": "UC5H_KXkPbEsGs0tFt8R35mA",
+          "channelName": "Martin Garrix",
+          "viewCount": 12983331
+        },
+        {
+          "id": "DsXmpzik9Ic",
+          "title": "Alesso | Tomorrowland 2018 Weekend 2 (Full Set LIVE)",
+          "publishedAt": "2018-07-29T17:01:38.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/DsXmpzik9Ic/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAUoIhiXY5LRLgwS5myCTKbgxtPuw",
+          "channelId": "UC05i95k-w8CvrtZ-yGTob7A",
+          "channelName": "Alesso",
+          "viewCount": 7818559
+        },
+        {
+          "id": "CDhXVGduLr0",
+          "title": "Alesso Live at Tomorrowland 2019",
+          "publishedAt": "2019-07-28T16:49:22.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/CDhXVGduLr0/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBpBk13ZWCyI9AU_Kg4AyelWULDgQ",
+          "channelId": "UC05i95k-w8CvrtZ-yGTob7A",
+          "channelName": "Alesso",
+          "viewCount": 5100185
+        },
+        {
+          "id": "vBvZaydcCzc",
+          "title": "MARTIN GARRIX B2B ALESSO LIVE @ ULTRA MUSIC FESTIVAL MIAMI 2026",
+          "publishedAt": "2026-03-28T05:13:28.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/vBvZaydcCzc/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBNh3hCvS_HY59cYMYTckpYCzkMag",
+          "channelId": "UC5H_KXkPbEsGs0tFt8R35mA",
+          "channelName": "Martin Garrix",
+          "viewCount": 4140358
+        },
+        {
+          "id": "3-ELBiUkUWc",
+          "title": "MARTIN GARRIX LIVE @ ULTRA MUSIC FESTIVAL MIAMI 2025",
+          "publishedAt": "2025-03-31T06:58:09.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/3-ELBiUkUWc/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDnJWlt-AGi0nJELT5yvJgrkaXT9Q",
+          "channelId": "UC5H_KXkPbEsGs0tFt8R35mA",
+          "channelName": "Martin Garrix",
+          "viewCount": 4106275
+        },
+        {
+          "id": "RmxWqo83MO4",
+          "title": "MARTIN GARRIX LIVE @ TOMORROWLAND 2025 (W2)",
+          "publishedAt": "2025-07-29T14:57:00.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/RmxWqo83MO4/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDp3yIEFlyw9G8oEMI2ZhCA_Iir_Q",
+          "channelId": "UC5H_KXkPbEsGs0tFt8R35mA",
+          "channelName": "Martin Garrix",
+          "viewCount": 4096669
+        },
+        {
+          "id": "cWJV0DgMqEA",
+          "title": "MARTIN GARRIX LIVE @ IDEM (Amsterdam RAI 2023)",
+          "publishedAt": "2024-02-14T16:00:10.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/cWJV0DgMqEA/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBZdyTjAXUpHytkkToNw0_LmZrFVQ",
+          "channelId": "UC5H_KXkPbEsGs0tFt8R35mA",
+          "channelName": "Martin Garrix",
+          "viewCount": 4034036
+        },
+        {
+          "id": "OpN9ycCWtec",
+          "title": "ALESSO LIVE @ ULTRA MUSIC FESTIVAL MIAMI 2023",
+          "publishedAt": "2023-03-26T08:15:08.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/OpN9ycCWtec/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDcGFrJQZPrHacCtqXkkCrIXEuzPw",
+          "channelId": "UC05i95k-w8CvrtZ-yGTob7A",
+          "channelName": "Alesso",
+          "viewCount": 3681810
+        },
+        {
+          "id": "M-mT5E7Ol2A",
+          "title": "MARTIN GARRIX LIVE @ AMF 2024",
+          "publishedAt": "2024-11-29T16:00:07.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/M-mT5E7Ol2A/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCKuSB8ZOT20XTqUDsrTAjeqU1Xkw",
+          "channelId": "UC5H_KXkPbEsGs0tFt8R35mA",
+          "channelName": "Martin Garrix",
+          "viewCount": 3467217
+        },
+        {
+          "id": "U3shhh922Oo",
+          "title": "MARTIN GARRIX LIVE @ SZIGET 2024",
+          "publishedAt": "2024-08-28T15:00:07.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/U3shhh922Oo/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLA43Pe7TKbMubZtbGtU_BWb_IwbQQ",
+          "channelId": "UC5H_KXkPbEsGs0tFt8R35mA",
+          "channelName": "Martin Garrix",
+          "viewCount": 2925185
+        },
+        {
+          "id": "sqxFW3RXGdo",
+          "title": "MARTIN GARRIX LIVE @ TOMORROWLAND 2026 (W2)",
+          "publishedAt": "2026-07-28T15:00:36.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/sqxFW3RXGdo/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCGAzoHyS0bRXdOXwl5UcUy1tsp6A",
+          "channelId": "UC5H_KXkPbEsGs0tFt8R35mA",
+          "channelName": "Martin Garrix",
+          "viewCount": 2903761
+        },
+        {
+          "id": "07p-uHtAaOo",
+          "title": "Alesso | Tomorrowland 2024 (Mainstage Weekend 1) [Full DJ Live Set]",
+          "publishedAt": "2024-07-29T15:00:00.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/07p-uHtAaOo/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDC7lkvBXbeV0vMn_Gsx0_RPzkh_w",
+          "channelId": "UC05i95k-w8CvrtZ-yGTob7A",
+          "channelName": "Alesso",
+          "viewCount": 2807581
+        },
+        {
+          "id": "Wq_VrOPe5uQ",
+          "title": "MARTIN GARRIX LIVE @ ULTRA JAPAN 2025",
+          "publishedAt": "2025-09-13T17:24:33.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/Wq_VrOPe5uQ/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDnJLJ2pRUdixyYrBpmmxWK0qOdUA",
+          "channelId": "UC5H_KXkPbEsGs0tFt8R35mA",
+          "channelName": "Martin Garrix",
+          "viewCount": 2622554
+        },
+        {
+          "id": "Sl0n6n_KzH4",
+          "title": "Alesso Live at Ultra Music Festival Miami 2022 | UMF (Full DJ Set)",
+          "publishedAt": "2022-03-26T08:38:54.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/Sl0n6n_KzH4/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBj3_8ZjhmhDRvlbkynFKRQy5ZjSw",
+          "channelId": "UC05i95k-w8CvrtZ-yGTob7A",
+          "channelName": "Alesso",
+          "viewCount": 2482396
+        },
+        {
+          "id": "J8P_X7Fc5as",
+          "title": "MARTIN GARRIX B2B ALESSO LIVE @ RED ROCKS 2025",
+          "publishedAt": "2025-11-23T16:00:07.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/J8P_X7Fc5as/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCAvkSGJTF0La4jKNellpOYoYj3Og",
+          "channelId": "UC5H_KXkPbEsGs0tFt8R35mA",
+          "channelName": "Martin Garrix",
+          "viewCount": 1892364
+        },
+        {
+          "id": "dLNUbE_Q-3E",
+          "title": "MARTIN GARRIX LIVE @ RED ROCKS 2025",
+          "publishedAt": "2025-11-14T16:00:07.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/dLNUbE_Q-3E/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCQ76QmEkfIUw2J91PVkMiGYPhh5A",
+          "channelId": "UC5H_KXkPbEsGs0tFt8R35mA",
+          "channelName": "Martin Garrix",
+          "viewCount": 1646209
+        },
+        {
+          "id": "hQ6k0_Iura0",
+          "title": "ALESSO LIVE @ ULTRA MUSIC FESTIVAL MIAMI 2025 (FULL DJ SET)",
+          "publishedAt": "2025-03-30T05:03:49.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/hQ6k0_Iura0/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAqtItu0u3qZdjVKQPWSxuNZbUEZg",
+          "channelId": "UC05i95k-w8CvrtZ-yGTob7A",
+          "channelName": "Alesso",
+          "viewCount": 1603183
+        },
+        {
+          "id": "_KWuiCtWyNA",
+          "title": "Alesso | Tomorrowland 2024 (Freedom Stage Weekend 2) [Full DJ Live Set]",
+          "publishedAt": "2024-08-16T17:21:40.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/_KWuiCtWyNA/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDyGtuOF5-DrlR60p-8n2gJ9H3Cjg",
+          "channelId": "UC05i95k-w8CvrtZ-yGTob7A",
+          "channelName": "Alesso",
+          "viewCount": 1494099
+        },
+        {
+          "id": "ZBB5gESCsZI",
+          "title": "MARTIN GARRIX LIVE @ ULTRA EUROPE 2026",
+          "publishedAt": "2026-07-13T07:18:09.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/ZBB5gESCsZI/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBZiw1thrWX8OKVPb9f5SKsfDCJIw",
+          "channelId": "UC5H_KXkPbEsGs0tFt8R35mA",
+          "channelName": "Martin Garrix",
+          "viewCount": 1491464
+        },
+        {
+          "id": "-qBlYtNdm1I",
+          "title": "Alesso Live at EDC Las Vegas 2025 (Kinetic Field Full DJ Set)",
+          "publishedAt": "2025-05-19T18:20:33.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/-qBlYtNdm1I/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDQyFLZXjKky2wRDWtGtRPCZW1jKQ",
+          "channelId": "UC05i95k-w8CvrtZ-yGTob7A",
+          "channelName": "Alesso",
+          "viewCount": 1256676
+        },
+        {
+          "id": "hA64dJhHbxY",
+          "title": "Swedish House Mafia - Live at Head Trip 2026",
+          "publishedAt": "2026-10-27T17:00:14.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/hA64dJhHbxY/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCtg1ziQacpGAGh2Ui-VQUyb1RQzA",
+          "channelId": "UC5HEq5U--O5nn134mizyCcw",
+          "channelName": "Swedish House Mafia",
+          "viewCount": 1166414
+        },
+        {
+          "id": "TidwOi0NMI0",
+          "title": "Alesso | Tomorrowland 2026 (Mainstage Weekend 1) [Full DJ Live Set]",
+          "publishedAt": "2026-07-28T15:00:15.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/TidwOi0NMI0/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBMst6hA_-a9nvQWyqQS59Q4R5Cbw",
+          "channelId": "UCsN8M73DMWa8SPp5o_0IAQQ",
+          "channelName": "Tomorrowland",
+          "viewCount": 1066382
+        },
+        {
+          "id": "1L2Mg3jSJVE",
+          "title": "ALESSO LIVE @ ULTRA EUROPE 2025 (FULL DJ SET)",
+          "publishedAt": "2025-07-15T15:28:13.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/1L2Mg3jSJVE/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDZOT0bYWzcu_rzQzsPUCevtVOrHg",
+          "channelId": "UC05i95k-w8CvrtZ-yGTob7A",
+          "channelName": "Alesso",
+          "viewCount": 951006
+        },
+        {
+          "id": "fhiZ1Rj9o-A",
+          "title": "Alesso | Tomorrowland 2026 (Freedom Stage Weekend 2) [Full DJ Live Set]",
+          "publishedAt": "2026-07-28T15:00:17.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/fhiZ1Rj9o-A/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLD3v3jj1n5rqdFnV2mKd4hCt417jQ",
+          "channelId": "UCsN8M73DMWa8SPp5o_0IAQQ",
+          "channelName": "Tomorrowland",
+          "viewCount": 785715
+        },
+        {
+          "id": "woAZiEmnbrM",
+          "title": "Alesso Live From The Top Of The Empire State Buliding",
+          "publishedAt": "2026-10-23T23:18:00.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/woAZiEmnbrM/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLC5-uQP4bY4ym4oqw_SOpRmMHreEQ",
+          "channelId": "UC05i95k-w8CvrtZ-yGTob7A",
+          "channelName": "Alesso",
+          "viewCount": 685209
+        },
+        {
+          "id": "__h6QKahLMo",
+          "title": "ALESSO LIVE @ ULTRA JAPAN 2026",
+          "publishedAt": "2026-09-20T13:13:09.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/__h6QKahLMo/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLB-0o6K7043lG8uKGqwzOyAJ1r6Pg",
+          "channelId": "UCsmnISM87Bq5mcqaZHL4law",
+          "channelName": "Sahan Ramanayake",
+          "viewCount": 484208
+        },
+        {
+          "id": "MI-I3utRjpE",
+          "title": "Alesso Presents \"The One\" Live @ Red Rocks Amphitheatre | Full DJ Set",
+          "publishedAt": "2026-05-12T16:19:07.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/MI-I3utRjpE/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBNKtwlYAimaLF8sL2O6Atq7whhWQ",
+          "channelId": "UC05i95k-w8CvrtZ-yGTob7A",
+          "channelName": "Alesso",
+          "viewCount": 478246
+        },
+        {
+          "id": "QkGIWwEzhrY",
+          "title": "MARTIN GARRIX LIVE @ TOMORROWLAND THAILAND 2026",
+          "publishedAt": "2026-12-11T19:42:19.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/QkGIWwEzhrY/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDGbx2OpLizWmLgMVKdFxUzW9ZNCA",
+          "channelId": "UCgbPq0J6Zclr2Gp-9APYNUg",
+          "channelName": "Joey Garrix",
+          "viewCount": 42731
+        },
+        {
+          "id": "sVP0o2eQF2E",
+          "title": "ALESSO LIVE @ ULTRA MEXICO 2026",
+          "publishedAt": "2026-11-09T09:07:55.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/sVP0o2eQF2E/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBL3lUfIZbILbZXBSW7F02DzDdjtw",
+          "channelId": "UCsmnISM87Bq5mcqaZHL4law",
+          "channelName": "Sahan Ramanayake",
+          "viewCount": 17098
+        },
+        {
+          "id": "eBYZ2a6ULC4",
+          "title": "Calvin Harris HEADDDDDTRIPPPPPP  2026",
+          "publishedAt": "2026-11-16T23:20:29.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/eBYZ2a6ULC4/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARgkIDQofzAP&rs=AOn4CLARPCDEzOQIHRIyjC-DoQCnjHbTLA",
+          "channelId": "UCxV5HBHq4hIxgJRebFqMcCQ",
+          "channelName": "M R",
+          "viewCount": 16437
+        }
+      ]
+    },
+    {
+      "id": "PLQMWbyoWrerE",
+      "name": "Trap",
+      "syncedAt": "2026-12-14T02:16:00.969Z",
+      "videos": [
+        {
+          "id": "T_z-CRc3UBM",
+          "title": "Knock2 Presents ROOM202 FINALE Live at The Shrine",
+          "publishedAt": "2024-03-19T01:00:06.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/T_z-CRc3UBM/hqdefault.jpg?sqp=-oaymwEgCNACELwBSFXyq4qpAxIIARUAAIhCGAFwAcABBrgC9xg=&rs=AOn4CLBw3VUFlPcRaySt6RTBRFvJsqWzKQ",
+          "channelId": "UCdb3pfoDoMOl-oMS1Ldsmiw",
+          "channelName": "Knock2",
+          "viewCount": 993266
+        },
+        {
+          "id": "3fqz-7T6Y6w",
+          "title": "ISOxo | Boiler Room: Calgary",
+          "publishedAt": "2025-09-04T17:00:06.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/3fqz-7T6Y6w/hqdefault.jpg?sqp=-oaymwEgCNACELwBSFXyq4qpAxIIARUAAIhCGAFwAcABBrgC9xg=&rs=AOn4CLBHUc-q9Ez-Od5IUBTlTbIkP-nuoQ",
+          "channelId": "UCGBpxWJr9FNOcFYA5GkKrMg",
+          "channelName": "Boiler Room",
+          "viewCount": 844718
+        },
+        {
+          "id": "JdCmzkt5xdo",
+          "title": "ISOKNOCK - 4EVR FINALE AT EDC LAS VEGAS 2025 (Full Live Set)",
+          "publishedAt": "2025-05-19T19:04:47.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/JdCmzkt5xdo/hqdefault.jpg?sqp=-oaymwEgCNACELwBSFXyq4qpAxIIARUAAIhCGAFwAcABBrgC9xg=&rs=AOn4CLB3wloK2vIemAL-q2S5qzexr_3G7A",
+          "channelId": "UCZiZKiaPIG7sAMtO9ID05Wg",
+          "channelName": "ISOKNOCK",
+          "viewCount": 704327
+        },
+        {
+          "id": "beMb6YA61b4",
+          "title": "Knock2 Presents 'ROOM202' (Live From Los Angeles) (Full Show)",
+          "publishedAt": "2022-07-08T17:36:16.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/beMb6YA61b4/hqdefault.jpg?sqp=-oaymwEgCNACELwBSFXyq4qpAxIIARUAAIhCGAFwAcABBrgC9xg=&rs=AOn4CLAk4BZaoYmKLDx0qRCCfEcdB8ZTWg",
+          "channelId": "UCdb3pfoDoMOl-oMS1Ldsmiw",
+          "channelName": "Knock2",
+          "viewCount": 685156
+        },
+        {
+          "id": "U9i2SQwKFig",
+          "title": "ISOxo Presents kidsgonemad! Live at The Shrine",
+          "publishedAt": "2024-02-06T02:00:10.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/U9i2SQwKFig/hqdefault.jpg?sqp=-oaymwEgCNACELwBSFXyq4qpAxIIARUAAIhCGAFwAcABBrgC9xg=&rs=AOn4CLAH02cQRcmACl85TkI6vkRUEUlo1Q",
+          "channelId": "UC60DYWKHZoUL79csdCCKC-A",
+          "channelName": "ISOxo",
+          "viewCount": 570238
+        },
+        {
+          "id": "-0Uyh0bCY9E",
+          "title": "ISOKNOCK LIVE @ NITEHARTS 2026 | SAN DIEGO, CA",
+          "publishedAt": "2026-10-18T18:25:12.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/-0Uyh0bCY9E/hqdefault.jpg?sqp=-oaymwEgCNACELwBSFXyq4qpAxIIARUAAIhCGAFwAcABBrgC9xg=&rs=AOn4CLAAQUpW1M-ZvPv37WuXN9pQ-lplIQ",
+          "channelId": "UCZiZKiaPIG7sAMtO9ID05Wg",
+          "channelName": "ISOKNOCK",
+          "viewCount": 511260
+        },
+        {
+          "id": "2Ba-ghhuNiM",
+          "title": "ISOXO @ ULTRA MUSIC FESTIVAL MIAMI 2026",
+          "publishedAt": "2026-04-01T23:06:24.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/2Ba-ghhuNiM/hqdefault.jpg?sqp=-oaymwEgCNACELwBSFXyq4qpAxIIARUAAIhCGAFwAcABBrgC9xg=&rs=AOn4CLBjozq3zV-ZPxQWH7v_X-FJqXh2_g",
+          "channelId": "UC60DYWKHZoUL79csdCCKC-A",
+          "channelName": "ISOxo",
+          "viewCount": 489559
+        },
+        {
+          "id": "cJDuobcUf04",
+          "title": "ISOXO B2B SKRILLEX | LIVE NITEHARTS FESTIVAL 2025",
+          "publishedAt": "2025-10-20T06:48:17.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/cJDuobcUf04/hqdefault.jpg?sqp=-oaymwEgCNACELwBSFXyq4qpAxIIARUAAIhCGAFwAcABBrgC9xg=&rs=AOn4CLAwK2ioYIpZoN8mF1ogr5XIO7A4OA",
+          "channelId": "UCYXPLWyiBxvT9-_JJGyFJ1g",
+          "channelName": "Niteharts 4EVR",
+          "viewCount": 414897
+        },
+        {
+          "id": "ZSGN5qIcPk4",
+          "title": "Knock2 Live @ Lollapalooza 2025",
+          "publishedAt": "2025-08-11T17:00:41.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/ZSGN5qIcPk4/hqdefault.jpg?sqp=-oaymwEgCNACELwBSFXyq4qpAxIIARUAAIhCGAFwAcABBrgC9xg=&rs=AOn4CLCKjty58xbEjRPufxQqRZKjILSJTQ",
+          "channelId": "UCdb3pfoDoMOl-oMS1Ldsmiw",
+          "channelName": "Knock2",
+          "viewCount": 332419
+        },
+        {
+          "id": "QBprDGAryDE",
+          "title": "ISOKNOCK presents: COACHELLA 4EVR (Live from Sahara)",
+          "publishedAt": "2024-07-27T01:00:16.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/QBprDGAryDE/hqdefault.jpg?sqp=-oaymwEgCNACELwBSFXyq4qpAxIIARUAAIhCGAFwAcABBrgC9xg=&rs=AOn4CLB2f-jw72dGN4YDzYmjV8HgUfm6tw",
+          "channelId": "UCZiZKiaPIG7sAMtO9ID05Wg",
+          "channelName": "ISOKNOCK",
+          "viewCount": 323181
+        },
+        {
+          "id": "coNLEB6ZRtQ",
+          "title": "Knock2 Presents 'Room202' LIVE from Austin, TX",
+          "publishedAt": "2023-08-22T03:01:09.000Z",
+          "thumbnailUrl": "https://i.ytimg.com/vi/coNLEB6ZRtQ/hqdefault.jpg?sqp=-oaymwEgCNACELwBSFXyq4qpAxIIARUAAIhCGAFwAcABBrgC9xg=&rs=AOn4CLA3znO6RSH3021k3oL_7skTupI0uA",
+          "channelId": "UCdb3pfoDoMOl-oMS1Ldsmiw",
+          "channelName": "Knock2",
+          "viewCount": 186011
+        }
+      ]
+    }
+  ]
+}

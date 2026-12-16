@@ -20,10 +20,13 @@
 		redir /jellyfin/ 308
 	}
 
-	# YouTube Atom feeds (channel catalogs). Strip /yt so upstream sees /feeds/...
+	# YouTube Atom feeds (channels + playlists). Strip /yt so upstream sees /feeds/...
 	handle_path /yt/* {
 		reverse_proxy https://www.youtube.com {
 			header_up Host www.youtube.com
+			# Atom feeds often 503 without a browser-like UA.
+			header_up User-Agent "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+			header_up Accept "application/atom+xml,application/xml;q=0.9,*/*;q=0.8"
 		}
 	}
 
