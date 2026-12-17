@@ -11,6 +11,7 @@ import {
   fetchResumeItems,
   fetchSimilarItems,
 } from '../lib/library'
+import { LIBRARY_CATEGORIES, itemsForCategory } from '../lib/libraryCategories'
 import {
   YOUTUBE_CHANNELS,
   fetchChannelVideos,
@@ -44,6 +45,11 @@ export function HomePage() {
   const homeVideosQuery = useQuery({
     queryKey: ['library', 'home-videos', userId],
     queryFn: () => fetchItemsByKind(userId, 'Video', { limit: 24 }),
+  })
+
+  const catalogQuery = useQuery({
+    queryKey: ['library', 'catalog', userId],
+    queryFn: () => fetchItemsByKind(userId, 'all', { limit: 100, sort: 'SortName' }),
   })
 
   const featured =
@@ -83,22 +89,16 @@ export function HomePage() {
           isLoading={latestQuery.isLoading}
           isError={latestQuery.isError}
         />
-        <MediaRow
-          title="Movies"
-          titleTo="/library?type=Movie"
-          shape="poster"
-          items={moviesQuery.data?.items}
-          isLoading={moviesQuery.isLoading}
-          isError={moviesQuery.isError}
-        />
-        <MediaRow
-          title="Shows"
-          titleTo="/library?type=Series"
-          shape="poster"
-          items={showsQuery.data?.items}
-          isLoading={showsQuery.isLoading}
-          isError={showsQuery.isError}
-        />
+        {LIBRARY_CATEGORIES.map((category) => (
+          <MediaRow
+            key={category.id}
+            title={category.name}
+            shape="poster"
+            items={itemsForCategory(catalogQuery.data?.items ?? [], category)}
+            isLoading={catalogQuery.isLoading}
+            isError={catalogQuery.isError}
+          />
+        ))}
         <MediaRow
           title="Home Videos"
           titleTo="/library?type=Video"

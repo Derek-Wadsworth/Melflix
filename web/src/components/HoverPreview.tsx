@@ -25,7 +25,7 @@ import { MoviePreview } from './MoviePreview'
 import { TitleLink } from './TitleLink'
 
 /** How long the pointer or focus must rest on a card before the preview opens. */
-const OPEN_DELAY_MS = 400
+const OPEN_DELAY_MS = 600
 /** Grace period for the pointer to travel from the card onto the preview. */
 const CLOSE_DELAY_MS = 120
 const EDGE = 8

@@ -67,6 +67,8 @@ Browser (React app / PWA)
 
 Curated YouTube rows (e.g. Stephanie Soo) appear on Home and under **YouTube**. Edit channels in `web/src/lib/youtubeChannels.ts`. **Music** is genre playlist rows in `web/src/lib/musicPlaylists.ts`, sorted by view count. Both Music playlists and YouTube channels load from local catalogs (yt-dlp sync), because YouTube’s public Atom feeds often return 503. Run `node scripts/sync-music-catalog.mjs` (needs [yt-dlp](https://github.com/yt-dlp/yt-dlp) on PATH) to refresh `web/src/data/musicCatalog.json` and `web/src/data/channelCatalog.json`. Use `--channels-only` / `--music-only` to sync one side. Until synced, MelFlix falls back to Atom feeds. Search matches artists by channel/title and optional tags in `web/src/lib/youtubeVideoTags.ts`. Playback uses YouTube’s official embed — videos are not downloaded.
 
+Home category rows (Critically Acclaimed, Sci-Fi, Action, Romance and Comedy, Anime, Kids) are curated in `web/src/lib/libraryCategories.ts`. After Jellyfin scans a new movie or show, add its title to the matching list. Disk folders stay under `media/Movies` and `media/Shows`.
+
 **My Profile** (`/profile`) lets each signed-in user pick an avatar from folders in `web/public/avatars/` (each folder is a category). Choice is stored in the browser per Jellyfin user id. See `web/public/avatars/README.md`.
 
 Dev uses Vite’s proxy instead of Caddy. Remote access: Tailscale only — no open ports.
