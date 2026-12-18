@@ -36,7 +36,7 @@ Browser (React app)
         +-- /         -> MelFlix frontend (static build)
         +-- /jellyfin -> Jellyfin server (:8096)
         +-- /api      -> MelFlix extras API (watch-together; Milestone 7 shared extras later)
-        +-- /previews -> 15s movie hover/hero MP4s
+        +-- /previews -> 15s movie and show hover/hero MP4s
 
 Jellyfin server -> media folder on local drive
 Extras API      -> SQLite file

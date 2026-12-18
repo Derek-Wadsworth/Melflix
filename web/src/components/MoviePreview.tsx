@@ -6,9 +6,8 @@ import {
   type MouseEvent,
   type ReactNode,
 } from 'react'
-import { BaseItemKind } from '@jellyfin/sdk/lib/generated-client/models/base-item-kind'
 import type { BaseItemDto } from '@jellyfin/sdk/lib/generated-client/models/base-item-dto'
-import { moviePreviewExists, moviePreviewUrl } from '../lib/moviePreview'
+import { moviePreviewExists, moviePreviewUrl, supportsPreview } from '../lib/moviePreview'
 import {
   getPreviewMuted,
   setPreviewMuted,
@@ -64,8 +63,7 @@ export function MoviePreview({
     window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   )
 
-  const isMovie = item.Type === BaseItemKind.Movie && Boolean(item.Id)
-  const wantClip = active && isMovie && !reduceMotion
+  const wantClip = active && supportsPreview(item) && !reduceMotion
 
   const setHold = (held: boolean) => {
     if (holdRef.current === held) return

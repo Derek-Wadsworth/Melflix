@@ -19,7 +19,7 @@ Open:
 | http://localhost/ | MelFlix (Caddy → web) |
 | http://localhost/jellyfin/ | Jellyfin via same origin |
 | http://localhost/api/ | MelFlix extras API (watch-together WebSocket + rooms) |
-| http://localhost/previews/{itemId}.mp4 | Movie hover/hero clips |
+| http://localhost/previews/{itemId}.mp4 | Movie and show hover/hero clips |
 | http://localhost/yt/feeds/… | YouTube Atom feeds (proxied; curated channels + music playlists) |
 | http://localhost:8096/ | Jellyfin direct (optional; useful for first-time wizard) |
 
@@ -79,7 +79,7 @@ docker compose start jellyfin
 | Dev | `cd web && npm run dev` plus `cd api && npm run dev` — Vite proxies `/jellyfin` and `/api`, and serves `/previews` |
 | Prod | `docker compose up -d --build` — Caddy terminates HTTP and proxies `/`, `/jellyfin`, `/api`, `/yt`, `/previews` |
 
-Movie hover/hero clips live in `previews/` (gitignored MP4s). Generate them with `node scripts/generate-movie-previews.mjs` — see [`previews/README.md`](../previews/README.md).
+Movie and show hover/hero clips live in `previews/` (gitignored MP4s). Generate them with `node scripts/generate-movie-previews.mjs` — see [`previews/README.md`](../previews/README.md).
 
 ### Watch together
 

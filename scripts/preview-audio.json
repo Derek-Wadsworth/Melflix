@@ -1,0 +1,8 @@
+{
+  "_comment": "Preferred audio language per title for generate-movie-previews.mjs. Key = exact Jellyfin title, value = ISO 639 code (jpn, chi/zho, eng...). Titles not listed use the file's first audio track.",
+  "Death Note": "jpn",
+  "Fool Night": "jpn",
+  "Lord of Mysteries": "chi",
+  "Fullmetal Alchemist: Brotherhood": "jpn",
+  "Demon Slayer: Kimetsu no Yaiba Infinity Castle": "jpn"
+}

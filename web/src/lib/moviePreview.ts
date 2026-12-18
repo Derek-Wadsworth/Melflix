@@ -1,3 +1,14 @@
+import { BaseItemKind } from '@jellyfin/sdk/lib/generated-client/models/base-item-kind'
+import type { BaseItemDto } from '@jellyfin/sdk/lib/generated-client/models/base-item-dto'
+
+/** Movies and TV shows have clips; episodes and other kinds do not. */
+export function supportsPreview(item: BaseItemDto | null | undefined): boolean {
+  return (
+    Boolean(item?.Id) &&
+    (item?.Type === BaseItemKind.Movie || item?.Type === BaseItemKind.Series)
+  )
+}
+
 /** Same-origin folder Caddy / Vite serve (see previews/README.md). */
 export const PREVIEWS_BASE = (import.meta.env.VITE_PREVIEWS_BASE as string) || '/previews'
 

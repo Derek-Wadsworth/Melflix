@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import type { BaseItemDto } from '@jellyfin/sdk/lib/generated-client/models/base-item-dto'
-import { BaseItemKind } from '@jellyfin/sdk/lib/generated-client/models/base-item-kind'
 import { useHoverPreview } from '../hooks/useHoverPreview'
 import { usePlayTarget } from '../hooks/usePlayTarget'
 import { getLogoImageUrl, getPosterImageUrl, getWideImage } from '../lib/images'
 import { getItemTitle } from '../lib/library'
+import { supportsPreview } from '../lib/moviePreview'
 import { primaryButton, translucentButton } from '../lib/styles'
 import { InfoIcon, PlayIcon } from './icons'
 import { MoviePreview } from './MoviePreview'
@@ -103,7 +103,7 @@ export function Hero({ item, isLoading, isError }: HeroProps) {
           <MoviePreview
             item={item}
             active={
-              item.Type === BaseItemKind.Movie &&
+              supportsPreview(item) &&
               (previewHeld || (atTop && !cardPreviewOpen))
             }
             onHoldChange={setPreviewHeld}
