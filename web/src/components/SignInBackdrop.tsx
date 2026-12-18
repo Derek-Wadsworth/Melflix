@@ -7,13 +7,18 @@ const MIN_PER_COLUMN = 12
 /** Seconds per loop; staggered so neighbouring columns drift at different speeds. */
 const DURATIONS = [150, 182, 164, 196, 170, 188, 158, 200, 176, 192, 166]
 
+/**
+ * Deal posters across the wall row by row. A title only comes around again after
+ * the whole library has been used, so repeats land far off screen from each other
+ * (the library is bigger than one screenful, so none show at the same time).
+ */
 function buildColumns(posters: WallPoster[]): WallPoster[][] {
   if (posters.length === 0) return []
   const perColumn = Math.max(MIN_PER_COLUMN, Math.ceil(posters.length / COLUMNS))
   return Array.from({ length: COLUMNS }, (_, column) =>
     Array.from(
       { length: perColumn },
-      (_, row) => posters[(column * perColumn + row) % posters.length],
+      (_, row) => posters[(row * COLUMNS + column) % posters.length],
     ),
   )
 }

@@ -9,7 +9,7 @@ import { JELLYFIN_BASE_PATH } from './jellyfin'
  */
 const WALL_KEY = 'melflix.signInWall'
 const PROFILES_KEY = 'melflix.knownProfiles'
-const MAX_POSTERS = 48
+const MAX_POSTERS = 200
 const MAX_PROFILES = 6
 
 export type WallPoster = { id: string; tag: string }

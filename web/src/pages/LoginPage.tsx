@@ -174,7 +174,7 @@ export function LoginPage() {
                         className="group flex w-16 flex-col items-center gap-2 rounded-lg border-0 bg-transparent p-0 text-white"
                       >
                         <span
-                          className={`rounded-full p-[3px] transition-[box-shadow,transform] duration-200 group-hover:scale-105 ${
+                          className={`flex h-[3.875rem] w-[3.875rem] shrink-0 items-center justify-center rounded-full transition-[box-shadow,transform] duration-200 group-hover:scale-105 ${
                             selected
                               ? 'shadow-[0_0_0_2px_var(--brand),0_0_24px_-4px_var(--brand)]'
                               : 'shadow-[0_0_0_1px_rgba(255,255,255,0.18)] group-hover:shadow-[0_0_0_2px_rgba(255,255,255,0.6)]'
