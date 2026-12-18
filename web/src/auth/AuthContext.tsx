@@ -19,6 +19,7 @@ import {
   saveSession,
   type MelFlixSession,
 } from '../lib/session'
+import { rememberProfile } from '../lib/signInWall'
 
 type AuthStatus = 'loading' | 'authenticated' | 'anonymous'
 
@@ -61,6 +62,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           serverId: stored.serverId,
         }
         saveSession(next)
+        rememberProfile({ id: next.userId, name: next.userName })
         setSession(next)
         setStatus('authenticated')
       } catch {
@@ -87,6 +89,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       userName: user.Name!,
     }
     saveSession(next)
+    rememberProfile({ id: next.userId, name: next.userName })
     setSession(next)
     setStatus('authenticated')
   }, [])

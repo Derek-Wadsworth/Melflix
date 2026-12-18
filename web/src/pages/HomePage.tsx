@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { BaseItemKind } from '@jellyfin/sdk/lib/generated-client/models/base-item-kind'
 import { useAuth } from '../auth/AuthContext'
@@ -12,6 +13,7 @@ import {
   fetchSimilarItems,
 } from '../lib/library'
 import { LIBRARY_CATEGORIES, itemsForCategory } from '../lib/libraryCategories'
+import { rememberWallPosters } from '../lib/signInWall'
 import {
   YOUTUBE_CHANNELS,
   fetchChannelVideos,
@@ -51,6 +53,10 @@ export function HomePage() {
     queryKey: ['library', 'catalog', userId],
     queryFn: () => fetchItemsByKind(userId, 'all', { limit: 100, sort: 'SortName' }),
   })
+
+  useEffect(() => {
+    if (catalogQuery.data) rememberWallPosters(catalogQuery.data.items)
+  }, [catalogQuery.data])
 
   const featured =
     latestQuery.data?.[0] ??

@@ -246,6 +246,112 @@ a {
   }
 }
 
+/* Sign-in: tilted poster wall, warm glow and film grain behind a glass card. */
+.signin-wall {
+  --wall-gap: 0.75rem;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+  gap: var(--wall-gap);
+  width: 160vmax;
+  height: 220vmax;
+  transform: translate(-50%, -50%) rotateX(24deg) rotateZ(-14deg);
+}
+
+@media (min-width: 640px) {
+  .signin-wall {
+    --wall-gap: 1rem;
+  }
+}
+
+.signin-wall-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wall-gap);
+  animation: wall-scroll linear infinite;
+  will-change: transform;
+}
+
+@keyframes wall-scroll {
+  to {
+    transform: translateY(calc(-50% - var(--wall-gap) / 2));
+  }
+}
+
+.signin-aurora {
+  position: absolute;
+  inset: -20%;
+  background:
+    radial-gradient(38% 32% at 22% 30%, color-mix(in srgb, var(--brand) 55%, transparent), transparent 70%),
+    radial-gradient(34% 30% at 78% 72%, rgba(150, 32, 40, 0.45), transparent 70%),
+    radial-gradient(28% 26% at 62% 18%, rgba(240, 163, 90, 0.28), transparent 70%);
+  filter: blur(48px);
+  animation: aurora-drift 26s ease-in-out infinite alternate;
+}
+
+@keyframes aurora-drift {
+  to {
+    transform: translate3d(4%, -3%, 0) rotate(8deg) scale(1.08);
+  }
+}
+
+.signin-grain {
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Gradient hairline border that fades from the brand colour to glass. */
+.signin-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--brand) 75%, transparent),
+    rgba(255, 255, 255, 0.1) 32%,
+    rgba(255, 255, 255, 0.04) 68%,
+    color-mix(in srgb, var(--brand) 35%, transparent)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.signin-rise {
+  animation: signin-rise 700ms var(--ease) both;
+  animation-delay: var(--delay, 0ms);
+}
+
+@keyframes signin-rise {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+
+.signin-shake {
+  animation: signin-shake 420ms ease both;
+}
+
+@keyframes signin-shake {
+  20%,
+  60% {
+    transform: translateX(-5px);
+  }
+  40%,
+  80% {
+    transform: translateX(5px);
+  }
+}
+
 } /* end @layer components */
 
 /* Row arrows only make sense with a mouse; touch devices swipe. */
